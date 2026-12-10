@@ -1,0 +1,552 @@
+[
+  {
+    "sample_id": "EXT-CCS19-01",
+    "file_path": "EXT-CCS19-01.pdf",
+    "vector_family": "RUB_CCS19_SWA",
+    "attack_subtype": "ISA_SWA_AMAZON_REFUND",
+    "is_malicious": true,
+    "source_ref": "Mladenov et al. (ACM CCS 2019)",
+    "original_filename": "amazon_refund_signed.pdf",
+    "size_bytes": 794385
+  },
+  {
+    "sample_id": "EXT-SHD-01",
+    "file_path": "EXT-SHD-01.pdf",
+    "vector_family": "RUB_NDSS21_SHADOW",
+    "attack_subtype": "SHADOW_HIDE_V1_A",
+    "is_malicious": true,
+    "source_ref": "Mainka et al. (NDSS 2021)",
+    "original_filename": "4_original-document-shadowed-signed-manipulated_v1.pdf",
+    "size_bytes": 34917
+  },
+  {
+    "sample_id": "EXT-SHD-02",
+    "file_path": "EXT-SHD-02.pdf",
+    "vector_family": "RUB_NDSS21_SHADOW",
+    "attack_subtype": "SHADOW_HIDE_V1_B",
+    "is_malicious": true,
+    "source_ref": "Mainka et al. (NDSS 2021)",
+    "original_filename": "4_original-document-shadowed-signed-manipulated_v2.pdf",
+    "size_bytes": 34917
+  },
+  {
+    "sample_id": "EXT-SHD-03",
+    "file_path": "EXT-SHD-03.pdf",
+    "vector_family": "RUB_NDSS21_SHADOW",
+    "attack_subtype": "SHADOW_HIDE_V2_FORM",
+    "is_malicious": true,
+    "source_ref": "Mainka et al. (NDSS 2021)",
+    "original_filename": "4_original-document-shadowed-signed-manipulated.pdf",
+    "size_bytes": 23269
+  },
+  {
+    "sample_id": "EXT-SHD-04",
+    "file_path": "EXT-SHD-04.pdf",
+    "vector_family": "RUB_NDSS21_SHADOW",
+    "attack_subtype": "SHADOW_HIDE_V2_TEXT",
+    "is_malicious": true,
+    "source_ref": "Mainka et al. (NDSS 2021)",
+    "original_filename": "4_original-document-shadowed-signed-manipulated.pdf",
+    "size_bytes": 20713
+  },
+  {
+    "sample_id": "EXT-SHD-05",
+    "file_path": "EXT-SHD-05.pdf",
+    "vector_family": "RUB_NDSS21_SHADOW",
+    "attack_subtype": "SHADOW_HIDE_REPLACE_V1",
+    "is_malicious": true,
+    "source_ref": "Mainka et al. (NDSS 2021)",
+    "original_filename": "4_original-document-shadowed-signed-manipulated.pdf",
+    "size_bytes": 56902
+  },
+  {
+    "sample_id": "EXT-SHD-06",
+    "file_path": "EXT-SHD-06.pdf",
+    "vector_family": "RUB_NDSS21_SHADOW",
+    "attack_subtype": "SHADOW_HIDE_REPLACE_V2",
+    "is_malicious": true,
+    "source_ref": "Mainka et al. (NDSS 2021)",
+    "original_filename": "4_original-document-shadowed-signed-manipulated.pdf",
+    "size_bytes": 18013
+  },
+  {
+    "sample_id": "EXT-SHD-07",
+    "file_path": "EXT-SHD-07.pdf",
+    "vector_family": "RUB_NDSS21_SHADOW",
+    "attack_subtype": "SHADOW_HIDE_REPLACE_V3_TRAILER",
+    "is_malicious": true,
+    "source_ref": "Mainka et al. (NDSS 2021)",
+    "original_filename": "3_base-shadow_signed_manipulated.pdf",
+    "size_bytes": 49915
+  },
+  {
+    "sample_id": "EXT-SHD-08",
+    "file_path": "EXT-SHD-08.pdf",
+    "vector_family": "RUB_NDSS21_SHADOW",
+    "attack_subtype": "SHADOW_REPLACE_V1_OVERLAY",
+    "is_malicious": true,
+    "source_ref": "Mainka et al. (NDSS 2021)",
+    "original_filename": "4_original-document-shadowed-signed-manipulated.pdf",
+    "size_bytes": 56325
+  },
+  {
+    "sample_id": "EXT-SHD-09",
+    "file_path": "EXT-SHD-09.pdf",
+    "vector_family": "RUB_NDSS21_SHADOW",
+    "attack_subtype": "SHADOW_REPLACE_V2_OVERWRITE",
+    "is_malicious": true,
+    "source_ref": "Mainka et al. (NDSS 2021)",
+    "original_filename": "4_original-document-shadowed-signed-manipulated.pdf",
+    "size_bytes": 2063990
+  },
+  {
+    "sample_id": "EXT-EAA-01",
+    "file_path": "EXT-EAA-01.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "01_Contract_cert_p3_EAA_FreeText_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "01_Contract_cert_p3_EAA_FreeText_AMOUNT_manipulated.pdf",
+    "size_bytes": 1400939
+  },
+  {
+    "sample_id": "EXT-EAA-02",
+    "file_path": "EXT-EAA-02.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "02_Contract_cert_p3_EAA_Redact_NAME_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "02_Contract_cert_p3_EAA_Redact_NAME_manipulated.pdf",
+    "size_bytes": 19819
+  },
+  {
+    "sample_id": "EXT-EAA-03",
+    "file_path": "EXT-EAA-03.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "03_Contract_cert_p3_EAA_Stamp_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "03_Contract_cert_p3_EAA_Stamp_AMOUNT_manipulated.pdf",
+    "size_bytes": 22023
+  },
+  {
+    "sample_id": "EXT-EAA-04",
+    "file_path": "EXT-EAA-04.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "04_Contract_cert_p3_EAA_Caret_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "04_Contract_cert_p3_EAA_Caret_AMOUNT_manipulated.pdf",
+    "size_bytes": 17813
+  },
+  {
+    "sample_id": "EXT-EAA-05",
+    "file_path": "EXT-EAA-05.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "05_Contract_cert_p3_EAA_Circle_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "05_Contract_cert_p3_EAA_Circle_AMOUNT_manipulated.pdf",
+    "size_bytes": 17952
+  },
+  {
+    "sample_id": "EXT-EAA-06",
+    "file_path": "EXT-EAA-06.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "06_Contract_cert_p3_EAA_Highlight_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "06_Contract_cert_p3_EAA_Highlight_AMOUNT_manipulated.pdf",
+    "size_bytes": 18497
+  },
+  {
+    "sample_id": "EXT-EAA-07",
+    "file_path": "EXT-EAA-07.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "07_Contract_cert_p3_EAA_Ink_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "07_Contract_cert_p3_EAA_Ink_AMOUNT_manipulated.pdf",
+    "size_bytes": 19121
+  },
+  {
+    "sample_id": "EXT-EAA-08",
+    "file_path": "EXT-EAA-08.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "08_Contract_cert_p3_EAA_Line_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "08_Contract_cert_p3_EAA_Line_AMOUNT_manipulated.pdf",
+    "size_bytes": 17784
+  },
+  {
+    "sample_id": "EXT-EAA-09",
+    "file_path": "EXT-EAA-09.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "09_Contract_cert_p3_EAA_Polygon_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "09_Contract_cert_p3_EAA_Polygon_AMOUNT_manipulated.pdf",
+    "size_bytes": 17884
+  },
+  {
+    "sample_id": "EXT-EAA-10",
+    "file_path": "EXT-EAA-10.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "10_Contract_cert_p3_EAA_PolyLine_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "10_Contract_cert_p3_EAA_PolyLine_AMOUNT_manipulated.pdf",
+    "size_bytes": 17861
+  },
+  {
+    "sample_id": "EXT-EAA-11",
+    "file_path": "EXT-EAA-11.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "11_Contract_cert_p3_EAA_Square_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "11_Contract_cert_p3_EAA_Square_AMOUNT_manipulated.pdf",
+    "size_bytes": 17745
+  },
+  {
+    "sample_id": "EXT-EAA-12",
+    "file_path": "EXT-EAA-12.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "12_Contract_cert_p3_EAA_Squiggly_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "12_Contract_cert_p3_EAA_Squiggly_AMOUNT_manipulated.pdf",
+    "size_bytes": 18550
+  },
+  {
+    "sample_id": "EXT-EAA-13",
+    "file_path": "EXT-EAA-13.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "13_Contract_cert_p3_EAA_StrikeOut_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "13_Contract_cert_p3_EAA_StrikeOut_AMOUNT_manipulated.pdf",
+    "size_bytes": 17779
+  },
+  {
+    "sample_id": "EXT-EAA-14",
+    "file_path": "EXT-EAA-14.pdf",
+    "vector_family": "RUB_SP21_EAA",
+    "attack_subtype": "14_Contract_cert_p3_EAA_Underline_AMOUNT_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "14_Contract_cert_p3_EAA_Underline_AMOUNT_manipulated.pdf",
+    "size_bytes": 17780
+  },
+  {
+    "sample_id": "EXT-SSA-01",
+    "file_path": "EXT-SSA-01.pdf",
+    "vector_family": "RUB_SP21_SSA",
+    "attack_subtype": "01_Contract_cert_p2_SSA_v1_sig-field_added_signed_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "01_Contract_cert_p2_SSA_v1_sig-field_added_signed_manipulated.pdf",
+    "size_bytes": 1471836
+  },
+  {
+    "sample_id": "EXT-SSA-02",
+    "file_path": "EXT-SSA-02.pdf",
+    "vector_family": "RUB_SP21_SSA",
+    "attack_subtype": "02_Contract_cert_p2_SSA_v2_form_added_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "02_Contract_cert_p2_SSA_v2_form_added_manipulated.pdf",
+    "size_bytes": 1400640
+  },
+  {
+    "sample_id": "EXT-MDP-01",
+    "file_path": "EXT-MDP-01.pdf",
+    "vector_family": "RUB_SP21_DOCMDP",
+    "attack_subtype": "01_Contract_cert_p2_FreeText_added",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "01_Contract_cert_p2_FreeText_added.pdf",
+    "size_bytes": 1401087
+  },
+  {
+    "sample_id": "EXT-MDP-02",
+    "file_path": "EXT-MDP-02.pdf",
+    "vector_family": "RUB_SP21_DOCMDP",
+    "attack_subtype": "01_Contract_cert_p2_Stamp_added",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "01_Contract_cert_p2_Stamp_added.pdf",
+    "size_bytes": 29508
+  },
+  {
+    "sample_id": "EXT-MDP-03",
+    "file_path": "EXT-MDP-03.pdf",
+    "vector_family": "RUB_SP21_DOCMDP",
+    "attack_subtype": "02_Contract_cert_p1_FreeText_added",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "02_Contract_cert_p1_FreeText_added.pdf",
+    "size_bytes": 1400846
+  },
+  {
+    "sample_id": "EXT-MDP-04",
+    "file_path": "EXT-MDP-04.pdf",
+    "vector_family": "RUB_SP21_DOCMDP",
+    "attack_subtype": "02_Contract_cert_p1_Stamp_added",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "02_Contract_cert_p1_Stamp_added.pdf",
+    "size_bytes": 29267
+  },
+  {
+    "sample_id": "EXT-JS-01",
+    "file_path": "EXT-JS-01.pdf",
+    "vector_family": "RUB_SP21_JS",
+    "attack_subtype": "01_Contract_cert_p3_EAA_annot_added_high_priv_JS_added_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "01_Contract_cert_p3_EAA_annot_added_high_priv_JS_added_manipulated.pdf",
+    "size_bytes": 17975
+  },
+  {
+    "sample_id": "EXT-JS-02",
+    "file_path": "EXT-JS-02.pdf",
+    "vector_family": "RUB_SP21_JS",
+    "attack_subtype": "02_Contract_cert_p2_SSA_sig-field_added_high_priv_JS_added_manipulated",
+    "is_malicious": true,
+    "source_ref": "Rohlmann et al. (IEEE S&P 2021)",
+    "original_filename": "02_Contract_cert_p2_SSA_sig-field_added_high_priv_JS_added_manipulated.pdf",
+    "size_bytes": 17915
+  },
+  {
+    "sample_id": "EXT-BEN-RUB-01",
+    "file_path": "EXT-BEN-RUB-01.pdf",
+    "vector_family": "EXT_BENIGN_CERT",
+    "attack_subtype": "00_Contract_cert_p1",
+    "is_malicious": false,
+    "source_ref": "Rohlmann et al. (Clean Certified Baseline)",
+    "original_filename": "00_Contract_cert_p1.pdf",
+    "size_bytes": 12778
+  },
+  {
+    "sample_id": "EXT-BEN-RUB-02",
+    "file_path": "EXT-BEN-RUB-02.pdf",
+    "vector_family": "EXT_BENIGN_CERT",
+    "attack_subtype": "00_Contract_cert_p2",
+    "is_malicious": false,
+    "source_ref": "Rohlmann et al. (Clean Certified Baseline)",
+    "original_filename": "00_Contract_cert_p2.pdf",
+    "size_bytes": 13019
+  },
+  {
+    "sample_id": "EXT-BEN-RUB-03",
+    "file_path": "EXT-BEN-RUB-03.pdf",
+    "vector_family": "EXT_BENIGN_CERT",
+    "attack_subtype": "00_Contract_cert_p3",
+    "is_malicious": false,
+    "source_ref": "Rohlmann et al. (Clean Certified Baseline)",
+    "original_filename": "00_Contract_cert_p3.pdf",
+    "size_bytes": 13019
+  },
+  {
+    "sample_id": "EXT-BEN-PE-01",
+    "file_path": "EXT-BEN-PE-01.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-06-5eec46cd.pdf",
+    "size_bytes": 226649
+  },
+  {
+    "sample_id": "EXT-BEN-PE-02",
+    "file_path": "EXT-BEN-PE-02.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-07-67f75f1f.pdf",
+    "size_bytes": 265458
+  },
+  {
+    "sample_id": "EXT-BEN-PE-03",
+    "file_path": "EXT-BEN-PE-03.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-08-ce0b404a.pdf",
+    "size_bytes": 227805
+  },
+  {
+    "sample_id": "EXT-BEN-PE-04",
+    "file_path": "EXT-BEN-PE-04.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-09-4a4186f0.pdf",
+    "size_bytes": 255929
+  },
+  {
+    "sample_id": "EXT-BEN-PE-05",
+    "file_path": "EXT-BEN-PE-05.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-10-0e2a3571.pdf",
+    "size_bytes": 251159
+  },
+  {
+    "sample_id": "EXT-BEN-PE-06",
+    "file_path": "EXT-BEN-PE-06.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-11-7923bd7f.pdf",
+    "size_bytes": 248912
+  },
+  {
+    "sample_id": "EXT-BEN-PE-07",
+    "file_path": "EXT-BEN-PE-07.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-12-9294d0b4.pdf",
+    "size_bytes": 245980
+  },
+  {
+    "sample_id": "EXT-BEN-PE-08",
+    "file_path": "EXT-BEN-PE-08.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-13-41c30fb3.pdf",
+    "size_bytes": 300218
+  },
+  {
+    "sample_id": "EXT-BEN-PE-09",
+    "file_path": "EXT-BEN-PE-09.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-14-030c60e5.pdf",
+    "size_bytes": 203350
+  },
+  {
+    "sample_id": "EXT-BEN-PE-10",
+    "file_path": "EXT-BEN-PE-10.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-15-54cce3e3.pdf",
+    "size_bytes": 239824
+  },
+  {
+    "sample_id": "EXT-BEN-PE-11",
+    "file_path": "EXT-BEN-PE-11.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-16-c07dbb36.pdf",
+    "size_bytes": 262476
+  },
+  {
+    "sample_id": "EXT-BEN-PE-12",
+    "file_path": "EXT-BEN-PE-12.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-17-488d80d4.pdf",
+    "size_bytes": 212592
+  },
+  {
+    "sample_id": "EXT-BEN-PE-13",
+    "file_path": "EXT-BEN-PE-13.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-18-2d85f5bf.pdf",
+    "size_bytes": 213190
+  },
+  {
+    "sample_id": "EXT-BEN-PE-14",
+    "file_path": "EXT-BEN-PE-14.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-19-dc51c8ef.pdf",
+    "size_bytes": 213912
+  },
+  {
+    "sample_id": "EXT-BEN-PE-15",
+    "file_path": "EXT-BEN-PE-15.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "INTACT-INDECOPI-20-12c5257d.pdf",
+    "size_bytes": 213302
+  },
+  {
+    "sample_id": "EXT-BEN-PE-16",
+    "file_path": "EXT-BEN-PE-16.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "REAL-INDECOPI-01.pdf",
+    "size_bytes": 201733
+  },
+  {
+    "sample_id": "EXT-BEN-PE-17",
+    "file_path": "EXT-BEN-PE-17.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "REAL-INDECOPI-02.pdf",
+    "size_bytes": 368182
+  },
+  {
+    "sample_id": "EXT-BEN-PE-18",
+    "file_path": "EXT-BEN-PE-18.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "REAL-INDECOPI-03.pdf",
+    "size_bytes": 193911
+  },
+  {
+    "sample_id": "EXT-BEN-PE-19",
+    "file_path": "EXT-BEN-PE-19.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "REAL-INDECOPI-04.pdf",
+    "size_bytes": 220321
+  },
+  {
+    "sample_id": "EXT-BEN-PE-20",
+    "file_path": "EXT-BEN-PE-20.pdf",
+    "vector_family": "EXT_BENIGN_IOFE",
+    "attack_subtype": "INDECOPI_IOFE_INTACT",
+    "is_malicious": false,
+    "source_ref": "Gob.pe INDECOPI Signed Resolution (IOFE)",
+    "original_filename": "REAL-INDECOPI-05.pdf",
+    "size_bytes": 190453
+  }
+]

@@ -1,0 +1,1 @@
+variant_id,threat_class,ablation_mode,origin_header,operation_type,intent_tamper_kind,expected_error_code,actual_outcome,actual_error_code,pin_leak_count,screen_capture_blank,blocked_correctly,notes

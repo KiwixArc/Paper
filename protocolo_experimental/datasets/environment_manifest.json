@@ -1,0 +1,47 @@
+{
+  "experiment_date_utc": "2026-11-27T22:13:29Z",
+  "researcher_notes": "",
+  "repositories": {
+    "chaska_backend_branch": "feat/q1-security-hardening-pades-ltv-audit-arco",
+    "chaska_backend_commit": "58a3d20",
+    "killa_branch": "feat/q1-signing-intent-ed25519",
+    "killa_tag": "v1.0.2",
+    "chaska_webapp_branch": "feat/q1-forgery-viewer-traceability-arco-onboarding",
+    "chaska_webapp_commit": "b4e8bde"
+  },
+  "client_station": {
+    "os": "Windows 11 (10.0.26200)",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "ram_gb": 16,
+    "java_version": "java version \"21.0.8\" 2025-07-15 LTS",
+    "browser_and_version": "",
+    "pcsc_reader_model": "",
+    "dnie_generation": "DNIe 3.0",
+    "pkcs11_middleware": "",
+    "python_version": "3.14.7",
+    "docker_cli": "Docker version 28.3.2, build 578ccf6"
+  },
+  "server_vps": {
+    "os": "",
+    "cpu": "",
+    "ram_gb": 0,
+    "mysql_version": "",
+    "minio_version": "",
+    "cloudflared_version": ""
+  },
+  "chaska_runtime_flags": {
+    "spring_profiles_active": "prod",
+    "allow_sandbox_bypass": false,
+    "perimeter_mtls_header_enabled": false,
+    "pki_revocation_fail_closed": true,
+    "strict_prepared_session": true,
+    "audit_anchor_interval": 100,
+    "multipart_max_file_size": "60MB",
+    "tsa_primary_url": "http://timestamp.digicert.com"
+  },
+  "killagent_runtime_flags": {
+    "killagent_secure_wss": true,
+    "allowed_origins": "https://chaska.lat",
+    "require_signed_intent": true
+  }
+}

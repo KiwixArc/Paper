@@ -1,0 +1,168 @@
+% =========================================================================
+% PLANTILLA DE RESULTADOS Y DISCUSIÓN PARA main.tex (ESTÁNDAR Q1 / IEEEtran)
+% Instrucciones:
+% 1. Copiar las subsecciones dentro de la Sección 6 (o nueva Sección 7 tras ejecutar EXP-1..EXP-7),
+%    justo después de la subsección de Protocolo y antes de Amenazas a la Validez.
+% 2. Reemplazar cada marcador [--] por el valor real medido desde datasets CSV.
+% 3. Descomentar los bloques de Fig. 6, Fig. 7 y Fig. 8 una vez generados los PDFs vectoriales.
+% 4. Compatible con IEEEtran + babel[spanish]: no usa \,\% ni \textit{} en \caption de table*.
+% =========================================================================
+
+\subsection{Resultados Empíricos de Seguridad y Ablación (\texttt{EXP-1} a \texttt{EXP-5})}\label{sec:results_security}
+
+La evaluación adversarial de \texttt{KILLAgent v1.0.2} y la vinculación física PC/SC (\texttt{EXP-1} y \texttt{EXP-2}) se sintetiza en la Tabla~\ref{tab:res_killagent_killswitch}. En la configuración completa (\texttt{REQUIRE\_SIGNED\_INTENT=true}), las [--] variantes de \texttt{Origin} malformado o no autorizado y las [--] variantes de sustitución de intención o \textit{replay} por $\mathcal{A}_{\text{loc}}$ obtuvieron una tasa de bloqueo de [--]\%. En el análisis de ablación (\texttt{REQUIRE\_SIGNED\_INTENT=false}), el agente bloqueó las peticiones con \texttt{Origin} externo ([--]\%), pero aceptó [--] de [--] solicitudes $\mathcal{A}_{\text{loc}}$ con cabecera \texttt{Origin} falsificada localmente, demostrando empíricamente la necesidad del sobre Ed25519 para cerrar el vector E6. Por su parte, el \textit{Kill-Switch} PC/SC sobre $n=[--]$ desconexiones físicas y USB registró una mediana local de [--]~ms ($p95=[--]$~ms, $p99=[--]$~ms) con [--] fallos observados (cota superior $p_{\max} < [--]\%$ por regla de tres).
+
+% --- TABLA PLANTILLA R1: KILLAGENT Y KILL-SWITCH ---
+\begin{table*}[t]
+\caption{Resultados de la matriz adversarial en agente local, análisis de ablación y latencia de corte físico PC/SC (EXP-1 y EXP-2).}
+\label{tab:res_killagent_killswitch}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}cc>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Clase de Prueba / Tramo} & \textbf{Variantes ($n$)} & \textbf{Bloqueo / Tasa} & \textbf{Latencia $p50$ [$p95$, $p99$]} & \textbf{Observación y Cota Estadística} \\
+\midrule
+EXP-1A: Secuestro \texttt{Origin} (RFC~6454) & [--] & [--]\% & -- & Rechazo en etapa HTTP \textit{upgrade} y \texttt{onOpen}. \\
+EXP-1B: $\mathcal{A}_{\text{loc}}$ (\texttt{FULL}: \texttt{signingIntent} Ed25519) & [--] & [--]\% & -- & Rechazo \texttt{INVALID\_SIGNING\_INTENT} (hash, rol, \textit{replay}). \\
+EXP-1B (Ablación: sin \texttt{signingIntent}) & [--] & [--]\% & -- & Superficie abierta cuando \texttt{Origin} es suplantado localmente. \\
+EXP-1C: Fuga PIN (\textit{heap} JVM y DXGI/BitBlt) & [--] & [--] fugas & -- & Arreglo \texttt{char[]} limpiado; captura protegida (\texttt{WDA\_EXCLUDE}). \\
+EXP-2: Corte PC/SC ($\rightarrow$ \texttt{CARD\_REMOVED} local) & [--] & [--]\% & [--] ms [[--], [--]] & Cota de error regla de tres $p_{\max} \approx 3/n = [--]\%$. \\
+EXP-2: Bloqueo SPA y revocación tras 60~s & [--] & [--]\% & [--] ms [[--], [--]] & Pausa de \textit{heartbeat} y rechazo API HTTP 401 posterior. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Respecto a la autenticidad documental (\texttt{EXP-3} y \texttt{EXP-4}, Tabla~\ref{tab:res_pdf_pades}), \texttt{PdfSignatureForensicAnalyzer} alcanzó una sensibilidad (\texttt{TPR}) de [--]\% sobre las [--] muestras adversariales (A1--A3 textuales y rasterizados en \texttt{/Stamp}/\texttt{/Widget}, mutaciones \texttt{/Perms /DocMDP} y \textit{Shadow attacks}) y una tasa de falsos positivos (\texttt{FPR}) de [--]\% en los 50 controles legítimos, frente a [--]\% y [--]\% de detección observada en Adobe Acrobat y el visor nativo del navegador, respectivamente. En \texttt{EXP-4}, los $n=60$ expedientes firmados obtuvieron [--]\% de veredictos \texttt{TOTAL\_PASSED} en EU~DSS \cite{etsi319102} y conformidad en el validador RENIEC, manteniendo la validez retrospectiva tras la fecha simulada de expiración del certificado mediante las evidencias OCSP/CRL incrustadas en \texttt{/DSS}.
+
+% --- TABLA PLANTILLA R2: DETECCION FORENSE PDF Y CONFORMIDAD PADES-LT ---
+\begin{table*}[t]
+\caption{Detección forense de falsificaciones PDF frente a visores convencionales y conformidad PAdES-BASELINE-LT (EXP-3 y EXP-4).}
+\label{tab:res_pdf_pades}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}cccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Familia Adversarial / Validación} & \textbf{Muestras ($n$)} & \textbf{Ch'asca (TPR/Pass)} & \textbf{Acrobat} & \textbf{Navegador} & \textbf{Veredicto / Código Forense Principal} \\
+\midrule
+A1: Discrepancia identidad visual--X.509 & [--] & [--]\% & [--]\% & [--]\% & \texttt{A1\_VISUAL\_IDENTITY\_MISMATCH} \\
+A2/A3: Sellos textuales sin \texttt{/Sig} & [--] & [--]\% & [--]\% & [--]\% & \texttt{A2\_UNLINKED\_VISUAL\_STAMP} / \texttt{A3\_UNSIGNED} \\
+A2/A3: Sellos puramente rasterizados (\texttt{PDImageXObject}) & [--] & [--]\% & [--]\% & [--]\% & \texttt{A2} / \texttt{A3} (detección en \texttt{/Stamp} y \texttt{/Widget /AP}) \\
+Actualizaciones \textit{Shadow} y \texttt{/Perms /DocMDP} & [--] & [--]\% & [--]\% & [--]\% & \texttt{SHADOW\_POST\_SIGNATURE} / \texttt{DOCMDP\_VIOLATION} \\
+Controles negativos benignos (FPR) & 50 & [--]\% FPR & -- & -- & Multifirma \texttt{PAdES-BASELINE-LT} sin falsas alertas. \\
+EXP-4: Validación EU~DSS y RENIEC (incl. fecha futura) & 60 & [--]\% & -- & -- & \texttt{TOTAL\_PASSED} bajo ETSI~EN~319~102-1 \cite{etsi319102}. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+En la matriz anti-$\mathcal{A}_{\text{DBA}}$ (\texttt{EXP-5}, Tabla~\ref{tab:res_antidba_rpo}), el encadenamiento HMAC-SHA256 con anclaje externo en MinIO WORM detectó el [--]\% de las mutaciones intermedias y el [--]\% de los truncamientos de cola con $k \ge N$ para todo $N \in \{1, 10, 100, 1000\}$, confirmando experimentalmente la cota teórica de ventana residual $N-1$. En las pruebas de interrupción abrupta con \texttt{kill -9}, la escritura mediante \texttt{recordSynchronous} registró [--] eventos críticos perdidos frente a [--] eventos en cola asíncrona no vaciada.
+
+% --- TABLA PLANTILLA R3: RESISTENCIA ANTI-DBA Y DURABILIDAD ---
+\begin{table*}[t]
+\caption{Cobertura de detección frente a ataques de administrador de base de datos y durabilidad ante fallos abruptos (EXP-5).}
+\label{tab:res_antidba_rpo}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}cccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Vector Anti-$\mathcal{A}_{\text{DBA}}$ / Prueba de Falla} & \textbf{$N=1$} & \textbf{$N=10$} & \textbf{$N=100$} & \textbf{$N=1000$} & \textbf{Estado Retornado y Evidencia} \\
+\midrule
+\texttt{UPDATE} / \texttt{DELETE} tras \texttt{DROP TRIGGER} & [--]\% & [--]\% & [--]\% & [--]\% & \texttt{CORRUPTED\_ROW} (índice exacto en $\mathcal{O}(n)$). \\
+Truncamiento de cola ($k \in \{1, 5, N-1\}$) & [--]\% & [--]\% & [--]\% & [--]\% & Ventana residual empírica verificada $= N-1$. \\
+Truncamiento de cola ($k \ge N$, $k \in \{N, 2N\}$) & [--]\% & [--]\% & [--]\% & [--]\% & \texttt{TAIL\_TRUNCATION\_OR\_REPLACEMENT}. \\
+Intento de borrado S3 en bucket \texttt{COMPLIANCE} & \multicolumn{4}{c}{[--]\% bloqueado} & Acceso denegado por retención Object Lock WORM. \\
+Durabilidad tras \texttt{kill -9} (\texttt{recordSynchronous}) & \multicolumn{4}{c}{[--] eventos críticos perdidos} & Persistencia garantizada antes de responder HTTP. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Rendimiento Multi-JVM, Equivalencia TOST y Seguridad Usable (\texttt{EXP-6} y \texttt{EXP-7})}\label{sec:results_perf_usability}
+
+Los micro-benchmarks multi-JVM (\texttt{EXP-6}, Tabla~\ref{tab:res_benchmarks_tost}) siguieron el protocolo de 10 invocaciones $\times$ 30 corridas \cite{georges2007,kalibera2013} tras calentamiento JIT. La prueba de equivalencia \textbf{TOST} \cite{lakens2017} con margen $\Delta = \pm 5\%$ sobre la firma RSA-2048 en el chip DNIe~3.0 ($T_{\text{chip}}$) entre $0.1$ y $50$~MB arrojó $p_{\text{TOST}} = [--]$, confirmando [o rechazando] que la transferencia exclusiva de 32~bytes mantiene constante el costo del hardware ciudadano. En contraste, el procesamiento en servidor escaló linealmente con el tamaño del documento ($R^2 = [--]$), mientras la verificación de cadena de auditoría sobre $|\mathcal{L}| \in [10^3, 10^6]$ registros mostró complejidad $\mathcal{O}(n)$ con tiempo de [--]~ms para $10^6$ tuplas. Frente a las líneas base, la sobrecarga de $I_4$ respecto a $B_{\text{loc}}$ (sin HMAC ni Object Lock) fue de [--]~ms por evento para $N=[--]$, y la latencia total de \chasca{} se contrasta con $B_0$ y con los valores de referencia de \cite{doynov2026,han2025}.
+
+% --- TABLA PLANTILLA R4: BENCHMARKS MULTI-JVM Y EQUIVALENCIA TOST ---
+\begin{table*}[t]
+\caption{Desglose de latencia por tramo en flujo de firma PAdES-LT y contraste de equivalencia TOST por tamaño documental (EXP-6).}
+\label{tab:res_benchmarks_tost}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}cccccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Estrato / Variantes} & \textbf{Prep. (ms)} & \textbf{Chip DNIe (ms)} & \textbf{TSA RFC~3161} & \textbf{\texttt{/DSS}+Forense} & \textbf{WORM+HMAC} & \textbf{Total E2E} & \textbf{Comparación TOST / Línea Base} \\
+\midrule
+$0.1$~MB (\chasca{}) & [--] & [--] & [--] & [--] & [--] & [--] & Referencia TOST vs. $1$~MB ($\Delta=\pm 5\%$). \\
+$1$~MB (\chasca{}) & [--] & [--] & [--] & [--] & [--] & [--] & Mediana IC 95\% [[--], [--]]. \\
+$5$~MB (\chasca{}) & [--] & [--] & [--] & [--] & [--] & [--] & $p_{\text{TOST}} = [--]$ en $T_{\text{chip}}$. \\
+$20$~MB (\chasca{}) & [--] & [--] & [--] & [--] & [--] & [--] & Regresión servidor $|d|$ ($R^2=[--]$). \\
+$50$~MB (\chasca{}) & [--] & [--] & [--] & [--] & [--] & [--] & $p_{\text{TOST}} = [--]$ ($50$~MB vs. $0.1$~MB). \\
+\midrule
+$1$~MB ($B_{\text{loc}}$ / $B_0$) & [--] / [--] & -- / -- & -- / -- & [--] / -- & -- / -- & [--] / [--] & Aísla costo de $I_4$ y usabilidad frente a $B_0$. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Finalmente, el estudio de seguridad usable (\texttt{EXP-7}, Tabla~\ref{tab:res_usable_security}) evaluó $n=[--]$ integrantes de la ONG en diseño intra-sujeto contrabalanceado. La interfaz de \chasca{} elevó la tasa de detección humana de falsificaciones visuales de [--]\% en el visor convencional a [--]\% (prueba exacta de McNemar, $p=[--]$), en concordancia con la necesidad de fricción visual demostrada en \cite{heher2027,last2026}, obteniendo una puntuación media \textbf{SUS} \cite{brooke1996} de [--] puntos y una carga \textbf{NASA-TLX} \cite{hart1988} de [--] (Wilcoxon $p=[--]$, tamaño de efecto $r=[--]$).
+
+% --- TABLA PLANTILLA R5: ESTUDIO DE SEGURIDAD USABLE ---
+\begin{table}[t]
+\caption{Resultados del estudio de seguridad usable intra-sujeto en roles de la ONG (EXP-7).}
+\label{tab:res_usable_security}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.45cm}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Métrica} & \textbf{Lector ($B_0$)} & \textbf{\chasca{}} & \textbf{Prueba ($p$, Efecto)} \\
+\midrule
+Detección falsif. & [--]\% & [--]\% & McNemar $p=[--]$ \\
+Falsa alarma & [--]\% & [--]\% & McNemar $p=[--]$ \\
+Tiempo por tarea & [--] s & [--] s & Wilcoxon $p=[--]$ \\
+Puntaje SUS \cite{brooke1996} & [--] & [--] & Wilcoxon ($r=[--]$) \\
+Carga NASA-TLX \cite{hart1988} & [--] & [--] & Wilcoxon ($r=[--]$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+% BLOQUES DE FIGURAS EMPÍRICAS RESERVADOS (DESCOMENTAR TRAS GENERAR PDFs)
+% =========================================================================
+
+% --- FIGURA 6: DESGLOSE DE LATENCIA POR TRAMO Y ECDF DEL KILL-SWITCH ---
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=0.96\textwidth]{protocolo_experimental/figs/fig6_latency_breakdown_killswitch_ecdf.pdf}
+% \caption{Descomposición empírica de latencias y corte físico: (a) barras apiladas por tramo para $\{0.1, 1, 5, 20, 50\}$~MB aislando TSA/OCSP; (b) función de distribución empírica acumulada (ECDF) del tiempo de \textit{Kill-Switch} PC/SC ($p50, p95, p99$).}
+% \label{fig:empirical_latency_ecdf}
+% \end{figure*}
+
+% --- FIGURA 7: EQUIVALENCIA TOST EN CHIP, ESCALADO SERVIDOR Y PARETO RPO/IOPS ---
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=0.96\textwidth]{protocolo_experimental/figs/fig7_tost_scaling_pareto_worm.pdf}
+% \caption{Escalabilidad y compromisos cuantitativos: (a) invarianza estadística TOST ($\Delta=\pm 5\%$) en chip DNIe~3.0 frente a regresión lineal en servidor; (b) frontera de Pareto entre RPO forense ($N-1$) y tasa IOPS/sobrecarga en MinIO WORM según $N \in \{1, 10, 100, 1000\}$ respecto a $B_{\text{loc}}$.}
+% \label{fig:tost_pareto}
+% \end{figure*}
+
+% --- FIGURA 8: DETECCIÓN HUMANA Y CARGA USABLE (EXP-7) ---
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=\columnwidth]{protocolo_experimental/figs/fig8_usable_security_sus_tlx.pdf}
+% \caption{Comparación intra-sujeto en detección humana de falsificaciones PDF, puntaje SUS \cite{brooke1996} y carga cognitiva NASA-TLX \cite{hart1988} entre lector convencional y el visor de \chasca{}.}
+% \label{fig:usable_security}
+% \end{figure}
+
+\subsection{Discusión Integrada y Amenazas Observadas en Ejecución Real}\label{sec:results_discussion}
+% Guía de redacción (completar tras la ejecución en laboratorio):
+% 1. Contrastar el tiempo total de firma de Ch'asca (incluyendo TSA RFC 3161 y OCSP/CRL) frente a
+%    Doynov et al. [doynov2026] (269.7 ms sin TSA; +148-342 ms TSA en SoftHSM2) y Han & Son [han2025]
+%    (12.22-12.77 s en Ethereum + gas), explicando el aporte de confinar claves en DNIe físico.
+% 2. Discutir la diferencia de detección entre Acrobat/navegador y Ch'asca en EXP-3 y EXP-7 a la luz de
+%    Heher et al. [heher2027] (71.9% engaño) y Last et al. [last2026] (~80% confianza injustificada).
+% 3. Analizar el punto óptimo RPO/IOPS de la frontera Pareto en N frente a Yang et al. [yang2020] (LedgerDB)
+%    y Zhao et al. [zhao2025], justificando cuándo recomendar N=10 o N=100 en ONG.
+% 4. Reportar las amenazas específicas registradas durante la ejecución [wohlin2012]:
+%    variabilidad de red hacia TSA/OCSP externos, efectos residuales de JIT/GC en JVM,
+%    avisos de Local Network Access en Chromium [vlummens2026] y sesgo de aprendizaje en EXP-7.

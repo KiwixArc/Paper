@@ -1,0 +1,18 @@
+experiment_part,variant,anchor_interval_n,outbox_enabled,cycle_or_k,chain_length_before,confirmed_http,persisted_delta,events_lost,detected_status,truncation_detected,notes
+M1C_ANCHOR_ABLATION,V2_NO_ANCHOR,0,TRUE,1,121,115,120,0,VERIFIED_INTACT,FALSE,anchor_file_present=False; k=1; isTampered=False
+M1C_ANCHOR_ABLATION,V2_NO_ANCHOR,0,TRUE,16,121,115,105,0,VERIFIED_INTACT,FALSE,anchor_file_present=False; k=16; isTampered=False
+M1C_ANCHOR_ABLATION,V2_NO_ANCHOR,0,TRUE,100,121,115,21,0,VERIFIED_INTACT,FALSE,anchor_file_present=False; k=100; isTampered=False
+M1C_ANCHOR_ABLATION,V3_ANCHOR_N100,100,TRUE,16,121,115,105,0,VERIFIED_INTACT,FALSE,anchor_file_present=False; k=16; isTampered=False
+M1C_ANCHOR_ABLATION,V3_ANCHOR_N100,100,TRUE,100,121,115,21,0,TAIL_TRUNCATION_OR_REPLACEMENT,TRUE,anchor_file_present=False; k=100; isTampered=True
+M1C_ANCHOR_ABLATION,V3_ANCHOR_N1,1,TRUE,1,121,115,120,0,TAIL_TRUNCATION_OR_REPLACEMENT,TRUE,anchor_file_present=False; k=1; isTampered=True
+M1C_ANCHOR_ABLATION,V3_ANCHOR_N1,1,TRUE,16,121,115,105,0,TAIL_TRUNCATION_OR_REPLACEMENT,TRUE,anchor_file_present=False; k=16; isTampered=True
+M5_SIGKILL_DURABILITY,LEGACY_RAM_QUEUE,10,FALSE,1,42,100,36,64,VERIFIED_INTACT,NA,cycle=1; confirmed_200=100; in_flight_at_kill=64; staged_in_outbox_at_kill=0; persisted_after_recovery=36; lost=64; intact=True
+M5_SIGKILL_DURABILITY,LEGACY_RAM_QUEUE,10,FALSE,2,78,100,32,68,VERIFIED_INTACT,NA,cycle=2; confirmed_200=100; in_flight_at_kill=68; staged_in_outbox_at_kill=0; persisted_after_recovery=32; lost=68; intact=True
+M5_SIGKILL_DURABILITY,LEGACY_RAM_QUEUE,10,FALSE,3,115,100,37,63,VERIFIED_INTACT,NA,cycle=3; confirmed_200=100; in_flight_at_kill=63; staged_in_outbox_at_kill=0; persisted_after_recovery=37; lost=63; intact=True
+M5_SIGKILL_DURABILITY,LEGACY_RAM_QUEUE,10,FALSE,4,148,100,31,69,VERIFIED_INTACT,NA,cycle=4; confirmed_200=100; in_flight_at_kill=69; staged_in_outbox_at_kill=0; persisted_after_recovery=31; lost=69; intact=True
+M5_SIGKILL_DURABILITY,LEGACY_RAM_QUEUE,10,FALSE,5,190,100,38,62,VERIFIED_INTACT,NA,cycle=5; confirmed_200=100; in_flight_at_kill=62; staged_in_outbox_at_kill=0; persisted_after_recovery=38; lost=62; intact=True
+M5_SIGKILL_DURABILITY,TRANSACTIONAL_OUTBOX,10,TRUE,1,108,100,100,0,VERIFIED_INTACT,NA,cycle=1; confirmed_200=100; in_flight_at_kill=69; staged_in_outbox_at_kill=69; persisted_after_recovery=100; lost=0; intact=True
+M5_SIGKILL_DURABILITY,TRANSACTIONAL_OUTBOX,10,TRUE,2,210,100,100,0,VERIFIED_INTACT,NA,cycle=2; confirmed_200=100; in_flight_at_kill=65; staged_in_outbox_at_kill=65; persisted_after_recovery=100; lost=0; intact=True
+M5_SIGKILL_DURABILITY,TRANSACTIONAL_OUTBOX,10,TRUE,3,312,100,100,0,VERIFIED_INTACT,NA,cycle=3; confirmed_200=100; in_flight_at_kill=69; staged_in_outbox_at_kill=69; persisted_after_recovery=100; lost=0; intact=True
+M5_SIGKILL_DURABILITY,TRANSACTIONAL_OUTBOX,10,TRUE,4,414,100,100,0,VERIFIED_INTACT,NA,cycle=4; confirmed_200=100; in_flight_at_kill=67; staged_in_outbox_at_kill=67; persisted_after_recovery=100; lost=0; intact=True
+M5_SIGKILL_DURABILITY,TRANSACTIONAL_OUTBOX,10,TRUE,5,516,100,100,0,VERIFIED_INTACT,NA,cycle=5; confirmed_200=100; in_flight_at_kill=68; staged_in_outbox_at_kill=68; persisted_after_recovery=100; lost=0; intact=True

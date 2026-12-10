@@ -1,0 +1,1 @@
+sample_id,vector_family,attack_subtype,is_malicious,signed_prior_count,chasca_detected,chasca_warning_codes,chasca_severity,acrobat_alerted,browser_viewer_alerted,execution_phase,notes

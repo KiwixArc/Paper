@@ -1,24 +1,19 @@
-\RequirePackage{fix-cm}
-\documentclass[runningheads,twocolumn]{llncs}
+\documentclass[journal,twoside]{IEEEtran}
 
-\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=1.6cm,right=1.6cm,columnsep=0.6cm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[utf8]{inputenc}
 \usepackage[spanish,es-tabla,es-nodecimaldot,es-noquoting]{babel}
-
 \usepackage{microtype}
-\usepackage{etoolbox}
+\usepackage{cite}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{xcolor}
-\PassOptionsToPackage{hyphens}{url}
-\usepackage{url}
+\usepackage{xurl}
 \usepackage{tikz}
-\usetikzlibrary{babel,positioning,arrows.meta,shapes.geometric,fit,backgrounds,calc}
+\usetikzlibrary{babel,positioning,arrows.meta,shapes.geometric,fit,backgrounds,calc,decorations.pathreplacing}
 \usepackage{hyperref}
+\usepackage{orcidlink}
 
 \hypersetup{
     colorlinks=true,
@@ -27,679 +22,748 @@
     urlcolor=blue
 }
 \renewcommand\UrlFont{\color{blue}\rmfamily}
-\appto\UrlBreaks{\do\/\do-\do\_\do.\do=\do?\do&\do:\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
+\newcommand{\bibdoi}[1]{{doi:}~\href{https://doi.org/#1}{\nolinkurl{#1}}}
 
-% Unificación idiomática completa al español para la clase llncs
-\AtBeginDocument{%
-  \shorthandoff{"}%
-  \def\andname{y}%
-  \def\lastandname{ y}%
-  \def\keywordname{\textbf{Palabras clave:}}%
-  \def\ackname{Agradecimientos.}%
-  \def\ethicsname{Declaración ética y protección de datos.}%
-  \def\discintname{Declaración de intereses y uso de IA.}%
-}
 \addto\captionsspanish{%
-  \renewcommand{\abstractname}{Resumen.}%
   \renewcommand{\tablename}{Tabla}%
   \renewcommand{\figurename}{Fig.}%
+  \renewcommand{\abstractname}{Resumen}%
+  \renewcommand{\IEEEkeywordsname}{Palabras clave}%
 }
 
-% Ajuste del entorno abstract para formato de dos columnas sin márgenes excesivos
-\renewenvironment{abstract}{%
-  \par\addvspace{0.35\baselineskip}\small\noindent\textbf{\abstractname}\enspace\ignorespaces
-}{\par\addvspace{0.45\baselineskip}}
+\AtBeginDocument{%
+  \shorthandoff{"}%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\figurename}{Fig.}%
+  \renewcommand{\abstractname}{Resumen}%
+  \renewcommand{\IEEEkeywordsname}{Palabras clave}%
+}
 
-% Contador independiente para algoritmos sin alterar la numeración de tablas
 \newcounter{algoritmo}
 \renewcommand{\thealgoritmo}{\arabic{algoritmo}}
 
-\raggedbottom
-\emergencystretch=2.2em
+\newcommand{\chasca}{\textbf{Ch'asca}}
+\newcommand{\authororcid}[1]{\,\orcidlink{#1}\textsuperscript{[#1]}}
+\emergencystretch=2.4em
+
+% Ajuste tipográfico limpio para distribución IEEE en 12 páginas exactas
+\setlength{\textfloatsep}{7pt plus 1.5pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 1.5pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 1.5pt minus 2pt}
+\setlength{\floatsep}{6pt plus 1.5pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+\let\olditemize\itemize
+\renewcommand\itemize{\olditemize\setlength{\itemsep}{0.8pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+\let\oldenumerate\enumerate
+\renewcommand\enumerate{\oldenumerate\setlength{\itemsep}{0.8pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+\newcommand{\BIBdecl}{\fontsize{7.2pt}{8.1pt}\selectfont\setlength{\itemsep}{0.1pt}}
 
 \begin{document}
 
-% --- METADATOS (Máx. 15 palabras en título) ---
-\title{Arquitectura Zero Trust con DNIe 3.0 y PAdES-LTV para Gestión Documental en ONG de Lima}
+\title{Ch'asca: Arquitectura Zero Trust de Gestión Documental para ONG con Agente Local Endurecido para DNIe 3.0, Validación Forense PAdES y Bitácora Anclada Anti-DBA}
 
-\titlerunning{Arquitectura Zero Trust con DNIe 3.0 en ONG}
+\author{\mbox{Eduardo~Eusebio~Sihuar~Ccotarma-Ttito\authororcid{0009-0001-5979-6395},}\\
+        \mbox{Valentino~Sebastian~Cervantes-Erequita\authororcid{0009-0004-2451-0096}}
+        y~\mbox{Abel~Nehemías~Rosales-Caururu\authororcid{0000-0002-5331-1772}}%
+\thanks{E. E. S. Ccotarma-Ttito, V. S. Cervantes-Erequita y A. N. Rosales-Caururu pertenecen al Programa Académico de Ingeniería de Software, Facultad de Ingeniería, Universidad Peruana de Ciencias Aplicadas (UPC), Av. Salaverry 2255, San Isidro 15076, Lima, Perú (correo: u20211c736@upc.edu.pe; u202110140@upc.edu.pe; pcsiaros@upc.edu.pe).}}
 
-\author{Eduardo Eusebio Sihuar Ccotarma-Ttito\inst{1}\orcidID{0009-0001-5979-6395} \and
-Valentino Sebastian Cervantes-Erequita\inst{1}\orcidID{0009-0004-2451-0096} \and
-Abel Nehemias Rosales-Caururu\inst{1}\orcidID{0000-0002-5331-1772}}
-
-\authorrunning{E. Ccotarma-Ttito et al.}
-
-\institute{Facultad de Ingeniería, Programa Académico de Ingeniería de Software,\\
-Universidad Peruana de Ciencias Aplicadas, Av. Salaverry 2255, San Isidro 15076, Lima, Perú\\
-\email{\{u20211c736, u202110140, pcsiaros\}@upc.edu.pe}}
+\markboth{E. E. S. Ccotarma-Ttito, V. S. Cervantes-Erequita y A. N. Rosales-Caururu}{Ch'asca: Gestión Documental Zero Trust con Agente Endurecido DNIe 3.0, Forensia PA\protect\lowercase{d}ES y Bitácora Anclada}
 
 \maketitle
+\thispagestyle{empty}
 
-% --- RESUMEN EN ESPAÑOL (1 párrafo, honesto respecto al protocolo pendiente de ejecución) ---
 \begin{abstract}
-Los sistemas de gestión documental digital son esenciales para la transparencia y la rendición de cuentas en las organizaciones no gubernamentales (ONG); sin embargo, los repositorios perimetrales tradicionales carecen de vinculación criptográfica por hardware en el cliente, delegan la verificación de firmas a visores PDF vulnerables al engaño visual y exponen las bitácoras ante administradores internos privilegiados. Se diseña, modela formalmente e implementa \textbf{Ch'asca}, una arquitectura web de Confianza Cero (Zero Trust) para la gestión documental en una ONG de Lima Metropolitana que integra el Documento Nacional de Identidad electrónico peruano (DNIe 3.0) y firmas digitales con validación a largo plazo (PAdES-LTV). La solución articula un agente local residente (\texttt{KILLAgent}) endurecido frente a secuestro WebSocket entre sitios y sustitución de resúmenes criptográficos, autenticación en dos fases por reto--respuesta con DNIe 3.0 y JWT en memoria, control de acceso contextual híbrido (RBAC + ABAC), validación determinista cerrada ante fallos en servidor y persistencia dual que separa objetos binarios bajo retención de escritura única y lectura múltiple (WORM) de bitácoras relacionales selladas por fila con HMAC-SHA256 y anclaje externo periódico. Asimismo, se formaliza un protocolo experimental reproducible de estudio de caso único sobre 300 documentos anonimizados o sintéticos equivalentes y 900 vectores de seguridad y latencia (pendiente de ejecución empírica) para evaluar metas superiores al 90\% en autenticación por hardware y al 95\% en precisión PAdES-LTV frente a una línea base tradicional implementada.
-
-\keywords{Confianza cero (Zero Trust) \and Control de acceso basado en atributos (ABAC) \and PAdES-LTV \and Identidad electrónica nacional (DNIe 3.0) \and Tarjetas inteligentes (PKCS\#11) \and Almacenamiento inmutable (WORM).}
+Las organizaciones no gubernamentales (ONG) custodian expedientes auditables bajo legislación de protección de datos, pero sus repositorios suelen depender de perímetros de red, visores PDF susceptibles a falsificación visual y bitácoras expuestas ante administradores de bases de datos (DBA). Se presenta \chasca{}, una plataforma web de Confianza Cero (\textit{Zero Trust}) para una ONG peruana que vincula sesiones y firmas al Documento Nacional de Identidad electrónico (DNIe~3.0). Un agente local endurecido (\texttt{KILLAgent}) enlaza el navegador con el chip vía WebSocket loopback, validación estricta de \texttt{Origin}, sobres Ed25519 (\texttt{signingIntent}), captura nativa del PIN y desconexión PC/SC. El servidor ejecuta autenticación en dos fases, RBAC+ABAC, firma PAdES con sello RFC~3161 y \texttt{/DSS}, inspección forense en ingesta/visor, almacenamiento WORM y bitácora MySQL con \textit{transactional outbox}, HMAC-SHA256 \texttt{v3}, anclaje externo y alertas fuera de banda. Bajo el modelo de adversario formulado, la evaluación empírica alcanza 25/25 rechazos \texttt{Origin} (frente a 0/25 en AutoFirma~v1.9), 45/45 TPR y 0/50 FPR en falsificaciones propias (y 31/32 TPR en ataques públicos de Ruhr-Universit\"at Bochum frente a 7/32 en EU~DSS~v6), 17/17 firmas físicas DNIe~3.0 válidas hasta 2035 en EU~DSS~v6 (15/17 \texttt{PAdES-BASELINE-LT}; dos degradaron a \texttt{adbe.pkcs7.detached} por falta de precarga inicial, corregida en v1.0.6; 241~ms en chip), detección de truncamiento de cola con 0/500 pérdidas ante \texttt{SIGKILL} vía \textit{outbox}, y 5.98~req/s en Azure \texttt{Standard D2s v3}. Código, datos y scripts están archivados en Zenodo.
 \end{abstract}
 
-% --- SECCIÓN 1: INTRODUCCIÓN ---
+\begin{IEEEkeywords}
+Confianza Cero (Zero Trust), documento nacional de identidad electrónico (DNIe), PAdES, bitácoras a prueba de manipulación, agentes locales de firma, análisis forense de documentos PDF, control de acceso basado en atributos.
+\end{IEEEkeywords}
+
+% ==============================================================================
+% I. INTRODUCCIÓN
+% ==============================================================================
 \section{Introducción}\label{sec:intro}
 
-La digitalización administrativa ha convertido a los DMS (Sistemas de Gestión Documental, por sus siglas en inglés) en infraestructuras críticas para recibir, clasificar y custodiar activos institucionales \cite{han2025,satybaldy2022}. No obstante, esta expansión ha incrementado la exposición frente a incidentes de seguridad de alto impacto \cite{swapna2026}. De acuerdo con el informe global de IBM y el Ponemon Institute \cite{ibm2024}, el costo promedio mundial de una filtración de datos alcanzó los 4.88 millones de dólares en 2024 (un incremento interanual del 10\%), mientras que el reporte de investigaciones de brechas de Verizon \cite{verizon2024} documenta que el 35\% de las brechas analizadas involucró actores internos dentro de la propia organización (tanto errores no intencionados como uso indebido de privilegios). Este escenario resulta particularmente crítico para las ONG (Organizaciones No Gubernamentales) de Lima Metropolitana, las cuales gestionan expedientes financieros auditables por entidades cooperantes e información sujeta a la Ley N.º 29733 \cite{ley29733} sobre infraestructuras centralizadas y presupuestos limitados.
+\IEEEPARstart{L}{a} digitalización administrativa ha convertido a los sistemas de gestión documental (DMS, \textit{Document Management Systems}) en infraestructuras críticas para recibir, clasificar y custodiar activos institucionales \cite{han2025,satybaldy2022}. No obstante, esta expansión ha incrementado la exposición frente a incidentes de alto impacto \cite{swapna2026}. Según IBM y el Ponemon Institute \cite{ibm2024}, el costo promedio mundial de una filtración de datos alcanzó los \$4.88 millones en 2024, mientras que Verizon \cite{verizon2024} documenta que el 35\% de las brechas analizadas involucró actores internos. Este escenario resulta crítico para las organizaciones no gubernamentales (ONG) peruanas, las cuales gestionan expedientes auditables por cooperantes bajo la Ley N.º~29733 \cite{ley29733} y su reglamento D.S. N.º~016-2024-JUS \cite{ds016} con presupuestos operativos restringidos.
 
-Históricamente, los repositorios documentales han dependido de modelos perimetrales tipo ``castillo y foso'' (\textit{castle-and-moat}), los cuales conceden confianza implícita dentro de la red interna \cite{soni2026,nam2026}. Para superar sus fallas frente al movimiento lateral y a las amenazas internas (\textit{insider threats}), el paradigma ZTA (Arquitectura de Confianza Cero, por sus siglas en inglés), formalizado en el estándar NIST (Instituto Nacional de Estándares y Tecnología) SP 800-207 \cite{rose2020}, impone el principio de ``nunca confiar, siempre verificar'' mediante verificación explícita por sesión, privilegio mínimo y evaluación continua del contexto \cite{nam2026,sammartino2026,alenezi2026}.
-
-Sin embargo, el examen de la literatura reciente revela cuatro brechas estructurales que dificultan su adopción en ONG locales:
+Los repositorios tradicionales han dependido de modelos perimetrales que conceden confianza implícita dentro de la red interna \cite{soni2026,nam2026}. Para contener el movimiento lateral y el abuso de privilegios internos, la arquitectura de Confianza Cero (ZTA, \textit{Zero Trust Architecture}), formalizada en NIST SP~800-207 \cite{rose2020}, impone verificación explícita por sesión, privilegio mínimo y evaluación continua del contexto \cite{nam2026,sammartino2026,alenezi2026}. Sin embargo, su adopción práctica en ONG enfrenta cuatro brechas estructurales:
 \begin{enumerate}
-    \item \textbf{Insuficiencia del control estático y costo de redes descentralizadas:} Los DMS basados en RBAC (Control de Acceso Basado en Roles) estático no contienen el abuso de credenciales por un DBA (Administrador de Bases de Datos) \cite{han2025,soni2026}. Por su parte, las soluciones que combinan IPFS (Sistema de Archivos Interplanetario) y contratos inteligentes en Ethereum introducen costos transaccionales variables (\textit{gas}) y latencias de confirmación superiores a 12 s \cite{han2025,swapna2026}, mientras que las suites ZTNA comerciales exigen entre 60\,000 y 100\,000 USD anuales \cite{swapna2026}.
-    \item \textbf{Aislamiento de navegadores frente al hardware criptográfico ciudadano:} Aunque las firmas PAdES (Firmas Electrónicas Avanzadas en PDF) otorgan validez jurídica equivalente a la manuscrita \cite{doynov2026,etsi2024,ley27269}, el aislamiento (\textit{sandboxing}) de los navegadores web impide acceder directamente al estándar PKCS\#11 (Estándares de Criptografía de Clave Pública \#11) del DNIe 3.0 sin delegar claves privadas a módulos comerciales en la nube \cite{liu2026,reniec2025}. A su vez, exponer servicios locales en bucle invertido (\textit{loopback}) introduce una superficie de ataque específica que debe endurecerse.
-    \item \textbf{Vulnerabilidad de engaño visual en visores PDF:} Heher et al. \cite{heher2027} demostraron mediante los vectores \textit{Genuine PDF Forgeries} que el 71.9\% de los usuarios y cinco de cada seis procesos reales aceptan documentos con apariencia visual falsificada porque la norma ISO 32000-2 desvincula la representación gráfica respecto del certificado X.509 real.
-    \item \textbf{Desconexión entre ciclo de vida documental y trazabilidad inmutable:} Persiste la ausencia de bitácoras relacionales resistentes a la eliminación selectiva y al truncamiento de cola en el motor de base de datos bajo normativas locales de privacidad \cite{alenezi2026,saricicek2026}.
+    \item \textbf{Insuficiencia del control estático y costo comercial:} Los DMS con control de acceso basado en roles (RBAC) estático no contienen la alteración directa de registros por un administrador de base de datos (DBA) \cite{han2025,soni2026}. Las alternativas basadas en IPFS y Ethereum introducen tarifas variables (\textit{gas}) y latencias superiores a 12~s \cite{han2025,swapna2026}, mientras que las plataformas ZTNA comerciales exigen entre \$60\,000 y \$100\,000 anuales \cite{swapna2026}.
+    \item \textbf{Aislamiento del navegador frente al hardware ciudadano:} Aunque la firma digital dentro de la Infraestructura Oficial de Firma Electrónica (IOFE) posee equivalencia jurídica \cite{ley27269,ds052} mediante PAdES (\textit{PDF Advanced Electronic Signatures}) \cite{etsi2024}, los navegadores impiden acceder directamente al módulo PKCS\#11 \cite{pkcs11v31} del DNIe~3.0 \cite{reniec2025} sin delegar claves privadas a la nube \cite{liu2026}. Exponer un puente local en \texttt{127.0.0.1} abre a su vez vectores de secuestro entre sitios y acceso silencioso web-a-aplicación \cite{vlummens2026}.
+    \item \textbf{Engaño visual en visores PDF:} Heher et al. \cite{heher2027} demostraron mediante los vectores \textit{Genuine PDF Forgeries} (A1--A3) que el 71.9\% de los usuarios y 9 de 13 lectores automáticos aceptan falsificaciones porque ISO~32000-2 \cite{iso32000} desvincula la apariencia visual (\texttt{/AP}) del certificado X.509 real. Esto coincide con hallazgos recientes de seguridad usable en \textit{IdentitySign} \cite{last2026} y con ataques sobre actualizaciones incrementales y certificación \cite{mladenov2019,mainka2021,rohlmann2021}.
+    \item \textbf{Desconexión entre ciclo documental y auditoría anti-DBA:} Persiste la ausencia de bitácoras relacionales resistentes a modificaciones y truncamiento de cola \cite{schneier1999,crosby2009,ma2009,yang2020,zhao2025} articuladas con derechos ARCO (Acceso, Rectificación, Cancelación y Oposición) y trazabilidad por expediente \cite{alenezi2026,saricicek2026}.
 \end{enumerate}
 
-Para abordar estas brechas, se presenta el diseño formal, análisis de superficie de ataque e implementación arquitectónica de \textbf{Ch'asca}, una plataforma web ZTA para la gestión documental en una ONG de Lima Metropolitana que integra el DNIe 3.0 del RENIEC \cite{reniec2025} y firmas PAdES-LTV \cite{doynov2026,etsi2024}. Las contribuciones principales son:
+Para cerrar estas brechas, se presenta el diseño formal, la remediación de superficie de ataque y la evaluación empírica de \chasca{}, una plataforma web ZTA para ONG que integra el DNIe~3.0 y firmas PAdES-BASELINE-LT. Sus contribuciones principales son:
 \begin{itemize}
-    \item \textbf{(i) Intermediación criptográfica local endurecida bajo ZTA:} Se diseña e implementa el agente residente \texttt{KILLAgent} (\texttt{wss://127.0.0.1:3000} + \texttt{PKCS\#11}) con validación estricta de \texttt{Origin} conforme a RFC 6454 \cite{rfc6454}, token de emparejamiento por sesión, captura aislada de PIN, monitoreo físico por \textit{heartbeat} PC/SC y defensa contra sustitución de hash.
-    \item \textbf{(ii) Orquestación y validación determinista PAdES-LTV en servidor:} Se formaliza un flujo de firma que transfiere únicamente un resumen SHA-256 de 32 bytes al chip, incrusta evidencias RFC 3161 y OCSP/CRL en el diccionario \texttt{/DSS} y ejecuta verificación cerrada ante fallos (\textit{fail-closed}) en servidor contra los vectores A1--A3 \cite{heher2027}.
-    \item \textbf{(iii) Persistencia híbrida inmutable con anclaje externo periódico:} Se combina almacenamiento MinIO S3 bajo políticas WORM (Escritura Única, Lectura Múltiple) con una bitácora MySQL \textit{append-only} sellada por fila mediante HMAC-SHA256 e incrementos anclados periódicamente en WORM cada $N$ eventos, logrando inserción y verificación por fila en $\mathcal{O}(1)$ y auditoría integral de cadena en $\mathcal{O}(n)$ resistente a truncamiento de cola.
-    \item \textbf{(iv) Modelo explícito de adversario y protocolo experimental reproducible:} Se delimitan formalmente los adversarios dentro y fuera de alcance, y se especifica un protocolo de validación empírica de estudio de caso único ($N_{\text{doc}}=300$ documentos y $M=900$ ensayos con consideraciones éticas bajo la Ley N.º 29733), dejando clara su ejecución como etapa experimental inmediata.
+    \item \textbf{(i) Intermediación local endurecida y vinculación física:} El agente \texttt{KILLAgent} (\texttt{wss://127.0.0.1:3000}) actúa como puente exclusivo entre la SPA (\textit{Single-Page Application}) y el chip ---el servidor nunca accede a \texttt{127.0.0.1}---, impone validación estricta pre-normalización de \texttt{Origin} (RFC~6454 \cite{rfc6454}), verifica sobres \texttt{signingIntent} Ed25519 anti-\textit{replay}, captura el PIN en un arreglo mutable protegido contra capturas y revoca la sesión por eventos PC/SC \texttt{SCardGetStatusChange} ($<4$~ms locales).
+    \item \textbf{(ii) Separación de propósitos, firma PAdES-BASELINE-LT y defensa forense:} Separa el reto de autenticación (\texttt{digitalSignature}) de la firma documental (\texttt{nonRepudiation}, \texttt{DigestInfo} RFC~8017 \cite{rfc8017}), calcula atributos firmados DER bajo \texttt{ETSI.CAdES.detached} (RFC~5035 \cite{rfc5035}), incrusta sello de tiempo RFC~3161 \cite{rfc3161} y diccionario \texttt{/DSS} completo en servidor, e inspecciona cada PDF en ingesta, visor y firma contra vectores A1--A3, \textit{Shadow} y \texttt{/DocMDP}.
+    \item \textbf{(iii) Persistencia dual con \textit{transactional outbox}, serialización v3 y alerta fuera de banda:} Combina MinIO S3 bajo bloqueo WORM \texttt{COMPLIANCE} con una bitácora MySQL protegida por disparadores \texttt{append-only}, registro durable previo en tabla \textit{transactional outbox} para eventos de trazabilidad ARCO (\texttt{DOC\_VIEWED}), encadenamiento HMAC-SHA256 de nueve campos con prefijos de longitud UTF-8 (eliminando colisiones de frontera), anclaje externo periódico en WORM y emisión de alertas de manipulación en un canal separado (\texttt{audit-alerts/}) sin contaminar la tabla comprometida.
+    \item \textbf{(iv) Evaluación empírica integral con \textit{baselines} externos y ablaciones:} Abarca siete bloques experimentales reales (\texttt{EXP-1} a \texttt{EXP-7}) que contrastan el agente local frente a AutoFirma~v1.9 en vectores CSWSH/\texttt{Origin}, el analizador forense sobre 95 PDFs propios y un corpus público externo de 55 PDFs (ataques de Ruhr-Universit\"at Bochum y resoluciones IOFE de INDECOPI) frente a EU~DSS~v6, \texttt{pyHanko~0.38.2} y Chromium PDFium, 17 ceremonias PAdES con DNIe~3.0 físico, ablaciones de anclaje WORM (v2 sin ancla vs.\ v3 anclado) y durabilidad ante \texttt{SIGKILL} (cola RAM vs.\ \textit{outbox}), controles RBAC/ABAC/OCSP \textit{fail-closed} y escalado local frente a Azure \texttt{Standard D2s v3} en Brasil tras túnel Cloudflare, con artefactos públicos con DOI en Zenodo (Sección~\ref{sec:setup}).
 \end{itemize}
 
-El artículo se organiza así: la Sección~\ref{sec:background} presenta los antecedentes técnicos y normativos; la Sección~\ref{sec:contribution} formula el problema, el modelo de adversario y la arquitectura propuesta; la Sección~\ref{sec:related} contrasta el estado del arte; la Sección~\ref{sec:design} detalla el diseño C4, la seguridad de \texttt{KILLAgent}, los algoritmos y el despliegue; la Sección~\ref{sec:experiments} define el protocolo experimental, aspectos PKI y éticos, y las amenazas a la validez; y la Sección~\ref{sec:conclusions} sintetiza las conclusiones y el trabajo futuro.
+El artículo continúa así: la Sección~\ref{sec:background} presenta los fundamentos técnicos y normativos; la Sección~\ref{sec:related} analiza los trabajos relacionados; la Sección~\ref{sec:problem} formula el problema y el modelo de adversario; la Sección~\ref{sec:architecture} detalla la arquitectura, algoritmos y despliegue de \chasca{}; la Sección~\ref{sec:experiments} reporta los resultados de \texttt{EXP-1} a \texttt{EXP-7}; la Sección~\ref{sec:discussion} discute los hallazgos, implicancias de dimensionamiento y amenazas a la validez; y la Sección~\ref{sec:conclusions} sintetiza las conclusiones.
 
-% --- SECCIÓN 2: CONTEXTO, ANTECEDENTES Y VISIÓN GENERAL ---
-\section{Contexto, Antecedentes y Visión General}\label{sec:background}
+% ==============================================================================
+% II. FUNDAMENTOS TÉCNICOS Y NORMATIVOS
+% ==============================================================================
+\section{Fundamentos Técnicos y Normativos}\label{sec:background}
 
 \subsection{Arquitectura Zero Trust y Control Contextual Híbrido}
-El estándar NIST SP 800-207 divide una infraestructura ZTA en el Plano de Control y el Plano de Datos \cite{rose2020,nam2026}. Cada transacción sobre un recurso es interceptada por un PEP (Punto de Aplicación de Políticas), que bloquea la sesión hasta que el PDP (Punto de Decisión de Políticas) ---integrado por el Motor de Políticas (PE) y el Administrador de Políticas (PA) bajo reglas del PAP--- autorice el acceso según el contexto vigente \cite{soni2026,nam2026}. Para superar las limitaciones de RBAC estático en flujos multidepartamentales, el estándar NIST SP 800-162 combina RBAC con ABAC (Control de Acceso Basado en Atributos) \cite{hu2014,swapna2026}, evaluando atributos del sujeto, del expediente (confidencialidad y estado) y del entorno (dirección IP, validez mTLS y presencia física del hardware) bajo privilegio mínimo \cite{soni2026,sethi2026,alenezi2026}.
+El estándar NIST SP~800-207 separa la infraestructura ZTA en Plano de Control y Plano de Datos \cite{rose2020,nam2026}, mientras NIST SP~800-207A \cite{chandramouli2023} extiende la imposición granular hacia aplicaciones multi-ubicación. Cada solicitud es interceptada por un Punto de Aplicación de Políticas (PEP) que consulta a un Punto de Decisión de Políticas (PDP) regido por un Punto de Administración (PAP) \cite{soni2026,nam2026}. Al combinar RBAC con Control de Acceso Basado en Atributos (ABAC, NIST SP~800-162 \cite{hu2014,swapna2026}), el PDP evalúa atributos del sujeto, del expediente (sensibilidad y estado) y del entorno (IP, vigencia física del token y re-autenticación reciente) bajo denegación implícita \cite{cutler2024,soni2026,sethi2026,alenezi2026}.
 
 \subsection{Infraestructura del DNIe 3.0 y Marco Normativo}
-En el Perú, la Ley N.º 27269 (Ley de Firmas y Certificados Digitales) establece la equivalencia funcional entre la firma manuscrita y la firma digital generada dentro de la IOFE (Infraestructura Oficial de Firma Electrónica) \cite{ley27269,reniec2025}. Asimismo, el tratamiento de expedientes con datos personales se rige por la Ley N.º 29733 y el ejercicio de los derechos ARCO (Acceso, Rectificación, Cancelación y Oposición) \cite{ley29733}, mientras que la organización archivística adopta la norma ISO 15489-1 \cite{iso15489}.
+En el Perú, la Ley N.º~27269 y su reglamento D.S. N.º~052-2008-PCM otorgan equivalencia jurídica a la firma digital emitida dentro de la IOFE \cite{ley27269,ds052}. El tratamiento de datos personales se sujeta a la Ley N.º~29733 y D.S. N.º~016-2024-JUS \cite{ley29733,ds016}, exigiendo consentimiento previo y atención ARCO, mientras la gestión archivística sigue ISO~15489-1 \cite{iso15489}, metadatos ISO~23081-1 \cite{iso23081} y preservación PDF/A según ISO~19005-2 \cite{iso19005}. Físicamente, el DNIe~3.0 \cite{reniec2025} cumple ISO/IEC~7816-4 \cite{iso7816} mediante lectoras PC/SC \cite{liu2026}, operando como dispositivo seguro de creación de firma comparable en función al QSCD de eIDAS~2.0 \cite{eidas2024}: aloja claves RSA-2048 separadas para autenticación (\texttt{digitalSignature}, ranura~0) y firma (\texttt{nonRepudiation}, ranura~1) protegidas por PIN vía PKCS\#11 \cite{pkcs11v31,doynov2026}.
 
-Físicamente, el DNIe 3.0 cumple la norma ISO/IEC 7816 y opera mediante lectores USB PC/SC (Computadora Personal/Tarjeta Inteligente) \cite{reniec2025,liu2026}. El chip actúa como QSCD (Dispositivo Cualificado de Creación de Firmas): custodia internamente las claves privadas asimétricas y exige autorización por PIN mediante la interfaz PKCS\#11 \cite{reniec2025,doynov2026}. Al estar bloqueado el acceso directo a PC/SC desde navegadores web por aislamiento de seguridad, se precisa un puente residente local controlado \cite{liu2026,satybaldy2022}.
+\subsection{Estándar PAdES-BASELINE-LT, Engaño Visual y Persistencia Dual}
+ISO~32000-2 admite actualizaciones incrementales sin invalidar firmas previas \cite{iso32000,heher2027}. Sobre esta base, ETSI~EN~319~142-1 \cite{etsi2024} y ETSI~EN~319~102-1 \cite{etsi319102} definen los perfiles incrementales incrustando un bloque CMS (RFC~5652 \cite{rfc5652}) en \texttt{/Contents} sobre \texttt{/ByteRange}: B-B (\texttt{ETSI.CAdES.detached} y atributos firmados RFC~5035 \cite{rfc5035}), B-T (sello de Autoridad de Sellado de Tiempo ---TSA--- RFC~3161 \cite{rfc3161,rfc5816}), B-LT (diccionario \texttt{/DSS} con certificados, respuestas OCSP RFC~6960 \cite{rfc6960} y listas CRL RFC~5280 \cite{rfc5280}) y B-LTA (sellos de documento periódicos).
 
-\subsection{Estándar PAdES-LTV, Engaño Visual y Persistencia Dual}
-La norma ISO 32000-2 permite actualizaciones incrementales en PDF sin invalidar firmas previas \cite{iso32000,heher2027}, sobre la cual ETSI EN 319 142-1 define PAdES incrustando un objeto CMS (\textit{Cryptographic Message Syntax}, RFC 5652) en el campo \texttt{/Contents} calculado sobre \texttt{/ByteRange} \cite{etsi2024,rfc5652,doynov2026}. Para preservar el valor probatorio tras la expiración del certificado, PAdES-LTV incorpora en el diccionario \texttt{/DSS} sellos de tiempo RFC 3161 \cite{rfc3161} y evidencias OCSP/CRL de no revocación.
+Como ilustra la Fig.~\ref{fig:pades_lt_structure}, el cálculo criptográfico de \texttt{/ByteRange} deja fuera el relleno hexadecimal de \texttt{/Contents} y no liga semánticamente las apariencias \texttt{/AP} con la identidad X.509 ni impide por sí solo modificaciones visuales en actualizaciones incrementales posteriores (\textit{Shadow}) o violaciones \texttt{/Perms /DocMDP} \cite{heher2027,mladenov2019,mainka2021,rohlmann2021}. Para proteger tanto el binario PDF/A como su rastro de eventos sin incurrir en latencias de blockchain \cite{han2025}, la persistencia dual combina almacenamiento S3 WORM cifrado con AES-256 y bitácoras relacionales encadenadas con HMAC-SHA256 y anclaje externo \cite{schneier1999,crosby2009,ma2009,yang2020,zhao2025}.
 
-No obstante, como muestra la Fig.~\ref{fig:pades_ltv_structure}, ISO 32000-2 excluye la apariencia gráfica (\texttt{/AP}) de la validación criptográfica \cite{iso32000,heher2027}. En los ataques \textit{Genuine PDF Forgeries} (A1--A3), el atacante combina una firma válida con un bloque visual suplantado, engañando al 69.2\% (9/13) de los visores automáticos auditados en laboratorio \cite{heher2027,kim2025}. Por ello, la verificación de identidad debe imponerse en servidor bajo lógica \textit{fail-closed} \cite{doynov2026,heher2027}. Adicionalmente, para mitigar la manipulación de registros por administradores internos sin latencias de blockchain \cite{han2025}, la persistencia híbrida separa los binarios PDF/A bajo bloqueo de objetos S3 WORM cifrados con AES-256 de una bitácora relacional \textit{append-only} protegida criptográficamente con HMAC-SHA256 y anclaje externo periódico \cite{soni2026,doynov2026}.
-
-% --- FIGURA 1 (ANCHO COMPLETO DE DOS COLUMNAS, SIN RECORTES NI SOLAPES) ---
+% --- FIGURA 1: ANATOMÍA DE BYTES PDF / PAdES-LT Y SUPERFICIES DE ATAQUE ---
 \begin{figure*}[t]
 \centering
-\resizebox{\textwidth}{!}{%
+\resizebox{0.93\textwidth}{!}{%
 \begin{tikzpicture}[
-    font=\scriptsize,
-    box/.style={draw=blue!45!black, fill=white, rounded corners=2pt, align=center, inner sep=4pt, minimum height=0.85cm},
-    rbox/.style={draw=red!55!black, fill=white, rounded corners=2pt, align=center, inner sep=4pt, minimum height=0.85cm},
-    gbox/.style={draw=teal!60!black, fill=teal!8, rounded corners=2pt, align=center, inner sep=4pt, minimum height=0.85cm},
-    arr/.style={-{Stealth[length=4pt]}, line width=0.65pt, draw=black!70}
+    font=\footnotesize,
+    blk/.style={draw=blue!55!black, fill=white, rounded corners=2pt, align=center, inner sep=4pt, minimum height=1.18cm},
+    hole/.style={draw=orange!75!black, fill=orange!10, dashed, rounded corners=2pt, align=center, inner sep=4pt, minimum height=1.18cm},
+    att/.style={draw=red!65!black, fill=red!6, rounded corners=2pt, align=left, inner sep=4pt, minimum height=0.95cm},
+    def/.style={draw=teal!65!black, fill=teal!8, rounded corners=2pt, align=left, inner sep=4pt, minimum height=0.95cm},
+    arr/.style={-{Stealth[length=4pt]}, line width=0.7pt, draw=black!75}
 ]
-% Panel (a): izquierda
-\draw[draw=blue!55!black, fill=blue!3, rounded corners=3pt] (-8.45,-2.55) rectangle (-0.25,2.25);
-\node[anchor=north, font=\scriptsize\bfseries, text=blue!55!black] at (-4.35,2.15) {(a) Estructura PDF/A con PAdES-LTV};
+% Banda superior: estructura lineal de bytes del PDF
+\draw[draw=blue!50!black, fill=blue!2, rounded corners=3pt] (-8.9,0.25) rectangle (8.9,2.85);
+\node[anchor=north west, font=\footnotesize\bfseries, text=blue!55!black] at (-8.75,2.75) {(a) Disposición lineal de bytes en ISO~32000-2 / ETSI PAdES-BASELINE-LT};
 
-\node[box, fill=blue!9, text width=7.3cm] (br) at (-4.35,1.25)
-    {\textbf{Flujo binario cubierto por \texttt{/ByteRange}}\\
-     {\tiny \texttt{[0..offset1, offset2..EOF]} (ISO 32000-2)}};
+\node[blk, fill=blue!8, text width=3.1cm] (b1) at (-7.0,1.45)
+    {\textbf{Rango 1 (\texttt{0..b1})}\\ {\scriptsize \texttt{\%PDF-1.4} + Cuerpo\\ + \texttt{/AP} + Dic. \texttt{/Sig}}};
+\node[hole, text width=3.4cm] (cms) at (-3.35,1.45)
+    {\textbf{Hueco \texttt{/Contents} (CMS)}\\ {\scriptsize Fuera de \texttt{/ByteRange}\\ RSA-2048 + TSA RFC~3161}};
+\node[blk, fill=blue!8, text width=3.0cm] (b2) at (0.30,1.45)
+    {\textbf{Rango 2 (\texttt{b2..b3})}\\ {\scriptsize Objetos restantes,\\ \texttt{xref} y \texttt{trailer}}};
+\node[blk, fill=teal!8, draw=teal!60!black, text width=4.3cm] (dss) at (4.45,1.45)
+    {\textbf{Actualización Incremental \texttt{/DSS}}\\ {\scriptsize \texttt{/Certs} + \texttt{/OCSPs} + \texttt{/CRLs} + \texttt{/VRI}}};
+\node[hole, draw=red!65!black, fill=red!7, text width=1.65cm] (inc) at (7.80,1.45)
+    {\textbf{Post-Firma}\\ {\scriptsize \textit{Shadow} / \texttt{A2}}};
 
-\node[box, text width=3.45cm] (cms) at (-6.25,0.0)
-    {\textbf{\texttt{/Contents} (CMS RFC 5652)}\\
-     {\tiny Firma RSA-2048 + Token TSA}};
+% Llave de cobertura ByteRange
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, draw=blue!65!black, line width=0.75pt]
+    (-8.55,0.68) -- (1.80,0.68) node[midway, below=3pt, font=\scriptsize\bfseries, text=blue!65!black]
+    {Cubierto criptográficamente por \texttt{/ByteRange [0, b1, b2, b3]} (excepto hueco \texttt{/Contents})};
 
-\node[box, text width=3.45cm] (dss) at (-2.45,0.0)
-    {\textbf{Diccionario \texttt{/DSS}}\\
-     {\tiny Respuestas OCSP + Listas CRL}};
+% Banda inferior: superficies de ataque vs defensa
+\draw[draw=red!55!black, fill=red!2, rounded corners=3pt] (-8.9,-2.25) rectangle (8.9,-0.05);
+\node[anchor=north west, font=\footnotesize\bfseries, text=red!60!black] at (-8.75,-0.15) {(b) Superficies de ataque no cubiertas por validación CMS estándar y defensa en servidor};
 
-\node[gbox, text width=7.3cm] (x509) at (-4.35,-1.55)
-    {\textbf{Identidad Criptográfica Real en Certificado X.509}\\
-     {\tiny \texttt{serialNumber = DNI\_Titular} validado contra RENIEC PKI}};
+\node[att, text width=5.4cm] (atk1) at (-5.95,-1.35)
+    {\textbf{A1--A3 (\textit{Genuine PDF Forgeries} \cite{heher2027}):}\\
+     {\scriptsize A1 altera texto \texttt{/AP} frente a X.509; A2 inyecta \texttt{/Stamp}/\texttt{/Widget} raster; A3 omite \texttt{/Type /Sig}.}};
+\node[att, text width=5.1cm] (atk2) at (-0.15,-1.35)
+    {\textbf{\textit{Shadow} y \texttt{/DocMDP} \cite{mainka2021,rohlmann2021}:}\\
+     {\scriptsize Actualización incremental post-firma reemplaza capas visibles manteniendo válido el CMS original.}};
+\node[def, text width=5.8cm] (chdef) at (5.75,-1.35)
+    {\textbf{Defensa \chasca{} (Analizador Forense PDF):}\\
+     {\scriptsize Ejecutada en ingesta, \texttt{viewer-summary} y post-firma: cruza X.509 vs.\ \texttt{/AP}, escanea anotaciones/raster y audita \texttt{ByteRange} + \texttt{DocMDP}.}};
 
-\draw[arr] (br.south -| cms) -- (cms.north);
-\draw[arr] (br.south -| dss) -- (dss.north);
-\draw[arr] (cms.south) -- (cms.south |- x509.north);
-\draw[arr] (dss.south) -- (dss.south |- x509.north);
-
-% Panel (b): derecha
-\draw[draw=red!60!black, fill=red!3, rounded corners=3pt] (0.25,-2.55) rectangle (8.45,2.25);
-\node[anchor=north, font=\scriptsize\bfseries, text=red!60!black] at (4.35,2.15) {(b) Brecha Visual (\textit{Genuine PDF Forgeries})};
-
-\node[rbox, fill=orange!10, text width=7.3cm] (ap) at (4.35,1.25)
-    {\textbf{Lienzo Visual PDF (\texttt{/AP} Apariencia no autenticada)}\\
-     {\tiny Texto superpuesto: ``\textit{Firmado por: Director General}''}};
-
-\node[rbox, fill=red!9, text width=7.3cm] (vec) at (4.35,0.0)
-    {\textbf{Vectores A1 (vinculado), A2 (anotación) y A3 (sin firma)}\\
-     {\tiny 71.9\% de engaño en visores cliente convencionales \cite{heher2027}}};
-
-\node[gbox, text width=7.3cm] (def) at (4.35,-1.55)
-    {\textbf{Defensa Ch'asca (\textit{Fail-Closed} en Servidor)}\\
-     {\tiny Verificación determinista: $ID(Cert_{d^*}) \equiv ID(u)$ antes de persistir}};
-
-\draw[arr] (ap.south) -- (vec.north);
-\draw[arr, draw=teal!60!black] (vec.south) -- (def.north);
+\draw[arr, draw=red!65!black] (b1.south) -- (atk1.north);
+\draw[arr, draw=red!65!black] (inc.south) -- (atk2.north -| inc.south);
+\draw[arr, draw=teal!65!black] (atk1.east) -- (atk2.west);
+\draw[arr, draw=teal!65!black] (atk2.east) -- (chdef.west);
 \end{tikzpicture}%
 }
-\caption{Estructura interna de un documento PDF/A firmado bajo el estándar PAdES-LTV y mitigación de la brecha de percepción visual: (a) cobertura criptográfica de \texttt{/ByteRange}, objeto CMS \texttt{SignedData} en \texttt{/Contents} y evidencias de longevidad en \texttt{/DSS}; (b) desconexión entre la apariencia visual no autenticada (\texttt{/AP}) explotada en \textit{Genuine PDF Forgeries} y la verificación determinista de identidad en el servidor \cite{doynov2026,heher2027}.}
-\label{fig:pades_ltv_structure}
+\caption{Anatomía estructural PAdES-BASELINE-LT en ISO~32000-2 y mitigación forense: (a) cobertura de \texttt{/ByteRange}, hueco hexadecimal \texttt{/Contents}, diccionario incremental \texttt{/DSS} y cola posterior a la firma; (b) vectores A1--A3 \cite{heher2027} y \textit{Shadow}/\texttt{DocMDP} \cite{mainka2021,rohlmann2021} interceptados en servidor.}
+\label{fig:pades_lt_structure}
 \end{figure*}
 
-% --- SECCIÓN 3: CONTRIBUCIÓN PRINCIPAL ---
-\section{Contribución Principal}\label{sec:contribution}
+% ==============================================================================
+% III. TRABAJOS RELACIONADOS
+% ==============================================================================
+\section{Trabajos Relacionados}\label{sec:related}
 
-\subsection{Formulación del Problema y Modelo de Adversario}
-En una ONG de Lima Metropolitana, cada expediente digital en formato PDF/A transita secuencialmente por la máquina de estados $\mathcal{S} = \{$\textit{Borrador}, \textit{En Revisión}, \textit{Pendiente de Firma}, \textit{Firmado}, \textit{Archivado}$\}$, interviniendo cinco roles organizacionales (Alta Dirección, Coordinadores de Proyectos, Personal Financiero, Asistentes Administrativos y Personal de TI) bajo supervisión de entidades cooperantes y fiscalizadoras. Sea $\mathcal{U}$ el conjunto de usuarios, $\mathcal{D}$ el de documentos y $\mathcal{A}$ el de acciones. Una solicitud en el instante $t$ se define como $req_t = \langle u, d, a, C_{env} \rangle$, donde $u \in \mathcal{U}$, $d \in \mathcal{D}$, $a \in \mathcal{A}$ y $C_{env}$ reúne atributos de ejecución (IP de origen, unidad orgánica, vigencia de la sesión de hardware y presencia física del chip DNIe 3.0). Se busca diseñar una función determinista $\Phi(req_t) \rightarrow \{1, 0\}$ que satisfaga cuatro invariantes acotadas a un modelo explícito de adversario.
+Se realizó una revisión estructurada de la literatura en \textit{Scopus}, \textit{Web of Science}, \textit{IEEE Xplore}, \textit{ScienceDirect}, \textit{ACM Digital Library}, \textit{USENIX} y \textit{MDPI} con la cadena \textit{(``Zero Trust'' OR ``ZTNA'') AND (``document management'' OR ``digital signature'' OR ``PAdES'' OR ``smart card'' OR ``immutable audit'')}, cubriendo estudios revisados por pares entre enero de 2022 y noviembre de 2026 (incluidos dos trabajos asignados a volúmenes con fecha editorial de 2027) junto con estándares fundacionales \cite{rose2020,chandramouli2023,hu2014,etsi2024,etsi319102,eidas2024,iso32000,iso27001,schneier1999,crosby2009,ma2009}.
 
-\paragraph{Modelo de Adversario.} Se consideran tres perfiles de atacante con capacidades acotadas y se delimitan explícitamente los supuestos fuera de alcance:
+\subsection{Arquitecturas Zero Trust y Políticas Cifradas}
+Las revisiones recientes muestran una brecha entre NIST SP~800-207 \cite{rose2020} y su operación real. Nam et al. \cite{nam2026} evaluaron 53 revisiones y 50 estudios de confianza en ZTA, hallando que el 68\% se prueba solo en simuladores sintéticos y el monitoreo de bitácoras alcanza la menor madurez (0.6/2.0). Swapna et al. \cite{swapna2026} analizaron 73 trabajos ($\kappa=0.87$) y reportaron solo un 14\% de despliegues reales, con costos comerciales de \$60\,000 a \$100\,000 anuales.
+
+En infraestructura, Sammartino y Schneider \cite{sammartino2026} modelaron tejidos Cisco SD-Access con gemelos digitales ($10^5$ corridas), reduciendo 78.3\% el riesgo de base de datos sin contener credenciales comprometidas sobre rutas autorizadas. En el borde, Lu \cite{lu2027} integró vTPM e IMA sobre KubeEdge aislando nodos en 3.19~s (91.33\%), aunque con solo 20\% de recuperación tras particiones y 294.6~s ante reinicios de cadena de arranque. En la capa aplicativa, NIST SP~800-207A \cite{chandramouli2023} impulsa motores deterministas de políticas como \texttt{Cedar} \cite{cutler2024} (verificación formal en Lean y baja latencia), mientras Alenezi \cite{alenezi2026} propuso un modelo de madurez ($\alpha=0.7644$) sin artefacto ejecutable. Para proteger políticas ABAC \cite{hu2014}, Soni et al. \cite{soni2026} propusieron \texttt{MAPE-ZT} (96.3\%--96.7\% en 5.40--5.76~ms, decayendo a 35.48~ops/s con $10^4$ reglas) y Sethi y Dhal \cite{sethi2026} diseñaron \texttt{SMART-CPABE} sobre la curva heredada \texttt{SS512} ($\approx 80$~bits), ambos sin firma PAdES ni protección frente a un DBA.
+
+\subsection{Identidad, Tarjetas Inteligentes, PAdES-LT y Persistencia}
+En identidad digital, eIDAS~2.0 \cite{eidas2024} impulsa carteras móviles para firmas cualificadas; Satybaldy et al. \cite{satybaldy2022} aplicaron DID sobre IPFS/Ethereum con claves en software; Kim et al. \cite{kim2025} lograron firmas anónimas por atributos (1.824~ms de verificación, incompatibles con rendición nominal ante cooperantes); y Liu et al. \cite{liu2026} presentaron credenciales \texttt{cbAC} sobre BLS12-381 (576~ms en STM32), curva ausente en tarjetas PKCS\#11 vigentes. Respecto a puentes locales, Vlummens et al. \cite{vlummens2026} (USENIX Security~2026) revelaron el abuso de servidores \texttt{localhost} mediante HTTP y WebSockets para rastreo web-a-aplicación, motivando controles de \textit{Local Network Access} en navegadores; \chasca{} cierra esta superficie mediante verificación RFC~6454 de \texttt{Origin} y sobres Ed25519 \texttt{signingIntent}.
+
+En firma longeva, Doynov et al. \cite{doynov2026} integraron firmas híbridas poscuánticas en PAdES-BASELINE-LTA (269.7~ms sin TSA), pero requirieron 27 contenedores ($\approx 5.9$~GB RAM) y custodia en \texttt{SoftHSM2}. Sobre engaño visual, Heher et al. \cite{heher2027} evidenciaron 71.9\% de aceptación humana ante falsificaciones A1--A3 (su parche en \texttt{Zathura} no bloquea A2 ni A3) y Last et al. \cite{last2026} (SOUPS~2026) observaron cerca del 80\% de confianza injustificada en \textit{IdentitySign} sin fricción visual explícita, junto con ataques incrementales y \texttt{DocMDP} \cite{mladenov2019,mainka2021,rohlmann2021}. En clasificación documental, Sari\c{c}i\c{c}ek y Dener \cite{saricicek2026} emplearon un ensamble DeBERTa probabilístico sin determinismo archivístico. Finalmente, las bitácoras seguras evolucionaron desde cadenas \textit{forward-secure} \cite{schneier1999,ma2009} y árboles de historia \cite{crosby2009} hasta libros mayores centralizados como \texttt{LedgerDB} \cite{yang2020} y sistemas codiseñados en ACM CCS~2025 \cite{zhao2025}, mientras soluciones blockchain \cite{han2025,elisa2023} añaden 12.22--12.77~s de latencia y costos variables. La Tabla~\ref{tab:related_comparison} sintetiza esta comparación.
+
+\begin{table*}[t]
+\caption{Comparación estructural entre trabajos primarios del estado del arte (2022--2027) y \chasca{}. Notación: $\checkmark$ = implementado y evaluado empíricamente; $\bullet$ = implementado y verificado sobre muestra acotada; $\sim$ = parcial o en simulación; \textemdash{} = no aborda; \textbf{Corp.} = evaluación sobre corpus público o artefacto abierto.}
+\label{tab:related_comparison}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.85cm}>{\centering\arraybackslash}p{0.92cm}>{\centering\arraybackslash}p{0.88cm}>{\centering\arraybackslash}p{0.98cm}>{\centering\arraybackslash}p{0.88cm}>{\centering\arraybackslash}p{0.88cm}>{\centering\arraybackslash}p{0.78cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Trabajo (Año)} &
+\shortstack{\textbf{ZTA/}\\\textbf{ABAC}\\($I_2$)} &
+\shortstack{\textbf{HW}\\\textbf{DNIe}\\($I_1$)} &
+\shortstack{\textbf{PAdES}\\\textbf{LT/LTA}\\($I_3$)} &
+\shortstack{\textbf{Val.}\\\textbf{Serv.}\\($I_3$)} &
+\shortstack{\textbf{Anti-}\\\textbf{DBA}\\($I_4$)} &
+\shortstack{\textbf{Corp.}\\\textbf{Públ.}} &
+\textbf{Hallazgo Reportado y Limitación Principal} \\
+\midrule
+Satybaldy et al. \cite{satybaldy2022} (2022) & \textemdash & \textemdash & \textemdash & \textemdash & $\sim$ & \textemdash & Prototipo cualitativo SSI/IPFS sin latencias; claves en software y sin PAdES. \\
+Elisa et al. \cite{elisa2023} (2023) & \textemdash & \textemdash & \textemdash & \textemdash & $\sim$ & \textemdash & 96.52\% exactitud anti-\textit{insider} en simulación; decae $>$50 nodos, detección \textit{post-hoc}. \\
+Han y Son \cite{han2025} (2025) & \textemdash & \textemdash & \textemdash & \textemdash & $\checkmark$ & \textemdash & 148~ms carga IPFS (1~MB), pero 12.22--12.77~s en Ethereum, \textit{gas} y sin ABAC/PAdES. \\
+Kim et al. \cite{kim2025} (2025) & $\sim$ & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash & Emisión 0.344~ms / verif. 1.824~ms; $\mathcal{O}(N)$ por atributos, claves en software, anónimo. \\
+Sammartino y Schneider \cite{sammartino2026} (2026) & $\sim$ & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash & $-78.3\%$ riesgo DB en gemelo ($10^5$ corridas); sin contención intra-segmento ($P_c=0.180$). \\
+Alenezi \cite{alenezi2026} (2026) & $\sim$ & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash & Acuerdo experto $\alpha = 0.7644$ ($n=15$); modelo diagnóstico sin artefacto software. \\
+Soni et al. \cite{soni2026} (2026) & $\checkmark$ & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash & 96.3\%--96.7\% exactitud, 5.40--5.76~ms en Python; cae a 35.48~ops/s ($10^4$ reglas), sin WORM. \\
+Sethi y Dhal \cite{sethi2026} (2026) & $\sim$ & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash & 20--125~ms en CP-ABE (2--12 atrib.); curva \texttt{SS512} ($\approx 80$~bits), 1--5 autoridades, sin PAdES. \\
+Liu et al. \cite{liu2026} (2026) & \textemdash & $\sim$ & \textemdash & \textemdash & \textemdash & \textemdash & Prueba $\mathcal{O}(1)$ (0.38~KB) en 576~ms (STM32); curva BLS12-381 incompatible con PKCS\#11. \\
+Doynov et al. \cite{doynov2026} (2026) & \textemdash & $\sim$ & $\checkmark$ & $\sim$ & $\checkmark$ & $\checkmark$ & Mediana 269.7~ms sin TSA (+148--342~ms con RFC~3161); 27 contenedores y custodia \texttt{SoftHSM2}. \\
+Sari\c{c}i\c{c}ek y Dener \cite{saricicek2026} (2026) & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash & $\sim$ & 96.12\% exactitud; ensamble de 3 modelos ($\approx 0.9\times 10^9$ parámetros), decisión probabilística. \\
+Lu \cite{lu2027} (2027) & $\checkmark$ & $\sim$ & \textemdash & \textemdash & \textemdash & \textemdash & Aislamiento en 3.19~s (91.33\%); solo 20\% recupera tras partición, 294.6~s en reinicios S4. \\
+Heher et al. \cite{heher2027} (2027) & \textemdash & \textemdash & $\sim$ & $\sim$ & \textemdash & $\checkmark$ & Evidencia 71.9\% engaño visual ($n=584$); parche \texttt{Zathura} falla ante vectores A2 y A3. \\
+\midrule
+\textbf{Propuesta (\chasca{})} & $\checkmark$ & $\checkmark$ & $\bullet$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Evaluado frente a validadores externos (EU~DSS~v6, \texttt{pyHanko}, PDFium), AutoFirma~v1.9 y corpus público RUB/IOFE, además de ablaciones de anclaje WORM y \textit{outbox}. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ==============================================================================
+% IV. FORMULACIÓN DEL PROBLEMA Y MODELO DE ADVERSARIO
+% ==============================================================================
+\section{Formulación del Problema y Modelo de Adversario}\label{sec:problem}
+
+Sea $\mathcal{U}$ el conjunto de usuarios institucionales, $\mathcal{D}$ el de expedientes PDF/A y $\mathcal{A}$ el de acciones sobre el repositorio. Una petición en el instante $t$ se formaliza como $req_t = \langle u, d, a, C_{env} \rangle$, donde $u \in \mathcal{U}$, $d \in \mathcal{D}$, $a \in \mathcal{A}$ y $C_{env}$ agrupa la IP de origen, unidad orgánica, sensibilidad del recurso, vigencia física del token y re-autenticación reciente por PIN. Se construye una función determinista de autorización y custodia $\Phi(req_t) \rightarrow \{1, 0\}$ frente a tres clases de adversario:
+
 \begin{itemize}
-    \item \textbf{Adversario DBA ($\mathcal{A}_{\text{DBA}}$):} Posee credenciales de superusuario sobre el motor MySQL para ejecutar consultas arbitrarias (\texttt{UPDATE}, \texttt{DELETE}, truncamiento de las últimas $k$ filas o sustitución integral de la tabla de auditoría), pero \emph{no tiene acceso} al servidor de aplicación (donde reside la clave $K_{\text{audit}}$) ni a los volúmenes o API administrativa del almacenamiento de objetos MinIO WORM.
-    \item \textbf{Adversario Web / Red ($\mathcal{A}_{\text{web}}$):} Opera páginas web maliciosas abiertas en el navegador del usuario intentando secuestro de WebSocket entre sitios (CSWSH) contra \texttt{127.0.0.1:3000}, o inyecta archivos PDF manipulados con apariencia visual falsificada (vectores A1--A3).
-    \item \textbf{Adversario Local No Privilegiado ($\mathcal{A}_{\text{loc}}$):} Ejecuta procesos en espacio de usuario que intentan conectarse directamente al puerto loopback falsificando la cabecera \texttt{Origin} o someter resúmenes arbitrarios de 32 bytes para inducir firma ciega (\textit{hash substitution}).
-    \item \textbf{Fuera de alcance:} Quedan explícitamente excluidos del alcance de mitigación de este modelo el administrador \textit{root} o hipervisor del VPS con control físico o de bloque sobre disco y memoria RAM (quien podría borrar volúmenes fuera de la API S3 o extraer $K_{\text{audit}}$ en ejecución), así como \textit{malware} con privilegios administrativos de núcleo (\textit{kernel}) en la estación cliente Windows.
+    \item \textbf{Adversario DBA ($\mathcal{A}_{\text{DBA}}$):} Posee privilegios de superusuario sobre MySQL para ejecutar \texttt{UPDATE}, \texttt{DELETE}, eliminar disparadores, truncar las últimas $k$ filas o sustituir la tabla de auditoría, pero \emph{carece de acceso} al servidor de aplicación (donde reside la clave $K_{\text{audit}}$) y a los volúmenes o API administrativa de MinIO WORM.
+    \item \textbf{Adversario Web / Red ($\mathcal{A}_{\text{web}}$):} Opera sitios maliciosos en el navegador intentando secuestro WebSocket entre sitios (CSWSH) contra \texttt{127.0.0.1:3000}, o carga archivos PDF con apariencia visual falsificada (A1--A3) o actualizaciones \textit{Shadow}.
+    \item \textbf{Adversario Local No Privilegiado ($\mathcal{A}_{\text{loc}}$):} Ejecuta procesos de usuario en la estación cliente para abrir conexiones loopback falsificando la cabecera \texttt{Origin} o someter resúmenes arbitrarios de 32~bytes buscando firma ciega (\textit{hash substitution}).
+    \item \textbf{Fuera de alcance:} Se excluyen el administrador \textit{root} o hipervisor del servidor remoto con acceso de bloque a memoria/disco (capaz de extraer $K_{\text{audit}}$ o borrar volúmenes fuera de la API S3), así como \textit{malware} con privilegios de núcleo en Windows.
 \end{itemize}
 
-Bajo dicho modelo, $\Phi(req_t)$ impone simultáneamente cuatro invariantes de seguridad:
+Bajo dicho modelo, $\Phi(req_t)$ impone cuatro invariantes verificables:
 \begin{enumerate}
-    \item \textbf{Invariante de Vinculación Física ($I_1$):} Ninguna acción crítica $a \in \{\text{\textit{Firmar}}, \text{\textit{Aprobar}}, \text{\textit{Visualizar}}\}$ procede si el usuario no mantiene una sesión activa respaldada por chip QSCD (DNIe 3.0) con pulso de presencia $\tau_{hb}(u,t) = 1$, token de emparejamiento válido y estado certificado $\psi_{\text{OCSP/CRL}}(Cert_u,t) = \text{\texttt{GOOD}}$ \cite{liu2026,reniec2025}.
-    \item \textbf{Invariante de Privilegio Mínimo ($I_2$):} El acceso se otorga si y solo si $P_{\text{RBAC}}(u, a) \wedge P_{\text{ABAC}}(u, d, C_{env}) = 1$, con denegación implícita (\textit{Deny All}) ante desviaciones contextuales \cite{soni2026,hu2014}.
-    \item \textbf{Invariante de Autenticidad en Servidor ($I_3$):} Todo documento firmado $d^*$ debe portar un bloque CMS \texttt{SignedData} PAdES-LTV con estampa RFC 3161 y diccionario \texttt{/DSS} verificados de forma cerrada ante fallos en servidor, verificando $ID(Cert_{d^*}) \equiv ID(u)$ para rechazar los vectores A1--A3 \cite{doynov2026,heher2027}.
-    \item \textbf{Invariante de Inmutabilidad Anclada Anti-DBA ($I_4$):} Una vez depositado el objeto binario $d^*$ bajo bloqueo S3 WORM en modo \texttt{COMPLIANCE} y anexado el evento $e_k$ en la bitácora relacional \textit{append-only}, toda modificación de fila, borrado intermedio, truncamiento de cola o sustitución completa ejecutada por $\mathcal{A}_{\text{DBA}}$ es rechazada por la API de objetos o detectada determinísticamente mediante la verificación de la cadena HMAC-SHA256 contrastada contra un ancla externa inmutable publicada en el almacenamiento WORM cada $N$ eventos \cite{soni2026,han2025}.
+    \item \textbf{Vinculación Física ($I_1$):} Ninguna acción crítica $a \in \{\text{\textit{Firmar}}, \text{\textit{Aprobar}}, \text{\textit{Visualizar}}\}$ procede sin sesión firmada con el certificado \texttt{digitalSignature} del DNIe~3.0, presencia física vigente $\pi(u,t)=1$ (revocable en $<10$~ms ante extracción PC/SC), estado PKI estricto $\psi_{\text{PKI}}(Cert_u, t) = \text{\texttt{GOOD}}$, sobre \texttt{signingIntent} Ed25519 vigente y re-autenticación por PIN (\textit{Step-Up}, HTTP~428) para documentos restringidos \cite{rose2020,liu2026}.
+    \item \textbf{Privilegio Mínimo ($I_2$):} El acceso procede si y solo si $P_{\text{RBAC}}(u, a) \wedge P_{\text{ABAC}}(u, d, C_{env}) = 1$, con denegación por defecto ante desvíos contextuales \cite{soni2026,hu2014}.
+    \item \textbf{Autenticidad Verificada en Servidor ($I_3$):} Toda firma emitida porta un bloque \texttt{SignedData} CMS PAdES-BASELINE-LT (\texttt{ETSI.CAdES.detached}, atributos DER, sello RFC~3161 y \texttt{/DSS}) cuyo certificado \texttt{nonRepudiation} satisface $ID(Cert_{d^*}) \equiv ID(u)$; además, el servidor verifica firmas reales en ingesta/visor alertando vectores A1--A3 y \textit{Shadow} \cite{heher2027,mainka2021}.
+    \item \textbf{Inmutabilidad Anclada Anti-DBA ($I_4$):} Todo documento $d^*$ se guarda bajo bloqueo S3 WORM \texttt{COMPLIANCE}, y cada evento $e_k$ se sella con HMAC-SHA256 de longitud prefijada en MySQL (\texttt{append-only}) con anclas periódicas en WORM cada $N$ eventos y alertas de manipulación emitidas fuera de la tabla comprometida \cite{schneier1999,crosby2009}.
 \end{enumerate}
 
-\subsection{Metodología DSR y Arquitectura Propuesta}
-Para conducir la investigación con rigor replicable, se adopta exclusivamente la metodología DSR (Investigación en Ciencia del Diseño, por sus siglas en inglés) de Hevner et al. \cite{hevner2004} y Peffers et al. \cite{peffers2007}: (1) identificación del problema y motivación; (2) definición de objetivos mediante las invariantes $I_1$--$I_4$; (3) diseño y desarrollo del artefacto \textbf{Ch'asca}; (4) demostración operativa del prototipo; (5) formulación del protocolo experimental controlado; y (6) comunicación científica de hallazgos y límites.
+% ==============================================================================
+% V. ARQUITECTURA Y PROTOCOLOS DE CH'ASCA
+% ==============================================================================
+\section{Arquitectura y Protocolos de Ch'asca}\label{sec:architecture}
 
-% --- FIGURA 2 (ARQUITECTURA GENERAL DE 4 ZONAS) ---
+Siguiendo la metodología DSR (\textit{Design Science Research}) \cite{hevner2004,peffers2007}, la arquitectura de \chasca{} se organiza en cuatro zonas de confianza desacopladas mediante capas anticorrupción (Fig.~\ref{fig:chasca_architecture}) y una pila de código verificado contra sus archivos de bloqueo resumida en la Tabla~\ref{tab:tech_stack}. En el plano funcional de la ONG, cada expediente PDF/A transita de forma monótona por la máquina de estados $\mathcal{S} = \{$\textit{Borrador}, \textit{En revisión}, \textit{Pendiente de firma}, \textit{Firmado}, \textit{Archivado}, \textit{Archivo profundo}$\}$ (sin reversiones una vez firmado), operando sobre 6 unidades orgánicas, 7 perfiles de negocio y 4 arquetipos de rol (\textit{Administrator}, \textit{Creator}, \textit{Reviewer} y \textit{Signer}, además de auditoría).
+
 \begin{figure*}[t]
 \centering
-\resizebox{\textwidth}{!}{%
+\resizebox{0.94\textwidth}{!}{%
 \begin{tikzpicture}[
-    font=\scriptsize,
+    font=\footnotesize,
     zone/.style={draw=black!45, dashed, rounded corners=3pt, fill=gray!4, inner sep=4pt},
     comp/.style={draw=blue!45!black, fill=white, rounded corners=2pt, align=center, inner sep=3.5pt},
     arr/.style={<->, >={Stealth[length=4pt]}, line width=0.65pt, draw=black!75},
     sarr/.style={-{Stealth[length=4pt]}, line width=0.65pt, draw=black!75}
 ]
 % Zona 1: Estación Windows
-\draw[zone] (-8.75,-2.70) rectangle (-4.85,2.65);
-\node[anchor=north, font=\scriptsize\bfseries] at (-6.80,2.55) {1. Estación Windows};
+\draw[zone] (-8.95,-2.85) rectangle (-4.85,2.75);
+\node[anchor=north, font=\footnotesize\bfseries] at (-6.90,2.65) {1. Estación Windows};
 
-\node[comp, text width=3.25cm] (spa) at (-6.80,1.72)
-    {\textbf{SPA WebApp}\\ {\tiny React 18 + Visor DLP}};
-\node[comp, fill=cyan!7, text width=3.35cm] (kill) at (-6.80,0.00)
-    {\textbf{Agente Local (\texttt{KILLAgent})}\\ {\tiny Java 21 · \texttt{wss://127.0.0.1:3000}}\\ {\tiny \texttt{Origin} + Token + WYSIWYS}};
-\node[comp, text width=3.25cm] (dnie) at (-6.80,-1.80)
-    {\textbf{Chip DNIe 3.0}\\ {\tiny Lector USB PC/SC + PKCS\#11}};
+\node[comp, text width=3.45cm] (spa) at (-6.90,1.78)
+    {\textbf{SPA WebApp}\\ {\scriptsize React 19.3 + Visor + DLP}};
+\node[comp, fill=cyan!7, text width=3.55cm] (kill) at (-6.90,0.00)
+    {\textbf{Agente (\texttt{KILLAgent})}\\ {\scriptsize Java 21 · \texttt{wss://127.0.0.1:3000}}\\ {\scriptsize \texttt{Origin} + Ed25519 + WYSIWYS}};
+\node[comp, text width=3.45cm] (dnie) at (-6.90,-1.85)
+    {\textbf{Chip DNIe 3.0}\\ {\scriptsize PC/SC (\texttt{SCardGetStatusChange})}};
 
-\draw[arr] (spa.south) -- node[right=2pt, font=\tiny, align=left, fill=gray!4, inner sep=1pt] {WSS/32\,B + Token} (kill.north);
-\draw[arr] (kill.south) -- node[right=2pt, font=\tiny, align=left, fill=gray!4, inner sep=1pt] {PKCS\#11 + PIN} (dnie.north);
+\draw[arr] (spa.south) -- node[right=2pt, font=\scriptsize, align=left, fill=gray!4, inner sep=1pt] {WSS/32\,B + Intent} (kill.north);
+\draw[arr] (kill.south) -- node[right=2pt, font=\scriptsize, align=left, fill=gray!4, inner sep=1pt] {PKCS\#11 + PIN} (dnie.north);
 
 % Zona 2: Borde ZTNA
-\draw[zone] (-4.20,-2.70) rectangle (-1.35,2.65);
-\node[anchor=north, font=\scriptsize\bfseries] at (-2.775,2.55) {2. Borde ZTNA};
+\draw[zone] (-4.40,-2.85) rectangle (-1.20,2.75);
+\node[anchor=north, font=\footnotesize\bfseries] at (-2.80,2.65) {2. Borde ZTNA};
 
-\node[comp, fill=orange!8, text width=2.30cm, minimum height=3.6cm] (cf) at (-2.775,-0.10)
+\node[comp, fill=orange!8, text width=2.70cm, minimum height=3.85cm] (cf) at (-2.80,-0.10)
     {\textbf{Perímetro}\\ \textbf{Cloudflare}\\[3pt]
-     {\tiny Workers Static Assets\\ WAF + DDoS L7\\ Access ZTNA\\ Túnel saliente\\ \texttt{cloudflared}\\ SSL/TLS Full\\ 0 puertos TCP\\ públicos abiertos}};
+     {\scriptsize Workers Assets\\ WAF + DDoS L7\\ Access ZTNA\\ Túnel saliente\\ \texttt{cloudflared}\\ TLS 1.3 Full\\ 0 puertos TCP\\ públicos}};
 
 % Zona 3: Monolito Modular
-\draw[zone] (-0.65,-2.70) rectangle (4.05,2.65);
-\node[anchor=north, font=\scriptsize\bfseries] at (1.70,2.55) {3. Monolito Modular (Spring Boot 3.3)};
+\draw[zone] (-0.75,-2.85) rectangle (4.05,2.75);
+\node[anchor=north, font=\footnotesize\bfseries] at (1.65,2.65) {3. Monolito Modular (Spring Boot 4.1.1)};
 
-\node[comp, fill=violet!6, text width=4.15cm] (iam) at (1.70,1.72)
-    {\textbf{IAM BC} {\tiny (PEP/PDP: RBAC + ABAC)}};
-\node[comp, fill=violet!6, text width=4.15cm] (usr) at (1.70,0.88)
-    {\textbf{Users BC} {\tiny (Áreas + Derechos ARCO)}};
-\node[comp, fill=violet!6, text width=4.15cm] (doc) at (1.70,0.04)
-    {\textbf{Document Mgmt BC} {\tiny (ISO 15489-1)}};
-\node[comp, fill=violet!6, text width=4.15cm] (aud) at (1.70,-0.80)
-    {\textbf{Audit Trail BC} {\tiny (HMAC + Ancla WORM)}};
-\node[comp, fill=violet!6, text width=4.20cm] (sig) at (1.70,-1.64)
-    {\textbf{Signature Engine BC} {\tiny (\mbox{PAdES-LTV})}};
+\node[comp, fill=violet!6, text width=4.20cm] (iam) at (1.65,1.82)
+    {\textbf{IAM BC} {\scriptsize (2-Fases JWT + PEP/PDP + ARCO)}};
+\node[comp, fill=violet!6, text width=4.20cm] (usr) at (1.65,1.02)
+    {\textbf{Users BC} {\scriptsize (6 Unidades · 7 Perfiles)}};
+\node[comp, fill=violet!6, text width=4.20cm] (doc) at (1.65,0.22)
+    {\textbf{Document Mgmt BC} {\scriptsize (ISO 15489 / 23081)}};
+\node[comp, fill=violet!6, text width=4.20cm] (aud) at (1.65,-0.58)
+    {\textbf{Audit Trail BC} {\scriptsize (HMAC v3 + Ancla + Alerta)}};
+\node[comp, fill=violet!6, text width=4.20cm] (sig) at (1.65,-1.38)
+    {\textbf{Signature Engine BC} {\scriptsize (PAdES-LT + Forense)}};
+\node[comp, fill=gray!10, text width=4.20cm] (shr) at (1.65,-2.18)
+    {\textbf{Shared Kernel} {\scriptsize (Ed25519 Intent + OCSP/CRL)}};
 
 % Zona 4: Persistencia e Infra PKI
-\draw[zone] (4.85,-2.70) rectangle (8.95,2.65);
-\node[anchor=north, font=\scriptsize\bfseries] at (6.90,2.55) {4. Datos Inmutables y PKI};
+\draw[zone] (6.35,-2.85) rectangle (10.55,2.75);
+\node[anchor=north, font=\footnotesize\bfseries] at (8.45,2.65) {4. Datos Inmutables y PKI};
 
-\node[comp, fill=green!8, text width=3.60cm] (minio) at (6.90,1.40)
-    {\textbf{MinIO S3 WORM}\\ {\tiny PDF/A (\texttt{COMPLIANCE} + AES-256)}\\ {\tiny Anclas \texttt{audit-anchors/} cada $N$}};
-\node[comp, fill=green!8, text width=3.60cm] (mysql) at (6.90,-0.10)
-    {\textbf{MySQL 8.0 InnoDB}\\ {\tiny Metadatos UUID + \textit{Append-Only}}};
-\node[comp, fill=yellow!10, text width=3.60cm] (pki) at (6.90,-1.60)
-    {\textbf{PKI Externa}\\ {\tiny RENIEC CRL/OCSP · TSA RFC 3161}};
+\node[comp, fill=green!8, text width=3.75cm] (minio) at (8.45,1.45)
+    {\textbf{MinIO S3 WORM}\\ {\scriptsize PDF/A (\texttt{COMPLIANCE} + AES-256)}\\ {\scriptsize \texttt{audit-anchors/} · \texttt{audit-alerts/}}};
+\node[comp, fill=green!8, text width=3.75cm] (mysql) at (8.45,-0.10)
+    {\textbf{MySQL InnoDB}\\ {\scriptsize UUID \texttt{CHAR(36)} + Triggers}};
+\node[comp, fill=yellow!10, text width=3.75cm] (pki) at (8.45,-1.65)
+    {\textbf{PKI Externa}\\ {\scriptsize RENIEC OCSP/CRL · TSA RFC 3161}};
 
-% Flechas entre zonas (en corredores limpios, sin cruces)
-\draw[sarr] (spa.east) -- node[above, font=\tiny] {HTTPS} (spa.east -| cf.west);
-\draw[sarr] (cf.east) -- node[above, font=\tiny] {Túnel TLS} (-0.65,-0.10);
-\draw[sarr] (doc.east) -- node[above, font=\tiny, pos=0.48, fill=white, inner sep=1pt] {S3} (minio.west);
-\draw[sarr] (aud.east) -- node[above, font=\tiny, pos=0.48, fill=white, inner sep=1pt] {HMAC} (mysql.west);
-\draw[sarr] (sig.east) -- node[below, font=\tiny, pos=0.48, fill=white, inner sep=1pt] {PKI} (pki.west);
+% Flechas entre zonas con carriles paralelos limpios sin cruces ni solapamiento
+\draw[sarr] (spa.east) -- node[above, font=\scriptsize] {TLS 1.3} (spa.east -| cf.west);
+\draw[sarr] (cf.east) -- node[above, font=\scriptsize] {HTTPS} (-0.75,-0.10);
+\draw[sarr] (iam.east) -- ++(0.45,0) |- ([yshift=0.22cm]mysql.west) node[pos=0.80, above, font=\scriptsize, fill=white, inner sep=1pt] {JDBC};
+\draw[sarr] (doc.east) -- ++(0.85,0) |- ([yshift=0.28cm]minio.west) node[pos=0.77, above, font=\scriptsize, fill=white, inner sep=1pt] {S3/HTTPS};
+\draw[sarr] ([yshift=0.14cm]aud.east) -- ++(0.75,0) |- ([yshift=-0.22cm]mysql.west) node[pos=0.80, below, font=\scriptsize, fill=white, inner sep=1pt] {SQL};
+\draw[sarr] ([yshift=-0.16cm]aud.east) -- ++(1.25,0) |- ([yshift=-0.32cm]minio.west) node[pos=0.76, above, font=\scriptsize, fill=white, inner sep=1pt] {Ancla/Alerta};
+\draw[sarr] (sig.east) -- node[above, font=\scriptsize, pos=0.52, fill=white, inner sep=1pt] {OCSP/TSP} (sig.east -| pki.west);
+\draw[sarr, dashed] (shr.east) -| ([xshift=-0.30cm]pki.west) -- ([yshift=-0.30cm]pki.west);
 \end{tikzpicture}%
 }
-\caption{Arquitectura general y topología Zero Trust de \textbf{Ch'asca} estructurada en cuatro zonas de confianza: (1) estación cliente Windows con el agente local endurecido \texttt{KILLAgent} hacia el DNIe 3.0; (2) borde perimetral ZTNA con túnel saliente \texttt{cloudflared}; (3) núcleo backend monolítico modular en Spring Boot dividido en cinco contextos acotados (\textit{Bounded Contexts}); y (4) capa de persistencia híbrida dual con anclaje WORM e integración PKI externa.}
+\caption{Arquitectura Zero Trust de \chasca{} en cuatro zonas: (1) estación Windows con puente exclusivo SPA$\leftrightarrow$\texttt{KILLAgent} (el backend nunca accede a \texttt{127.0.0.1:3000}); (2) borde Cloudflare Workers, Access y túnel saliente \texttt{cloudflared}; (3) monolito modular Spring Boot~4.1.1 con seis contextos acotados; y (4) persistencia dual MySQL + MinIO WORM (\texttt{audit-anchors/} y \texttt{audit-alerts/}) e integración PKI externa.}
 \label{fig:chasca_architecture}
 \end{figure*}
 
-Como se esquematiza en la Fig.~\ref{fig:chasca_architecture}, la solución articula cuatro capas progresivas:
-\begin{enumerate}
-    \item \textbf{Capa de Intermediación Local (\texttt{KILLAgent}):} Servicio residente en Java 21 LTS comunicado por \texttt{wss://127.0.0.1:3000} que enlaza \texttt{SunPKCS11} con la lectora USB PC/SC. Captura el PIN de 6 dígitos en un diálogo nativo aislado, exhibe el documento y huella SHA-256 (WYSIWYS), exige token de emparejamiento por sesión y emite un pulso continuo (\textit{heartbeat}) que revoca la sesión al extraer la tarjeta ($I_1$).
-    \item \textbf{Capa Perimetral ZTNA y Visor DLP:} Todo tráfico web atraviesa un túnel saliente \texttt{cloudflared} bajo SSL/TLS Full, WAF/DDoS L7 y Cloudflare Access sin exponer puertos TCP públicos en el servidor. En el navegador, los documentos se visualizan en memoria con marcas de agua dinámicas (DNI, IP y estampa temporal) y bloqueo de descarga directa no autorizada.
-    \item \textbf{Capa de Núcleo Modular (Cinco Contextos Acotados):} El backend expone una API REST particionada en \textit{IAM BC} (PEP/PDP híbrido RBAC+ABAC), \textit{Users BC} (estructura orgánica y derechos ARCO bajo Ley N.º 29733), \textit{Document Management BC} (series ISO 15489-1, versionado inmutable y máquina de estados $\mathcal{S}$), \textit{Signature Engine BC} (orquestación de hash de 32 B, consultas de revocación, sellado RFC 3161 y verificación \textit{fail-closed} PAdES-LTV en servidor) y \textit{Audit Trail BC} (trazabilidad transversal y verificación de cadena).
-    \item \textbf{Capa de Persistencia Híbrida Inmutable Anclada:} Los PDF/A firmados se almacenan en MinIO S3 bajo retención WORM \texttt{COMPLIANCE} y cifrado AES-256. En paralelo, los eventos se insertan en MySQL 8.0 en modo \textit{append-only} sellados secuencialmente por fila:
-    \begin{equation}
-    \begin{aligned}
-        \texttt{rowSig}_k ={}& \operatorname{HMAC\text{-}SHA256}\big(K_{\text{audit}},\, ID_u \parallel a_k \\
-        &\parallel ts_k \parallel IP_k \parallel H(d^*) \parallel \texttt{rowSig}_{k-1}\big)
-    \end{aligned}
-    \label{eq:row_signature}
-    \end{equation}
-    donde $K_{\text{audit}}$ permanece fuera del motor MySQL y $H(d^*)$ es el resumen SHA-256 del documento \cite{soni2026}. Adicionalmente, para neutralizar el truncamiento de cola o la sustitución total de registros por parte de $\mathcal{A}_{\text{DBA}}$, cada $N$ eventos ($k \equiv 0 \pmod N$) el servidor publica en un objeto WORM dedicado un ancla externa inmutable:
-    \begin{equation}
-    \begin{aligned}
-        \texttt{anchor}_m = \big\langle &k,\, ts_k,\, \texttt{rowSig}_k,\\
-        &\operatorname{HMAC\text{-}SHA256}(K_{\text{audit}},\, k \parallel \texttt{rowSig}_k)\big\rangle
-    \end{aligned}
-    \label{eq:external_anchor}
-    \end{equation}
-\end{enumerate}
-
-\subsection{Justificación de Decisiones Arquitectónicas}
-Cada decisión de diseño responde a compromisos técnicos y presupuestarios propios del dominio de una ONG:
-\begin{itemize}
-    \item \textbf{Agente local WSS + PKCS\#11 frente a HSM en la nube o \textit{applets}:} Delegar la firma a un HSM comercial remoto introduce costos recurrentes por firma y dependencia de custodia externa \cite{swapna2026,doynov2026}, mientras que los \textit{applets} NPAPI están obsoletos. El agente residente sobre \texttt{127.0.0.1} confina la clave privada en el DNIe 3.0 ciudadano sin costo de licenciamiento HSM \cite{liu2026,reniec2025}.
-    \item \textbf{Monolito modular frente a microservicios distribuidos:} Aunque los microservicios permiten escalado independiente \cite{doynov2026}, incrementan el consumo de RAM, la latencia interna de red y la complejidad de operación en equipos TI reducidos. Cinco contextos acotados encapsulados en Spring Boot 3.3 preservan el aislamiento lógico del dominio en un único proceso desplegable.
-    \item \textbf{Persistencia dual WORM + HMAC anclado frente a blockchain:} Las propuestas sobre IPFS y Ethereum \cite{han2025,satybaldy2022} imponen esperas por confirmación de bloque ($\approx 12.2$--$12.7\text{ s}$) y tarifas variables de \textit{gas}. La persistencia dual WORM + MySQL anclado cada $N$ eventos logra inmutabilidad binaria ante la API de almacenamiento e inserción/verificación por fila en tiempo constante $\mathcal{O}(1)$ ---junto con auditoría completa de cadena en $\mathcal{O}(n)$ frente a $\mathcal{A}_{\text{DBA}}$--- sin costos transaccionales externos \cite{soni2026,doynov2026}.
-\end{itemize}
-
-% --- SECCIÓN 4: TRABAJOS RELACIONADOS ---
-\section{Trabajos Relacionados y Discusión}\label{sec:related}
-
-Se efectuó una revisión sistemática en \textit{Scopus}, \textit{Web of Science}, \textit{IEEE Xplore}, \textit{ScienceDirect}, \textit{SpringerLink} y \textit{MDPI} cubriendo el periodo 2022--2027 con los descriptores \textit{(``Zero Trust'' OR ``ZTNA'') AND (``document management'' OR ``digital signature'' OR ``PAdES'' OR ``smart card'' OR ``immutable audit'')}, junto con estándares fundacionales \cite{rose2020,hu2014,etsi2024,iso32000,iso27001}. El análisis se estructura en dos ejes técnicos alineados con $I_1$--$I_4$.
-
-\subsection{Arquitecturas Zero Trust y Políticas Cifradas}
-Las revisiones recientes muestran una amplia distancia entre el modelo NIST SP 800-207 \cite{rose2020} y su despliegue real. Nam et al. \cite{nam2026} evaluaron 53 revisiones y 50 estudios sobre cuantificación de confianza en ZTA, hallando que el 68\% se prueba solo en simuladores sintéticos y el monitoreo de bitácoras registra la madurez más baja (0.6/2.0). En paralelo, Swapna et al. \cite{swapna2026} analizaron 73 estudios sobre ZTNA ($\kappa = 0.87$), encontrando que el 63\% corresponde a marcos conceptuales, el 19\% a simulaciones o prototipos de laboratorio y apenas el 14\% a despliegues reales o estudios de caso, junto con costos comerciales de 60\,000 a 100\,000 USD anuales inaccesibles para ONG locales.
-
-En infraestructura, Sammartino y Schneider \cite{sammartino2026} modelaron tejidos Cisco SD-Access mediante gemelos digitales ($10^5$ simulaciones de Monte Carlo); aunque la microsegmentación redujo en 78.3\% el riesgo de compromiso de base de datos ($P_c$ de $0.180$ a $0.039$), no contiene credenciales comprometidas sobre rutas autorizadas. En el borde, Lu \cite{lu2027} integró atestación vTPM e IMA sobre KubeEdge aislando nodos en 3.19 s (91.33\% en 900 corridas), pero recuperó solo el 20\% tras particiones de red y demandó hasta 294.6 s en regenerar listas blancas. Desde la gobernanza, Alenezi \cite{alenezi2026} validó un modelo de madurez ZTA alineado a ISO/IEC 27001 \cite{iso27001} ($\alpha = 0.7644$), limitado a diagnóstico sin software ejecutable. Para proteger reglas ABAC \cite{hu2014}, Soni et al. \cite{soni2026} propusieron \texttt{MAPE-ZT} (cifrado de políticas XACML con HMAC-SHA256, AES-256-CTR y CP-ABE), logrando 96.3\%--96.7\% de exactitud en 5.40--5.76 ms en simulación Python, pero decayendo a 35.48 ops/s con $10^4$ reglas y sin proteger bitácoras frente a un DBA. Sethi y Dhal \cite{sethi2026} diseñaron \texttt{SMART-CPABE} con descifrado delegado (20--125 ms), empleando la curva heredada \texttt{SS512} ($\approx 80$ bits) sin firma PAdES ni hardware ciudadano. En contraste, \textbf{Ch'asca} materializa $I_2$ en un monolito modular que acopla RBAC + ABAC al estado físico del DNIe 3.0 ($I_1$) sin licenciamiento ZTNA comercial.
-
-\subsection{Identidad, Tarjetas Inteligentes, PAdES-LTV y Persistencia}
-En identidad autosoberana, Satybaldy et al. \cite{satybaldy2022} aplicaron DSR para verificación documental con DID sobre IPFS/Ethereum, con evaluación únicamente cualitativa, claves en software y sin perfil PAdES-LTV. Kim et al. \cite{kim2025} combinaron identificadores anónimos y firmas basadas en atributos (emisión en 0.344 ms y verificación en 1.824 ms), pero con escalado $\mathcal{O}(N)$ por atributos, custodia por software y anonimato incompatible con la rendición nominal ante organismos fiscalizadores. Para confinar claves en chip, Liu et al. \cite{liu2026} propusieron credenciales \texttt{cbAC} sobre la curva BLS12-381 (pruebas de 0.38 KB en 576 ms sobre microcontrolador STM32), aunque dichas curvas carecen de soporte nativo en tarjetas eID comerciales y PKCS\#11.
-
-En firma longeva ETSI EN 319 142-1 \cite{etsi2024}, Doynov et al. \cite{doynov2026} integraron firmas híbridas poscuánticas (\texttt{ML-DSA-65} + \texttt{ECDSA-P256}) en PAdES-BASELINE-LTA con RFC 3161 y OCSP/CRL (mediana reportada de 269.7 ms), desplegando 27 contenedores ($\approx 5.9$ GB RAM) y custodiando claves en servidor con \texttt{SoftHSM2}. De modo crítico, Heher et al. \cite{heher2027} evidenciaron con los vectores \textit{Genuine PDF Forgeries} (A1--A3) que el 69.2\% de lectores automáticos oculta el titular del certificado X.509 y engaña al 71.9\% de participantes ($n = 584$); su mitigación en el visor Linux \texttt{Zathura} bloquea el vector A1 pero falla ante A2 y A3. Por otro lado, Sari\c{c}i\c{c}ek y Dener \cite{saricicek2026} clasificaron sensibilidad documental mediante \texttt{SACHN-DeBERTa-v3-Large} (96.12\% de exactitud), requiriendo GPUs H200 (139.8 GB VRAM, $\approx 1.2 \times 10^9$ parámetros) sin control determinista. Finalmente, Han y Son \cite{han2025} articularon AES-256, secreto de Shamir, IPFS (148 ms para 1 MB) y Ethereum (12\,224--12\,774 ms de escritura más \textit{gas}), mientras que Elisa et al. \cite{elisa2023} combinaron blockchain de consorcio e inmunidad artificial (96.52\% en simulación, con detección probabilística \textit{post-hoc} que decae sobre 50 validadores). La Tabla~\ref{tab:related_comparison} sintetiza estas limitaciones frente al diseño integral de \textbf{Ch'asca}.
-
-% --- TABLA 1 (ANCHO COMPLETO table*, SIN MÉTRICAS NO EJECUTADAS) ---
 \begin{table*}[t]
-\caption{Comparación multidimensional entre trabajos primarios del estado del arte (2022--2027) y el diseño de \textbf{Ch'asca}. Notación: $\checkmark$ = cumple íntegramente; $\sim$ = cumple parcialmente, en simulación o sin hardware ciudadano; -- = no aborda.}
-\label{tab:related_comparison}
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{1.08}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.95cm}>{\centering\arraybackslash}p{1.05cm}>{\centering\arraybackslash}p{1.05cm}>{\centering\arraybackslash}p{1.15cm}>{\centering\arraybackslash}p{1.05cm}>{\centering\arraybackslash}p{1.00cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Trabajo (Año)} &
-\shortstack{\textbf{ZTA/}\\\textbf{ABAC}\\($I_2$)} &
-\shortstack{\textbf{HW}\\\textbf{QSCD}\\($I_1$)} &
-\shortstack{\textbf{PAdES-}\\\textbf{LTV}\\($I_3$)} &
-\shortstack{\textbf{Val.}\\\textbf{Serv.}\\($I_3$)} &
-\shortstack{\textbf{Anti-}\\\textbf{DBA}\\($I_4$)} &
-\textbf{Hallazgo Reportado y Limitación Principal} \\
-\midrule
-Satybaldy et al. \cite{satybaldy2022} (2022) & -- & -- & -- & -- & $\sim$ & Prototipo cualitativo SSI/IPFS sin latencias; claves en software y sin PAdES-LTV. \\
-Elisa et al. \cite{elisa2023} (2023) & -- & -- & -- & -- & $\sim$ & 96.52\% exactitud anti-\textit{insider} en simulación; decae $>$50 nodos, detección \textit{post-hoc}. \\
-Han y Son \cite{han2025} (2025) & -- & -- & -- & -- & $\checkmark$ & 148 ms carga IPFS (1 MB), pero 12.22--12.77 s en Ethereum, \textit{gas} y sin ABAC/PAdES. \\
-Kim et al. \cite{kim2025} (2025) & $\sim$ & -- & -- & -- & -- & Emisión 0.344 ms / verif. 1.824 ms; $\mathcal{O}(N)$ por atributos, claves en software, anónimo. \\
-Sammartino y Schneider \cite{sammartino2026} (2026) & $\sim$ & -- & -- & -- & -- & $-78.3\%$ riesgo DB en gemelo ($10^5$ corridas); sin contención intra-segmento ($P_c=0.180$). \\
-Alenezi \cite{alenezi2026} (2026) & $\sim$ & -- & -- & -- & -- & Acuerdo experto $\alpha = 0.7644$ ($n=15$); modelo diagnóstico sin artefacto software. \\
-Soni et al. \cite{soni2026} (2026) & $\checkmark$ & -- & -- & -- & -- & 96.3\%--96.7\% exactitud, 5.40--5.76 ms en Python; cae a 35.48 ops/s ($10^4$ reglas), sin WORM. \\
-Sethi y Dhal \cite{sethi2026} (2026) & $\sim$ & -- & -- & -- & -- & 20--125 ms en CP-ABE (2--12 atrib.); curva \texttt{SS512} ($\approx 80$ bits), 6 autoridades, sin PAdES. \\
-Liu et al. \cite{liu2026} (2026) & -- & $\sim$ & -- & -- & -- & Prueba $\mathcal{O}(1)$ (0.38 KB) en 576 ms (STM32); curva BLS12-381 incompatible con PKCS\#11. \\
-Doynov et al. \cite{doynov2026} (2026) & -- & $\sim$ & $\checkmark$ & $\sim$ & $\checkmark$ & Mediana 269.7 ms (7.34 cer./s); 27 contenedores ($\approx 5.9$ GB RAM) y custodia en \texttt{SoftHSM2}. \\
-Sari\c{c}i\c{c}ek y Dener \cite{saricicek2026} (2026) & -- & -- & -- & -- & -- & 96.12\% exactitud sensibilidad; exige $\approx 1.2 \times 10^9$ parámetros en GPU H200 (139.8 GB VRAM). \\
-Lu \cite{lu2027} (2027) & $\checkmark$ & $\sim$ & -- & -- & -- & Aislamiento en 3.19 s (91.33\% en 900 corridas); solo 20\% recupera tras partición de red. \\
-Heher et al. \cite{heher2027} (2027) & -- & -- & $\sim$ & $\sim$ & -- & Demuestra 71.9\% engaño visual ($n=584$); parche \texttt{Zathura} falla ante vectores A2 y A3. \\
-\midrule
-\textbf{Propuesta (Ch'asca)} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Diseño integral sobre DNIe 3.0 (PKCS\#11), \texttt{KILLAgent} endurecido, validación server-side PAdES-LTV y WORM + HMAC anclado (0 USD \textit{gas}; protocolo de evaluación pendiente). \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-% --- SECCIÓN 5: DISEÑO E IMPLEMENTACIÓN ---
-\section{Diseño e Implementación del Producto}\label{sec:design}
-
-\subsection{Vistas C4, Componentes y Modelo Híbrido de Datos}
-La arquitectura se diseña conforme al modelo C4 (\textit{Context, Containers, Components, Code}), Arquitectura Limpia y DDD (Diseño Guiado por el Dominio). La vista de Componentes (Nivel 3) y su vinculación con la persistencia híbrida se muestran en la Fig.~\ref{fig:c4_components}, evitando todo acoplamiento directo entre esquemas relacionales y estados internos mediante ACL (Capas Anticorrupción):
-
-% --- FIGURA 3 (DIAGRAMA C4 + PERSISTENCIA SIN SOLAPES) ---
-\begin{figure*}[t]
-\centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[
-    font=\scriptsize,
-    bc/.style={draw=blue!50!black, fill=blue!4, rounded corners=3pt, align=left, text width=4.15cm, inner sep=5pt},
-    db/.style={draw=teal!55!black, fill=teal!6, rounded corners=3pt, align=left, text width=5.45cm, inner sep=5pt},
-    arr/.style={-{Stealth[length=4pt]}, line width=0.65pt, draw=black!75}
-]
-% Contextos Acotados (izquierda)
-\node[bc] (iam) at (-6.25,1.40)
-    {\textbf{IAM BC} {\tiny (\textit{Acceso y Sesiones})}\\
-     {\tiny $\bullet$ \texttt{ZeroTrustSecurityFilter} (PEP)\\
-            $\bullet$ \texttt{DniAuthenticationService} + \texttt{OcspService}\\
-            $\bullet$ \texttt{AbacEvaluationEngine} (PDP)}};
-
-\node[bc] (sig) at (-1.40,1.40)
-    {\textbf{Signature Engine BC} {\tiny (\textit{Firma \mbox{PAdES}})}\\
-     {\tiny $\bullet$ \texttt{LocalAgentSocketHandler} (WSS)\\
-            $\bullet$ \texttt{SignatureOrchestrationService}\\
-            $\bullet$ \texttt{PadesLtvProcessor} + \texttt{TsaRestClient}}};
-
-\node[bc] (doc) at (-6.25,-0.75)
-    {\textbf{Document Mgmt BC} {\tiny (\textit{Archivo ISO 15489})}\\
-     {\tiny $\bullet$ \texttt{ArchivalClassificationService}\\
-            $\bullet$ \texttt{ExpedientManagementService} (Versiones)\\
-            $\bullet$ \texttt{DocumentLifecycleService} ($\mathcal{S}$)}};
-
-\node[bc] (aud) at (-1.40,-0.75)
-    {\textbf{Audit Trail BC} {\tiny (\textit{Auditoría Forense})}\\
-     {\tiny $\bullet$ \texttt{AuditEventHandler} (Transversal)\\
-            $\bullet$ \texttt{RowSignatureEngine} (HMAC-SHA256)\\
-            $\bullet$ \texttt{IntegrityVerificationService} (Ancla)}};
-
-\node[draw=blue!40!black, fill=gray!6, rounded corners=2pt, align=center, text width=9.0cm, inner sep=4pt] (usr) at (-3.825,-2.50)
-    {\textbf{Users BC} {\tiny (Jerarquía orgánica, roles organizacionales y gestión de solicitudes ARCO conforme a Ley N.º 29733)}};
-
-% Persistencia Híbrida (derecha, separada horizontal y verticalmente)
-\node[db] (mysql) at (5.80,1.25)
-    {\textbf{MySQL 8.0 InnoDB} {\tiny (Claves UUID v4 \texttt{BINARY(16)})}\\
-     {\tiny $\bullet$ Operativas (FK estrictas): \texttt{users}, \texttt{roles}, \texttt{archival\_series}, \texttt{documents} (\texttt{JSON}), \texttt{digital\_signatures} (\texttt{TIMESTAMP(6)})\\
-            $\bullet$ \texttt{audit\_logs}: \textbf{sin FK duras} (\textit{Append-Only}, revoca \texttt{UPDATE/DELETE})}};
-
-\node[db, fill=green!7] (minio) at (5.80,-1.45)
-    {\textbf{MinIO Server} {\tiny (API S3 + Retención WORM \texttt{COMPLIANCE})}\\
-     {\tiny $\bullet$ Objetos PDF/A cifrados con AES-256 + \texttt{s3\_version\_id}\\
-            $\bullet$ Prefijo inmutable \texttt{audit-anchors/} (ancla cada $N$ eventos)\\
-            $\bullet$ Bloqueo vía API ante bajas ARCO o borrado de $\mathcal{A}_{\text{DBA}}$}};
-
-% Flechas limpias entre componentes
-\draw[arr] (sig.west) -- (iam.east);
-\draw[arr] (doc.north) -- (iam.south);
-\draw[arr] (sig.south) -- (aud.north);
-\draw[arr] (doc.east) -- (aud.west);
-
-% Flechas hacia MySQL y MinIO en corredor amplio (x = 0.85 .. 2.90) sin cruzar cajas
-\draw[arr] (sig.east) -- node[above, font=\tiny, pos=0.50] {Metadatos} (mysql.west |- sig.east);
-\draw[arr] ([yshift=0.28cm]aud.east) -- node[above, font=\tiny, pos=0.45, sloped] {HMAC \texttt{rowSig}} ([yshift=-0.42cm]mysql.west);
-\draw[arr] ([yshift=-0.20cm]aud.east) -- node[above, font=\tiny, pos=0.50] {Ancla $N$} ([yshift=0.50cm]minio.west);
-\draw[arr] ([xshift=0.80cm]doc.south) -- ++(0,-0.32) -- node[below, font=\tiny, pos=0.84] {Binario PDF/A} ([yshift=-0.32cm]minio.west |- 0,-1.45);
-
-% Vínculo SHA-256 entre MySQL y MinIO
-\draw[<->, >={Stealth[length=4pt]}, dashed, line width=0.65pt, draw=teal!65!black]
-    (mysql.south) -- node[right, font=\tiny, align=left] {Enlace criptográfico\\ \texttt{file\_sha256} + \texttt{latestRowSig}} (minio.north);
-\end{tikzpicture}%
-}
-\caption{Vista de Componentes (Modelo C4 - Nivel 3) del núcleo \textbf{Ch'asca} y su correspondencia con el modelo híbrido de persistencia: interacción entre contextos acotados (\textit{IAM}, \textit{Users}, \textit{Document Management}, \textit{Signature Engine} y \textit{Audit Trail}), aislamiento referencial de \texttt{audit\_logs}, enlace \texttt{file\_sha256} y publicación periódica de anclas hacia MinIO S3 WORM.}
-\label{fig:c4_components}
-\end{figure*}
-
-El acoplamiento interno comprende tres mecanismos principales: (1) interceptación de toda petición HTTPS en \texttt{ZeroTrustSecurityFilter}, delegando la verificación X.509 y de revocación CRL/OCSP a \texttt{OcspService} (con tiempos límite de conexión de 3000 ms) antes de evaluar políticas en \texttt{AbacEvaluationEngine}; (2) estructuración archivística ISO 15489-1 en \textit{Document Management BC} utilizando tipos nativos \texttt{JSON} en MySQL con índices virtuales secundarios y punteros de versionado inmutable (\texttt{SUPERSEDES}) que evitan sobrescribir PDF firmados; y (3) claves primarias UUID v4 en \texttt{BINARY(16)}, estampas \texttt{TIMESTAMP(6)} y desacoplamiento referencial intencional de \texttt{audit\_logs} (sin claves foráneas hacia \texttt{users} o \texttt{documents}) para que el ejercicio de derechos ARCO no dispare eliminaciones en cascada ni rompa la cadena histórica.
-
-La Tabla~\ref{tab:tech_stack} resume la pila tecnológica implementada junto con la invariante asociada y las compensaciones (\textit{trade-offs}) de ingeniería sin métricas especulativas.
-
-% --- TABLA 2 (PILA TECNOLÓGICA SIN PUNTAJES OPACOS NI CÓDIGOS INTERNOS) ---
-\begin{table*}[t]
-\caption{Especificación de la pila tecnológica de \textbf{Ch'asca}, invariante de seguridad asociada y compensaciones (\textit{trade-offs}) de diseño arquitectónico.}
+\caption{Pila tecnológica verificada en los tres repositorios, invariante asociada y compensaciones de ingeniería.}
 \label{tab:tech_stack}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.4cm}c>{\raggedright\arraybackslash}X@{}}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.9cm}c>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Capa / Subsistema} & \textbf{Tecnología y Versión} & \textbf{Inv.} & \textbf{Rol Arquitectónico y \textit{Trade-off} de Ingeniería} \\
+\textbf{Capa / Subsistema} & \textbf{Tecnología y Versión Verificada} & \textbf{Inv.} & \textbf{Rol Arquitectónico y \textit{Trade-off} de Ingeniería} \\
 \midrule
-Agente Criptográfico Cliente & Java 21 LTS (\texttt{jlink}) + \texttt{SunPKCS11} + WSS & $I_1$ & Acceso nativo PC/SC al DNIe 3.0 sin \textit{bindings} C++ externos; requiere instalación única del ejecutable ($\approx 45$ MB) en estaciones Windows 10/11 Pro. \\
-Interfaz Web y Visor DLP & React 18.3 + Vite 5.4 + TypeScript 5.5 & $I_2, I_3$ & Renderizado en memoria con marcas de agua dinámicas (DNI, IP, hora) y control de descarga; mayor consumo de RAM en navegador frente a visores locales. \\
-Perímetro Zero Trust & Cloudflare Workers + Access (ZTNA) + \texttt{cloudflared} & $I_1, I_2$ & Cierre de puertos TCP públicos mediante túnel saliente (\texttt{cloudflared}) y WAF/DDoS L7; añade una etapa adicional de enrutamiento perimetral antes del backend. \\
-Núcleo Backend Modular & Spring Boot 3.3 + Spring Security 6 + Java 21 & $I_1$--$I_4$ & Hilos virtuales y aislamiento lógico en 5 \textit{Bounded Contexts} dentro de un único proceso; reduce sobrecarga operativa frente a microservicios a cambio de escalado conjunto. \\
-Motor PAdES-LTV y PKI & Apache PDFBox 3.0 + BouncyCastle 1.78 & $I_3$ & Construcción determinista de \texttt{/Contents} y \texttt{/DSS} más verificación de identidad en servidor; sujeto a latencia de red hacia TSA RFC 3161 y reflectores PKI externos. \\
-Persistencia Relacional & MySQL 8.0 (\texttt{InnoDB}) + Spring Data JPA & $I_2, I_4$ & Transaccionalidad ACID, índices sobre \texttt{JSON} (ISO 15489-1) e inserciones \textit{append-only} selladas en $\mathcal{O}(1)$ por fila (auditoría integral de cadena en $\mathcal{O}(n)$). \\
-Almacenamiento WORM & MinIO Server (S3 API) + Object Lock + AES-256 & $I_4$ & Retención de objetos PDF/A y anclas de auditoría en modo \texttt{COMPLIANCE} sin costos de \textit{gas}; impide eliminación vía API S3 por $\mathcal{A}_{\text{DBA}}$ (acceso \textit{root} al disco VPS fuera de alcance). \\
+Agente Criptográfico Cliente & \texttt{KILLAgent v1.0.6} (Java 21.0.8, \texttt{Java-WebSocket 1.5.7}, Bouncy Castle 1.78.1, JNA 5.14.0, FlatLaf 3.5.1) & $I_1$ & Puente local WSS + \texttt{SunPKCS11} con precarga automática de ranura \texttt{FIR} (\texttt{nonRepudiation}) al autenticar, validación \texttt{Origin} y Ed25519; requiere instalador local en Windows 10/11. \\
+Interfaz Web y Visor DLP & React 19.3.1 + Vite 8.3.6 + TypeScript 6.0.3 + Tailwind CSS 4.3.4 & $I_1$--$I_3$ & Puente único SPA$\leftrightarrow$\texttt{KILLAgent}, JWT en memoria, marcas de agua, banner rojo anti-A1/A2/A3 y modal de trazabilidad documental. \\
+Perímetro y Cómputo VPS & Cloudflare Workers + Access + \texttt{cloudflared}; Azure \texttt{Standard D2s v3} (2~vCPU, 8~GiB RAM, \textit{Brazil South}) & $I_1, I_2$ & Cierre total de puertos TCP entrantes mediante túnel saliente, TLS 1.3 Full y WAF L7; introduce RTT WAN ($\approx 321.6$~ms desde Perú) y tope de 2~vCPU. \\
+Núcleo Backend Modular & Spring Boot 4.1.1 + Spring Security + JJWT 0.12.6 + Java 21 & $I_1$--$I_4$ & Seis contextos acotados en un único proceso desplegable con ACLs y \textit{Server-Timing} W3C; evita latencia inter-servicio a cambio de escalado conjunto. \\
+Motor PAdES-LT y PKI & Apache PDFBox 3.0.8 + Bouncy Castle 1.86 + TSA DigiCert/FreeTSA & $I_3$ & Guardado incremental \texttt{ETSI.CAdES.detached}, \texttt{/DSS} completo (AIA + OCSP + CRL), análisis forense A1--A3/\textit{Shadow} y modo \textit{fail-closed}. \\
+Persistencia Relacional y WORM & MySQL InnoDB (9.4 local / 8.0 contenedor) + MinIO (\texttt{RELEASE.2026-08-04}, SDK 9.0.4) & $I_2, I_4$ & Disparadores \texttt{append-only}, \textit{transactional outbox} durable + encadenamiento en hilo único en $\mathcal{O}(1)$ por fila, retención WORM \texttt{COMPLIANCE} (AES-256) y canal \texttt{audit-alerts/}. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\subsection{Seguridad del Agente Local (\texttt{KILLAgent})}\label{sec:killagent_security}
-Dado que \texttt{KILLAgent} puentea el navegador hacia un puerto de bucle invertido (\texttt{wss://127.0.0.1:3000}) con acceso directo al chip QSCD del ciudadano, constituye una superficie crítica frente a los adversarios $\mathcal{A}_{\text{web}}$ y $\mathcal{A}_{\text{loc}}$. Su diseño incorpora cinco mecanismos de defensa explícitos y delimita sus fronteras:
+\subsection{Seguridad del Agente Local (\texttt{KILLAgent}) y Defensa Visual}\label{sec:killagent_security}
+Al operar en \texttt{wss://127.0.0.1:3000} con acceso físico al chip, \texttt{KILLAgent v1.0.6} aplica cinco defensas coordinadas:
 \begin{enumerate}
-    \item \textbf{Validación estricta de \texttt{Origin} (defensa anti-CSWSH):} Para impedir que sitios maliciosos abiertos en otras pestañas del navegador abran sesiones WebSocket hacia \texttt{127.0.0.1:3000}, el agente inspecciona la cabecera HTTP \texttt{Origin} en doble etapa ---durante el \textit{handshake} de actualización HTTP y nuevamente en la apertura del canal (\texttt{onOpen})--- aplicando canonicalización estricta bajo RFC 6454 \cite{rfc6454} (\textit{esquema}, \textit{host} y \textit{puerto}). Se rechazan de forma determinista cabeceras vacías, orígenes \texttt{\textquotedbl null\textquotedbl} (provenientes de \textit{iframes} aislados o esquema \texttt{file://}) y ataques de suplantación por prefijo.
-    \item \textbf{Token de emparejamiento por sesión (\textit{Session Pairing Token}):} Debido a que un proceso local no-navegador ($\mathcal{A}_{\text{loc}}$) puede falsificar la cabecera \texttt{Origin} al abrir un \textit{socket} TCP, la arquitectura incorpora un secreto efímero de emparejamiento vinculado a la sesión web autenticada. Toda solicitud operativa hacia \texttt{KILLAgent} debe presentar este token de sesión en un esquema de autorización efímera, bloqueando invocaciones no autorizadas desde procesos locales ajenos al flujo del navegador autenticado.
-    \item \textbf{Certificado TLS de bucle invertido sin CA raíz local:} El transporte cifrado WSS se aprovisiona mediante un certificado X.509 RSA-2048 autofirmado de entidad final (\textit{BasicConstraints} $= \text{false}$, vigencia $\le 825$ días) emitido exclusivamente para los nombres alternativos \texttt{IP:127.0.0.1} y \texttt{DNS:localhost} en un almacén PKCS\#12 local. De manera deliberada se evita instalar una autoridad certificadora (CA) raíz local en el almacén de confianza del sistema operativo, eliminando el riesgo sistémico de permitir la emisión fraudulenta de certificados para dominios de terceros.
-    \item \textbf{Aislamiento del diálogo de PIN contra \textit{keyloggers} y captura de pantalla:} El diálogo nativo en Java Swing implementa una arquitectura libre de cadenas inmutables (\textit{Zero-String}), confinando los dígitos únicamente en un arreglo \texttt{char[]} preasignado que se sobrescribe con ceros (\texttt{\textbackslash0}) al confirmar, cancelar, expirar (30 s) o extraer físicamente la tarjeta. Incluye un teclado numérico virtual aleatorizado mediante \texttt{SecureRandom} en cada apertura (con opción de bloqueo total de teclado físico), invoca vía JNA la API nativa de Windows \texttt{SetWindowDisplayAffinity} (\texttt{WDA\_EXCLUDEFROMCAPTURE}) para excluir la ventana de capturas de pantalla, y enlaza un \textit{Kill-Switch} PC/SC que aborta la captura si el chip es retirado.
-    \item \textbf{Mitigación de sustitución de hash (\textit{Hash Substitution}) y límites:} Dado que el servidor calcula el resumen SHA-256 del rango \texttt{/ByteRange} y transmite 32 bytes al agente, un chip firmaría cualquier resumen válido si el usuario ingresara su PIN tras ser engañado. Para mitigar este vector, el diseño combina: (a) exhibición WYSIWYS (\textit{What You See Is What You Sign}) en la ventana nativa mostrando título del documento, rol y huella SHA-256 truncada sanitizados contra inyección HTML; y (b) vinculación mediante un paquete de intención de firma autenticado por el backend (\texttt{signingIntent}: identificador de \textit{slot}, hash esperado, DNI del titular, \textit{nonce} y expiración corta de un solo uso) junto con verificación cruzada posterior en servidor (líneas 11--12 del Algoritmo~\ref{alg:pades_ltv}). No obstante, se reconoce explícitamente que si \textit{malware} con privilegios administrativos o de núcleo compromete la misma sesión de usuario o la memoria del sistema operativo ($\mathcal{A}$ fuera de alcance), ningún agente en espacio de usuario puede garantizar la integridad del contexto previo al chip.
+    \item \textbf{Validación estricta de \texttt{Origin} pre-normalización:} Un validador estricto de apretón de manos WebSocket inspecciona la línea de solicitud cruda antes de cualquier transformación y rechaza cabeceras vacías, orígenes \texttt{null}, espacios laterales, barras finales (\texttt{https://chaska.lat/}) o esquemas/puertos fuera de lista blanca conforme a RFC~6454 \cite{rfc6454,vlummens2026}.
+    \item \textbf{Intención firmada Ed25519 y frontera WYSIWYS:} Para mitigar sustitución de hash por $\mathcal{A}_{\text{loc}}$, el servidor firma con Ed25519 el campo \texttt{payloadBase64Url} del sobre de intención (\texttt{intentId}, operación, \texttt{slotId}, \texttt{documentHash}, título, rol, DNI y expiración). \texttt{KILLAgent} verifica la firma con clave pública fijada, impide reutilización de \texttt{intentId} y presenta los datos autenticados en el diálogo WYSIWYS (\textit{What You See Is What You Sign}).
+    \item \textbf{TLS loopback de entidad final y fricción de despliegue:} Usa un certificado hoja RSA-2048 autofirmado con \texttt{BasicConstraints = false} para \texttt{127.0.0.1} y \texttt{localhost}, evitando instalar una autoridad certificadora (CA) raíz persistente en el almacén de Windows (como ocurre en agentes comerciales o AutoFirma). Como fricción de despliegue explícita, Chromium y Edge no confían silenciosamente en un certificado autofirmado sobre \texttt{wss://127.0.0.1:3000}: habilitar \texttt{wss://} exige aceptar una excepción TLS única en el navegador o importar el certificado hoja fijado durante la instalación institucional; alternativamente, el cliente SPA negocia \texttt{ws://127.0.0.1:3000} como contexto potencialmente confiable bajo W3C \textit{Secure Contexts} manteniendo la misma validación de \texttt{Origin} y sobres Ed25519.
+    \item \textbf{Aislamiento de PIN, precarga \texttt{FIR} y \textit{Kill-Switch} PC/SC:} El teclado nativo Swing usa \texttt{char[]} limpiado determinísticamente con \texttt{\textbackslash0}, distribución aleatoria por \texttt{SecureRandom}, exclusión de captura mediante \texttt{SetWindowDisplayAffinity} (\texttt{WDA\_EXCLUDEFROMCAPTURE}) y monitoreo nativo \texttt{SCardGetStatusChange}. Al extraer el DNIe~3.0, ejecuta \texttt{C\_Logout}, borra el búfer, emite \texttt{CARD\_REMOVED} y la SPA abre una ventana de gracia de 60~s para reinserción con reto criptográfico antes de revocar la sesión en servidor. Además, en la versión~1.0.6, tras completar exitosamente el reto de autenticación en ranura~0 (\texttt{AUT}) y cerrar dicha sesión, el agente abre una consulta efímera de solo lectura sobre la ranura~1 (\texttt{FIR}) con el PIN ya validado en memoria (sin segundo diálogo ni riesgo de decrementar el contador de intentos del chip) para precargar en RAM el certificado \texttt{nonRepudiation}, eliminando la indisponibilidad inicial impuesta por \texttt{idplug-pkcs11.dll}.
+    \item \textbf{Defensa forense PDF en ingesta, visor y firma:} El analizador forense de firmas PDF inspecciona todo documento al subirlo, al consultar \texttt{GET /viewer-summary} y tras firmar: contrasta el titular X.509 real frente al texto visible (A1), detecta anotaciones \texttt{/Stamp} o \texttt{/Widget} sin diccionario \texttt{/Sig} tanto textuales como rasterizadas (A2/A3), verifica permisos \texttt{/Perms /DocMDP} \cite{rohlmann2021} y audita actualizaciones incrementales ocultas (\textit{Shadow}) \cite{mainka2021}. El visor web despliega un banner rojo no descartable y panel de firmantes calculado en servidor, atacando la confianza injustificada reportada en \cite{heher2027,last2026}.
 \end{enumerate}
 
-\subsection{Algoritmos de Firma PAdES-LTV y Sellado Anclado}\label{sec:algorithms}
-Para asegurar la reproducibilidad técnica sin dependencias propietarias, los Algoritmos~\ref{alg:pades_ltv} y~\ref{alg:audit_hmac} formalizan las rutinas de suscripción documental y trazabilidad inmutable.
+\subsection{Protocolo Criptográfico y Sellado Forense v3}\label{sec:algorithms}
+La Fig.~\ref{fig:crypto_sequence} traza el intercambio completo entre las tres fronteras de confianza (PC/SC, frontera loopback y túnel ZTNA). El Algoritmo~\ref{alg:pades_lt} formaliza la firma distribuida \texttt{ETSI.CAdES.detached} con relleno \texttt{DigestInfo} (RFC~8017) e incrustación de \texttt{/DSS} tras resolver las cadenas AIA (\textit{Authority Information Access}), OCSP y CRL.
 
-% --- ALGORITMO 1 (ANCHO COMPLETO figure* PARA 2 COLUMNAS SIN ROMPER NUMERACIÓN DE TABLAS) ---
+Por su parte, la bitácora relacional combina persistencia previa mediante un patrón \textit{transactional outbox} en MySQL (\texttt{audit\_outbox\_events}) ---que asegura durabilidad en disco antes de emitir HTTP~200 sin serializar hilos de lectura concurrentes--- con un trabajador secuenciador de hilo único que drena el \textit{outbox} (y recupera pendientes al arrancar tras un fallo abrupto) aplicando una codificación canónica \texttt{v3}. En la Ec.~(\ref{eq:row_signature}), $ts_k$ es la marca temporal UTC, $actor_k$ el identificador del usuario, $IP_k$ la dirección IP de origen, $type_k$ el código del evento, $payload_k$ su carga descriptiva saneada, $resType_k$ el tipo de recurso afectado, $resId_k$ el identificador de dicho recurso, $H(d_k)$ el resumen SHA-256 hexadecimal del binario PDF asociado (o cadena vacía si el evento no refiere a un archivo) y $\texttt{rowSig}_{k-1}$ la firma de la fila precedente; el operador $\mathbin{\|}$ denota concatenación con barra vertical (\texttt{|}) y $\operatorname{lp}(x)$ antepone la longitud de $x$ en bytes UTF-8 seguida de dos puntos (\texttt{:}), eliminando colisiones de frontera entre campos adyacentes:
+{\small
+\begin{equation}
+\begin{aligned}
+    \texttt{canon}^{\text{v3}}_k &= \textsf{v3} \mathbin{\|} \operatorname{lp}(ts_k) \mathbin{\|} \operatorname{lp}(actor_k) \mathbin{\|} \operatorname{lp}(IP_k) \\
+    &\quad \mathbin{\|} \operatorname{lp}(type_k) \mathbin{\|} \operatorname{lp}(payload_k) \mathbin{\|} \operatorname{lp}(resType_k) \\
+    &\quad \mathbin{\|} \operatorname{lp}(resId_k) \mathbin{\|} \operatorname{lp}(H(d_k)) \mathbin{\|} \operatorname{lp}(\texttt{rowSig}_{k-1}), \\
+    \texttt{rowSig}_k &= \operatorname{HMAC}(K_{\text{audit}},\, \texttt{canon}^{\text{v3}}_k)
+\end{aligned}
+\label{eq:row_signature}
+\end{equation}
+}
+con semilla génesis $\texttt{rowSig}_0 = \texttt{0}^{\times 64}$ (cadena literal de 64 ceros hexadecimales) y disparadores \texttt{BEFORE UPDATE/DELETE} que lanzan \texttt{SQLSTATE~'45000'}. Cada $N$ eventos ($k \bmod N = 0$), se publica en MinIO WORM (\texttt{audit-anchors/}) un ancla externa con conteo $c_k$ y sello $\sigma^{\text{anc}}_m$:
+{\small
+\begin{equation}
+\begin{aligned}
+    \texttt{anchor}_m &= \langle k, c_k, ts_k, \texttt{rowSig}_k, \sigma^{\text{anc}}_m \rangle, \\
+    \sigma^{\text{anc}}_m &= \operatorname{HMAC}\bigl(K_{\text{audit}},\, \textsf{anchor-v2} \mathbin{\|} \operatorname{lp}(ts_k) \\
+    &\quad \mathbin{\|} c_k \mathbin{\|} k \mathbin{\|} \operatorname{lp}(\texttt{rowSig}_k)\bigr)
+\end{aligned}
+\label{eq:external_anchor}
+\end{equation}
+}
+Ante una detección de alteración o truncamiento (Algoritmo~\ref{alg:audit_hmac}, Procedimiento~B), el servicio de verificación de integridad \textbf{no} vuelve a escribir sobre \texttt{immutable\_audit\_logs} ---evitando contaminar la evidencia forense---, sino que emite una alerta firmada (\texttt{alert-v1}) a través del puerto de alertas de manipulación hacia el prefijo separado \texttt{audit-alerts/} en MinIO WORM.
+
+% --- FIGURA 2 (Fig. 4 en secuencia): DIAGRAMA DE SECUENCIA ---
 \begin{figure*}[t]
-\phantomsection\refstepcounter{algoritmo}\label{alg:pades_ltv}
+\centering
+\resizebox{0.89\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\footnotesize,
+    actor/.style={draw=blue!50!black, fill=blue!5, rounded corners=2pt, align=center, text width=2.40cm, minimum height=0.85cm, inner sep=3pt},
+    sarr/.style={-{Stealth[length=4pt]}, line width=0.7pt, draw=black!80},
+    darr/.style={-{Stealth[length=4pt]}, line width=0.7pt, dashed, draw=teal!60!black},
+    lbl/.style={font=\scriptsize, fill=white, inner sep=1.2pt, align=center},
+    bzone/.style={draw=red!60!black, dashed, line width=0.65pt}
+]
+\def\xdnie{0.0}
+\def\xkill{3.7}
+\def\xspa{7.5}
+\def\xback{11.5}
+\def\xmy{14.5}
+\def\xpki{17.5}
+
+\node[actor] (h_dnie) at (\xdnie,0) {\textbf{DNIe 3.0}\\ {\scriptsize Chip PKCS\#11}};
+\node[actor, fill=cyan!7] (h_kill) at (\xkill,0) {\textbf{KILLAgent}\\ {\scriptsize \texttt{127.0.0.1:3000}}};
+\node[actor] (h_spa)  at (\xspa,0)  {\textbf{SPA React}\\ {\scriptsize JWT en RAM}};
+\node[actor, fill=violet!6] (h_back) at (\xback,0) {\textbf{Backend}\\ {\scriptsize PEP/PDP + PAdES}};
+\node[actor, fill=green!7, text width=2.1cm] (h_my) at (\xmy,0) {\textbf{MySQL}\\ {\scriptsize Audit v3}};
+\node[actor, fill=yellow!10, text width=2.3cm] (h_pki)  at (\xpki,0)  {\textbf{PKI / TSA / WORM}\\ {\scriptsize OCSP + 3161 + S3}};
+
+\foreach \x in {\xdnie,\xkill,\xspa,\xback,\xmy,\xpki} {
+    \draw[draw=gray!60, line width=0.55pt] (\x,-0.45) -- (\x,-9.15);
+}
+
+\draw[bzone] (1.85,0.45) -- (1.85,-9.15);
+\node[lbl, text=red!65!black, font=\scriptsize\bfseries] at (1.85,0.58) {Frontera PC/SC};
+\draw[bzone] (5.55,0.45) -- (5.55,-9.15);
+\node[lbl, text=red!65!black, font=\scriptsize\bfseries] at (5.55,0.58) {Frontera Loopback};
+\draw[bzone] (9.50,0.45) -- (9.50,-9.15);
+\node[lbl, text=red!65!black, font=\scriptsize\bfseries] at (9.50,0.58) {Borde Cloudflare ZTNA};
+
+% Flujo A
+\draw[draw=blue!45!black, fill=blue!2, fill opacity=0.32, rounded corners=2pt] (-1.35,-0.65) rectangle (18.85,-4.30);
+\node[anchor=north west, font=\scriptsize\bfseries, text=blue!55!black] at (-1.25,-0.70) {Flujo A: Autenticación 2-Fases (\texttt{digitalSignature}) y \textit{Kill-Switch} PC/SC ($I_1$)};
+
+\draw[sarr] (\xspa,-1.35) -- node[lbl, above] {1. Credenciales + DNI $\rightarrow$ \texttt{challenge} + \texttt{signingIntent}} (\xback,-1.35);
+\draw[darr] (\xback,-1.75) -- node[lbl, above] {2. \texttt{nonce} + sobre Ed25519 + \texttt{ttl}} (\xspa,-1.75);
+\draw[sarr] (\xspa,-2.15) -- node[lbl, above] {3. WSS \texttt{SIGN\_AUTH\_CHALLENGE} (\texttt{Origin} + Ed25519)} (\xkill,-2.15);
+\draw[sarr] (\xkill,-2.52) -- node[lbl, above] {4. PIN \texttt{char[]} + \texttt{C\_Sign}} (\xdnie,-2.52);
+\draw[darr] (\xdnie,-2.88) -- node[lbl, above] {5. Firma + \texttt{C\_Logout}} (\xkill,-2.88);
+\draw[sarr] (\xspa,-3.22) -- node[lbl, above] {6. Envía firma y cert. \texttt{auth}} (\xback,-3.22);
+\draw[sarr] (\xback,-3.22) -- node[lbl, above] {7. OCSP/CRL + emite JWT} (\xpki,-3.22);
+
+% Fragmento UML opt asíncrono para CARD_REMOVED
+\draw[draw=red!65!black, dashed, fill=red!4, fill opacity=0.45, rounded corners=1pt] (-0.95,-3.42) rectangle (8.35,-4.18);
+\node[anchor=north west, font=\tiny\bfseries, text=red!65!black, fill=red!10, inner sep=1.5pt] at (-0.95,-3.42) {opt [Extracción física PC/SC]};
+\draw[darr, draw=red!65!black] (\xdnie,-4.02) -- node[lbl, above, text=red!65!black] {\texttt{CARD\_REMOVED} ($<4$~ms) $\rightarrow$ limpia PIN y bloquea SPA (gracia 60~s)} (\xspa,-4.02);
+
+% Flujo B
+\draw[draw=teal!60!black, fill=teal!3, fill opacity=0.32, rounded corners=2pt] (-1.35,-4.45) rectangle (18.85,-9.00);
+\node[anchor=north west, font=\scriptsize\bfseries, text=teal!60!black] at (-1.25,-4.50) {Flujo B: Firma Documental PAdES-BASELINE-LT (\texttt{nonRepudiation}) y Custodia Dual ($I_2, I_3, I_4$)};
+
+\draw[sarr] (\xspa,-5.18) -- node[lbl, above] {8. \texttt{GET\_SIGNING\_CERTIFICATE} (sin PIN)} (\xkill,-5.18);
+\draw[sarr] (\xspa,-5.62) -- node[lbl, above] {9. \texttt{POST .../prepare} ($Cert_u$): \texttt{signedAttrs} DER + \texttt{signingIntent}} (\xback,-5.62);
+\draw[sarr] (\xspa,-6.06) -- node[lbl, above] {10. WSS \texttt{SIGN\_DOCUMENT\_DIGEST} (32\,B + Ed25519)} (\xkill,-6.06);
+\draw[sarr] (\xkill,-6.48) -- node[lbl, above] {11. WYSIWYS + PIN \texttt{char[]} + RSA (\texttt{FIR})} (\xdnie,-6.48);
+\draw[darr] (\xdnie,-6.90) -- node[lbl, above] {12. $\sigma_{\text{chip}}$ + \texttt{C\_Logout}} (\xkill,-6.90);
+\draw[sarr] (\xspa,-7.34) -- node[lbl, above] {13. \texttt{POST .../signatures} ($\sigma_{\text{chip}}, Cert^{\text{nonRep}}_u$)} (\xback,-7.34);
+\draw[sarr] (\xback,-7.80) -- node[lbl, above] {14. OCSP/CRL + sello TSA RFC~3161 $\rightarrow$ \texttt{/DSS}} (\xpki,-7.80);
+\draw[sarr] (\xback,-8.28) -- node[lbl, above] {15a. Forense A1--A3/\textit{Shadow} $\rightarrow$ S3 WORM + Ancla $N$} (\xpki,-8.28);
+\draw[sarr] (\xback,-8.76) -- node[lbl, above] {15b. Bitácora HMAC v3} (\xmy,-8.76);
+
+\node[font=\scriptsize\bfseries, text=red!65!black] at (1.60,-9.35) {Nunca expone clave privada};
+\node[font=\scriptsize\bfseries, text=red!65!black] at (5.55,-9.35) {Servidor nunca llama a \texttt{127.0.0.1:3000}};
+\node[font=\scriptsize\bfseries, text=red!65!black] at (9.65,-9.35) {Sin puertos TCP públicos};
+\end{tikzpicture}%
+}
+\caption{Diagrama de secuencia criptográfico de \chasca{} a través de sus tres fronteras de confianza: frontera PC/SC (con fragmento asíncrono \texttt{opt} de extracción física), frontera loopback SPA$\leftrightarrow$\texttt{KILLAgent} autenticada con Ed25519 y túnel ZTNA hacia el núcleo PAdES-BASELINE-LT, MySQL~v3 y WORM.}
+\label{fig:crypto_sequence}
+\end{figure*}
+
+% --- ALGORITMO 1 ---
+\begin{figure*}[t]
+\phantomsection\refstepcounter{algoritmo}\label{alg:pades_lt}
 \noindent\rule{\textwidth}{1pt}\par\vspace{2pt}
-\noindent\textbf{Algoritmo \thealgoritmo.} Orquestación de Firma y Validación Determinista PAdES-LTV en Servidor con Verificación de Presencia Física DNIe 3.0 ($I_1, I_2, I_3$).\par\vspace{2pt}
+\noindent\textbf{Algoritmo \thealgoritmo.} Orquestación Distribuida SPA--Agente y Validación PAdES-BASELINE-LT en Servidor ($I_1, I_2, I_3$).\par\vspace{2pt}
 \noindent\rule{\textwidth}{0.5pt}\par\vspace{2pt}
 {\scriptsize
-\noindent\textbf{Entrada:} Solicitud $req_t = \langle u, d, a=\text{\textit{Firmar}}, C_{env} \rangle$, certificado cliente $Cert_u$, token de emparejamiento $tok_{\text{ses}}$, PIN de 6 dígitos.\newline
-\textbf{Salida:} Documento firmado $d^*$ en perfil PAdES-LTV persistido en WORM o excepción $\bot$ (\textit{Fail-Closed}).\par\vspace{2pt}
+\noindent\textbf{Entrada:} Sesión JWT y \textit{HardwareTokenSession} de $u$; documento $d$; PIN de 6 dígitos en estación cliente.\newline
+\textbf{Salida:} Documento firmado $d^*$ en perfil PAdES-BASELINE-LT persistido en WORM, o excepción $\bot$ (\textit{Fail-Closed}).\par\vspace{2pt}
 \noindent\rule{\textwidth}{0.4pt}
-\renewcommand{\arraystretch}{1.08}
+\renewcommand{\arraystretch}{1.03}
 \begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}X@{}}
-1: & \textbf{si} $\tau_{hb}(u,t) \neq 1 \lor \neg\big(P_{\text{RBAC}}(u, \text{\textit{Firmar}}) \wedge P_{\text{ABAC}}(u, d, C_{env})\big)$ \textbf{entonces retornar} $\bot$ \hfill $\triangleright$ Verifica $I_1$ e $I_2$ \\
-2: & $\psi_{\text{PKI}} \leftarrow \text{\texttt{OcspService.checkRevocation}}(Cert_u, \text{RENIEC\_PKI}, \text{timeout}=3000\,\text{ms})$ \\
-3: & \textbf{si} $\psi_{\text{PKI}} \neq \text{\texttt{GOOD}}$ \textbf{entonces retornar} $\bot$ \hfill $\triangleright$ Política \textit{fail-closed} ante revocación o expiración \\
-4: & $pdf_{prep} \leftarrow \text{\texttt{PadesLtvProcessor.prepareSignatureDictionary}}(d, Cert_u, \text{\texttt{/ByteRange}})$ \\
-5: & $h_{doc} \leftarrow \text{SHA-256}\big(\text{\texttt{extractByteRangeStream}}(pdf_{prep})\big)$; \, $\text{\texttt{intent}} \leftarrow \text{\texttt{issueSignedIntent}}(u, h_{doc}, \text{metadata}(d), \text{nonce}, ttl)$ \\
-6: & $\sigma_{\text{chip}} \leftarrow \text{\texttt{KILLAgent.signViaPKCS11}}\big(\text{\texttt{wss://127.0.0.1:3000}}, \, tok_{\text{ses}}, \, \text{\texttt{intent}}, \, \text{PIN}\big)$ \hfill $\triangleright$ Valida \texttt{Origin} + WYSIWYS \\
-7: & \textbf{si} $\sigma_{\text{chip}} = \text{\texttt{NULL}} \lor \neg\text{\texttt{verifyAsymmetric}}\big(\sigma_{\text{chip}}, h_{doc}, PublicKey(Cert_u)\big)$ \textbf{entonces retornar} $\bot$ \\
-8: & $tsa_{token} \leftarrow \text{\texttt{TsaRestClient.requestTimeStamp}}\big(\text{SHA-256}(\sigma_{\text{chip}}), \, \text{RFC\_3161}\big)$ \\
-9: & $cms_{ltv} \leftarrow \text{\texttt{assembleCMSSignedData}}\big(\sigma_{\text{chip}}, Cert_u, tsa_{token}\big)$ \\
-10: & $d^* \leftarrow \text{\texttt{PadesLtvProcessor.injectContentsAndDSS}}\big(pdf_{prep}, cms_{ltv}, \psi_{\text{PKI}}, CRL_{\text{RENIEC}}\big)$ \\
-11: & $Cert_{d^*} \leftarrow \text{\texttt{extractSignerCertificateFromCMS}}(d^*)$ \\
-12: & \textbf{si} $ID(Cert_{d^*}) \not\equiv ID(u) \lor \text{SHA-256}(\text{\texttt{extractByteRangeStream}}(d^*)) \neq h_{doc} \lor \neg\text{\texttt{validateFullPadesLtv}}(d^*)$\newline
-\quad \textbf{entonces retornar} $\bot$ \hfill $\triangleright$ Bloquea A1--A3 ($I_3$) \\
-13: & \texttt{S3FileStorageAdapter.putObjectWORM}\big($d^*$, AES-256, \texttt{Mode=COMPLIANCE}\big) \\
-14: & \texttt{DocumentLifecycleService.transitionState}\big($d^*$, \textit{Firmado}, $\text{SHA-256}(d^*)$\big); \, \textbf{retornar} $d^*$ \\
+\multicolumn{2}{@{}l@{}}{\textbf{Fase 1 (SPA $\rightarrow$ Backend): Preparación incremental y emisión de \texttt{signingIntent}} (\texttt{POST .../signatures/prepare})} \\
+1: & La SPA solicita \texttt{GET\_SIGNING\_CERTIFICATE} a \texttt{KILLAgent} (precargado en login v1.0.6; si está ausente, ejecuta re-autenticación \textit{Step-Up} con \texttt{signingIntent}) y envía $Cert^{\text{nonRep}}_u$ al backend. \\
+2: & \textbf{si} $\pi(u,t) \neq 1 \lor \neg(P_{\text{RBAC}}(u,\text{\textit{Firmar}}) \wedge P_{\text{ABAC}}(u,d,C_{env}))$ \textbf{entonces retornar} $\bot$ \hfill {\color{gray!80!black}$\triangleright$ Verifica $I_1, I_2$ o HTTP~428} \\
+3: & \textbf{si} $Cert^{\text{nonRep}}_u = \bot \lor \text{KeyUsage}(Cert^{\text{nonRep}}_u) \not\ni \text{\textit{nonRepudiation}}$ \textbf{entonces retornar} $\bot$ \hfill {\color{gray!80!black}$\triangleright$ \textit{Fail-closed} (HTTP~400)} \\
+4: & $slot \leftarrow \text{\texttt{resolveTargetSlot}}(d, \text{\texttt{[[SIG:ROLE:DNI]]}}, u)$; \, $pdf_{prep} \leftarrow \text{\texttt{prepareIncrementalWithVisualAP}}(d, slot)$ \\
+5: & $h \leftarrow \text{SHA-256}(\text{DER}(\text{\texttt{signedAttrs}}(\text{SHA-256}(\text{\texttt{/ByteRange}}(pdf_{prep})), Cert^{\text{nonRep}}_u)))$ \hfill {\color{gray!80!black}$\triangleright$ \texttt{ETSI.CAdES.detached}} \\
+6: & $\text{\texttt{intent}} \leftarrow \text{\texttt{signIntentEd25519}}(slot, h, \text{title}(d), role, DNI_u, ttl)$; \, \textbf{retornar} $\langle slot, h, \text{\texttt{intent}} \rangle$ \\
+\midrule
+\multicolumn{2}{@{}l@{}}{\textbf{Fase 2 (SPA $\rightarrow$ \texttt{KILLAgent}): Firma hardware aislada} (\texttt{wss://127.0.0.1:3000})} \\
+7: & \texttt{KILLAgent}: validar \texttt{Origin} crudo (RFC~6454) + verificar Ed25519, expiración y no-\textit{replay} de \texttt{intent}; mostrar WYSIWYS. \\
+8: & Capturar PIN en \texttt{char[]} (priorizando ranura \texttt{FIR}); $\sigma_{\text{chip}} \leftarrow \text{\texttt{C\_Sign}}(\text{\texttt{CKM\_RSA\_PKCS}}, \text{\texttt{DigestInfo}}_{\text{SHA-256}}(h), K^{\text{nonRep}}_u)$; limpiar PIN y \texttt{C\_Logout}. \\
+9: & Devolver $\langle \sigma_{\text{chip}}, Cert^{\text{nonRep}}_u \rangle$ a la SPA, que lo envía a \texttt{POST .../signatures}. \\
+\midrule
+\multicolumn{2}{@{}l@{}}{\textbf{Fase 3 (Backend): Verificación criptográfica, TSA, \texttt{/DSS} y custodia WORM}} \\
+10: & \textbf{si} $\text{KeyUsage}(Cert^{\text{nonRep}}_u) \not\ni \text{\textit{nonRepudiation}} \lor ID(Cert^{\text{nonRep}}_u) \not\equiv ID(u) \lor \neg\text{\texttt{verifyRSA}}(\sigma_{\text{chip}}, h, PK(Cert^{\text{nonRep}}_u))$ \textbf{entonces retornar} $\bot$ \\
+11: & $\langle \psi_{\text{PKI}}, ev_{\text{OCSP/CRL}} \rangle \leftarrow \text{\texttt{checkRevocation}}(Cert^{\text{nonRep}}_u)$; \, \textbf{si} $\psi_{\text{PKI}} \neq \text{\texttt{GOOD}}$ \textbf{entonces retornar} $\bot$ \hfill {\color{gray!80!black}$\triangleright$ Modo \textit{fail-closed}} \\
+12: & $tst \leftarrow \text{\texttt{requestTsaRfc3161}}(\text{SHA-256}(\sigma_{\text{chip}}))$; \, $pdf_{\text{T}} \leftarrow \text{\texttt{injectCMS}}(pdf_{prep}, \text{\texttt{signedAttrs}}, \sigma_{\text{chip}}, Cert^{\text{nonRep}}_u, tst)$ \\
+13: & $d^* \leftarrow \text{\texttt{embedDssIncremental}}(pdf_{\text{T}}, \text{chain}_{\text{AIA+TSA}}(Cert^{\text{nonRep}}_u), ev_{\text{OCSP/CRL}})$ \hfill {\color{gray!80!black}$\triangleright$ \texttt{/DSS} (\texttt{/Certs}, \texttt{/OCSPs}, \texttt{/CRLs}, \texttt{/VRI})} \\
+14: & \textbf{si} $\neg\text{\texttt{verifyForensicPdf}}(d^*)$ \textbf{entonces retornar} $\bot$; \, \texttt{MinIO.putWORM}($d^*$); \, \texttt{Audit.recordSync}($e_k$); \, \textbf{retornar} $d^*$ \\
 \end{tabularx}
 }
 \noindent\rule{\textwidth}{1pt}
 \end{figure*}
 
-Como se aprecia en las líneas 4--6 del Algoritmo~\ref{alg:pades_ltv}, el servidor prepara el diccionario incremental en memoria, calcula únicamente el resumen SHA-256 de 32 bytes sobre el rango \texttt{/ByteRange} y transmite el paquete \texttt{intent} hacia \texttt{KILLAgent}, desacoplando el bus PC/SC del tamaño en megabytes del archivo. En la línea 12, el servidor re-extrae de forma autónoma la identidad desde el objeto CMS \texttt{SignedData} recién ensamblado y valida la coincidencia exacta $ID(Cert_{d^*}) \equiv ID(u)$ antes de permitir el bloqueo WORM.
-
-% --- ALGORITMO 2 (CON ANCLA EXTERNA EN MINIO WORM Y DETECCIÓN DE TRUNCAMIENTO DE COLA) ---
+% --- ALGORITMO 2 ---
 \begin{figure*}[t]
 \phantomsection\refstepcounter{algoritmo}\label{alg:audit_hmac}
 \noindent\rule{\textwidth}{1pt}\par\vspace{2pt}
-\noindent\textbf{Algoritmo \thealgoritmo.} Sellado Criptográfico Encadenado \textit{Append-Only} con Anclaje Externo en MinIO WORM y Auditoría Anti-DBA ($I_4$).\par\vspace{2pt}
+\noindent\textbf{Algoritmo \thealgoritmo.} Sellado Canónico v3 de 9 Campos, Anclaje Externo y Alerta Forense Fuera de Banda ($I_4$).\par\vspace{2pt}
 \noindent\rule{\textwidth}{0.5pt}\par\vspace{2pt}
 {\scriptsize
-\noindent\textbf{Entrada:} Evento auditable $e_k = \langle ID_u, a_k, ts_k, IP_k, H(d^*) \rangle$; clave secreta $K_{\text{audit}}$ en bóveda del servidor de aplicación; periodo de anclaje $N \ge 1$.\newline
-\textbf{Salida:} Sello $\text{\texttt{rowSig}}_k$ (y ancla $\text{\texttt{anchor}}_m$ cada $N$ eventos) en inserción, o tupla de diagnóstico $\langle \text{Estado}, \text{Índice} \rangle$ en auditoría.\par\vspace{2pt}
+\noindent\textbf{Entrada:} Evento $e_k$; clave secreta $K_{\text{audit}}$; intervalo de anclaje $N \ge 1$.\newline
+\textbf{Salida:} Sello $\text{\texttt{rowSig}}_k$ (y $\text{\texttt{anchor}}_m$ cada $N$ eventos), o reporte $\langle \text{Estado}, \text{Índice} \rangle$ con alerta externa sin mutar la tabla.\par\vspace{2pt}
 \noindent\rule{\textwidth}{0.4pt}
-\renewcommand{\arraystretch}{1.08}
+\renewcommand{\arraystretch}{1.03}
 \begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}X@{}}
-\multicolumn{2}{@{}l@{}}{\textbf{Procedimiento A: Inserción Sellada en Bitácora y Anclaje Externo} (\texttt{RowSignatureEngine.appendEvent}) \hfill $\triangleright$ Complejidad $\mathcal{O}(1)$ por fila} \\
-1: & \textbf{iniciar transacción serializable} en tabla \texttt{audit\_logs} (\textit{append-only}) \\
-2: & \textbf{si} $k = 1$ \textbf{entonces} $\text{\texttt{prevSig}} \leftarrow \text{SHA-256}(\text{\texttt{\textquotedbl CHASCA\_GENESIS\_DNIE30\textquotedbl}})$ \textbf{sino} $\text{\texttt{prevSig}} \leftarrow \text{\texttt{findLastRowSignature}}(k-1)$ \\
-3: & $\text{\texttt{payload}}_k \leftarrow ID_u \parallel a_k \parallel \text{\texttt{formatISO8601}}(ts_k) \parallel IP_k \parallel H(d^*) \parallel \text{\texttt{prevSig}}$ \\
-4: & $\text{\texttt{rowSig}}_k \leftarrow \text{HMAC-SHA256}\big(K_{\text{audit}}, \, \text{\texttt{payload}}_k\big)$; \, \texttt{ImmutableAuditLogRepository.insert}\big($k, e_k, \text{\texttt{prevSig}}, \text{\texttt{rowSig}}_k$\big) \\
-5: & \textbf{si} $k \bmod N = 0$ \textbf{entonces} publicar en MinIO WORM (\texttt{audit-anchors/}): \newline
-\quad $\text{\texttt{anchor}}_m = \langle k, ts_k, \text{\texttt{rowSig}}_k, \text{HMAC-SHA256}(K_{\text{audit}}, k \parallel \text{\texttt{rowSig}}_k) \rangle$ \\
-6: & \textbf{confirmar transacción} y \textbf{retornar} $\text{\texttt{rowSig}}_k$ \\
+\multicolumn{2}{@{}l@{}}{\textbf{Procedimiento A: Persistencia \textit{Outbox}, Sellado v3 y Anclaje} (secuenciador en hilo único / síncrono) \hfill {\color{gray!80!black}$\triangleright$ $\mathcal{O}(1)$ por fila}} \\
+1: & Persistir $e_k$ en tabla durable \texttt{audit\_outbox\_events} antes de HTTP~200 (o en llamada síncrona); \textbf{adquirir} cerrojo de cadena. \\
+2: & $prev \leftarrow \text{\texttt{latestRowSig}}()$; \, \textbf{si} $prev = \bot$ \textbf{entonces} $prev \leftarrow \texttt{0}^{\times 64}$ \hfill {\color{gray!80!black}$\triangleright$ Génesis de 64 ceros hexadecimales} \\
+3: & $\text{\texttt{canon}}^{\text{v3}}_k \leftarrow \textsf{v3} \mathbin{\|} \operatorname{lp}(ts_k) \mathbin{\|} \dots \mathbin{\|} \operatorname{lp}(H(d_k)) \mathbin{\|} \operatorname{lp}(prev)$ \hfill {\color{gray!80!black}$\triangleright$ Prefijos de longitud UTF-8 (Ec.~\ref{eq:row_signature})} \\
+4: & $\text{\texttt{rowSig}}_k \leftarrow \text{HMAC-SHA256}(K_{\text{audit}}, \text{\texttt{canon}}^{\text{v3}}_k)$; \, insertar en \texttt{immutable\_audit\_logs} y eliminar $e_k$ del \textit{outbox} atómicamente. \\
+5: & \textbf{si} $N > 0 \land k \bmod N = 0$ \textbf{entonces} guardar \texttt{anchor}$_m$ en MinIO WORM (\texttt{audit-anchors/anchor-$\{k\}$.json}). \\
+6: & \textbf{liberar} cerrojo de cadena y \textbf{retornar} $\text{\texttt{rowSig}}_k$ (al reiniciar tras \texttt{SIGKILL}, drenar \textit{outbox} antes de abrir HTTP). \\
 \midrule
-\multicolumn{2}{@{}l@{}}{\textbf{Procedimiento B: Auditoría Integral Anti-DBA con Verificación de Cola} (\texttt{IntegrityVerificationService.verifyChain}) \hfill $\triangleright$ $\mathcal{O}(n)$} \\
-7: & $A^* \leftarrow \text{\texttt{MinioAnchorStore.fetchLatestVerifiedAnchor}}(K_{\text{audit}})$; \, $\mathcal{L} \leftarrow \text{\texttt{ImmutableAuditLogRepository.findAllOrderedByIdAsc}}()$ \\
-8: & \textbf{si} $|\mathcal{L}| < A^*.\text{count} \lor \neg\text{\texttt{MessageDigest.isEqual}}\big(\text{\texttt{findSignatureAtId}}(\mathcal{L}, A^*.\text{count}), \, A^*.\text{latestRowSig}\big)$ \textbf{entonces} \\
-9: & \quad \texttt{SecurityAlertService.triggerAlert}(\texttt{\textquotedbl TAIL\_TRUNCATION\_OR\_REPLACEMENT\textquotedbl}, $A^*.\text{count}$);\newline
-\quad \textbf{retornar} $\langle \text{\texttt{CORRUPTED\_TAIL}}, \, A^*.\text{count} \rangle$ \\
-10: & \textbf{fin si} \hfill $\triangleright$ Detecta borrado de últimas $k$ filas o sustitución total de \texttt{audit\_logs} \\
-11: & $\text{\texttt{expectedPrev}} \leftarrow \text{SHA-256}(\text{\texttt{\textquotedbl CHASCA\_GENESIS\_DNIE30\textquotedbl}})$ \\
-12: & \textbf{para cada} tupla $r_j \in \mathcal{L}$ \textbf{hacer} \\
-13: & \quad $\text{\texttt{recalcSig}}_j \leftarrow \text{HMAC-SHA256}\big(K_{\text{audit}}, \, r_j.ID_u \parallel r_j.a \parallel \text{\texttt{formatISO8601}}(r_j.ts) \parallel r_j.IP \parallel r_j.H(d^*) \parallel \text{\texttt{expectedPrev}}\big)$ \\
-14: & \quad \textbf{si} $\neg\text{\texttt{MessageDigest.isEqual}}(r_j.\text{\texttt{prevSig}}, \text{\texttt{expectedPrev}}) \lor \neg\text{\texttt{MessageDigest.isEqual}}(r_j.\text{\texttt{rowSig}}, \text{\texttt{recalcSig}}_j)$ \textbf{entonces} \\
-15: & \quad \quad \texttt{SecurityAlertService.triggerAlert}(\texttt{\textquotedbl TAMPER\_AT\_ROW\textquotedbl}, $r_j.\text{id}$);\newline
-\quad \quad \textbf{retornar} $\langle \text{\texttt{CORRUPTED\_ROW}}, \, r_j.\text{id} \rangle$ \hfill $\triangleright$ Detecta \texttt{UPDATE}/\texttt{DELETE} \\
-16: & \quad \textbf{fin si} \\
-17: & \quad $\text{\texttt{expectedPrev}} \leftarrow r_j.\text{\texttt{rowSig}}$ \\
-18: & \textbf{fin para} \\
-19: & \textbf{retornar} $\langle \text{\texttt{VERIFIED\_INTACT}}, \, |\mathcal{L}| \rangle$ \\
+\multicolumn{2}{@{}l@{}}{\textbf{Procedimiento B: Auditoría Integral Anti-DBA sin Contaminación} (verificador de integridad) \hfill {\color{gray!80!black}$\triangleright$ $\mathcal{O}(n)$ solo lectura}} \\
+7: & $A^* \leftarrow \text{\texttt{fetchLatestVerifiedAnchor}}(K_{\text{audit}})$; \, $\mathcal{L} \leftarrow \text{\texttt{findAllOrderedByLogIdAsc}}()$. \\
+8: & \textbf{si} $A^* \neq \bot \land \big(|\mathcal{L}| < A^*.\text{totalCount} \lor \neg\text{\texttt{constTimeEq}}(\text{\texttt{sigAt}}(\mathcal{L}, A^*.\text{latestLogId}), A^*.\text{latestRowSig})\big)$ \textbf{entonces} \\
+9: & \quad \texttt{emitOutOfBandAlert}(\texttt{TAIL\_TRUNCATION\_OR\_REPLACEMENT}, $A^*.\text{latestLogId}$); \, \textbf{retornar} $\langle \text{\texttt{TAIL\_TRUNCATION}}, A^*.\text{latestLogId} \rangle$ \\
+10: & $\text{\texttt{expectedPrev}} \leftarrow \texttt{0}^{\times 64}$ \\
+11: & \textbf{para cada} tupla $r_j \in \mathcal{L}$ \textbf{hacer} \\
+12: & \quad \textbf{si} $\neg\text{\texttt{constTimeEq}}(r_j.\text{prevSig}, \text{\texttt{expectedPrev}}) \lor \neg\text{\texttt{constTimeEq}}(r_j.\text{rowSig}, \text{HMAC}(K_{\text{audit}}, \text{\texttt{canon}}(r_j)))$ \textbf{entonces} \\
+13: & \quad \quad \texttt{emitOutOfBandAlert}(\texttt{CORRUPTED\_ROW}, $r_j.\text{logId}$); \, \textbf{retornar} $\langle \text{\texttt{CORRUPTED\_ROW}}, r_j.\text{logId} \rangle$ \hfill {\color{gray!80!black}$\triangleright$ Sin mutar $\mathcal{L}$} \\
+14: & \quad $\text{\texttt{expectedPrev}} \leftarrow r_j.\text{rowSig}$ \\
+15: & \textbf{retornar} $\langle \text{\texttt{VERIFIED\_INTACT}}, |\mathcal{L}| \rangle$ \\
 \end{tabularx}
 }
 \noindent\rule{\textwidth}{1pt}
 \end{figure*}
 
-En el Algoritmo~\ref{alg:audit_hmac}, la verificación mediante encadenamiento interno sin anclaje externo sería vulnerable al ataque anti-forense elemental de truncar las últimas filas de la tabla. Al publicar periódicamente el objeto inmutable $\text{\texttt{anchor}}_m$ en MinIO S3 WORM (línea 5) y validarlo en tiempo constante con \texttt{MessageDigest.isEqual} antes del recorrido secuencial (líneas 7--10), el Procedimiento B detecta tanto manipulaciones o eliminaciones intermedias en $\mathcal{O}(n)$ como el truncamiento de cola y la sustitución completa de registros dentro del modelo de $\mathcal{A}_{\text{DBA}}$.
+% ==============================================================================
+% VI. EVALUACIÓN EMPÍRICA
+% ==============================================================================
+\section{Evaluación Empírica}\label{sec:experiments}
 
-\subsection{Topología de Despliegue y Reproducibilidad}
-En la estación cliente, las terminales operan sobre Microsoft Windows 10/11 Pro (64 bits) con lectoras USB PC/SC compatibles con ISO/IEC 7816, middleware PKCS\#11 de RENIEC y el binario autónomo \texttt{KILLAgent}. En el borde, Cloudflare Pages sirve los activos estáticos de la SPA y Cloudflare Access gobierna un túnel inverso saliente \texttt{cloudflared}. El núcleo de procesamiento se despliega en un VPS Linux Ubuntu Server 22.04 LTS (4 vCPU, 16 GB de RAM y almacenamiento SSD NVMe) mediante Docker Engine 26.1 y Docker Compose aislando los contenedores \texttt{chasca-api}, \texttt{chasca-mysql} y \texttt{chasca-minio} en una red privada interna, con cierre de todos los puertos TCP públicos entrantes (80, 443, 3306, 8080 y 9000) y salida HTTPS exclusivamente hacia servicios PKI/TSA. Para respaldar la reproducibilidad científica antes del envío editorial final, el código fuente del backend, del agente local y de la aplicación web ---junto con los esquemas DDL, manifiestos Docker y guiones de prueba, depurados de credenciales y certificados privados--- se preparan para su publicación abierta bajo un identificador persistente DOI en Zenodo.
-
-% --- SECCIÓN 6: PROTOCOLO EXPERIMENTAL (SIN RESULTADOS NO EJECUTADOS) ---
-\section{Protocolo de Evaluación Experimental y Diseño del Estudio de Caso}\label{sec:experiments}
-
-En correspondencia con la quinta etapa de DSR \cite{hevner2004,peffers2007}, esta sección formaliza el protocolo empírico que integra las directrices para estudios de caso de Runeson y H\"ost \cite{runeson2009} con el diseño experimental de Wohlin et al. \cite{wohlin2012}. \emph{Nota metodológica:} dado que la fase de pruebas de campo y mediciones instrumentadas se encuentra actualmente pendiente de ejecución, en esta versión no se reportan resultados empíricos ni pruebas estadísticas observadas; se especifican íntegramente las preguntas de investigación, el protocolo de control, la infraestructura PKI real, las definiciones operacionales y las salvaguardas éticas necesarias para su ejecución reproducible.
-
-\subsection{Preguntas de Investigación e Hipótesis Verificables}
+En correspondencia con la evaluación controlada de DSR \cite{hevner2004,peffers2007}, Wohlin et al. \cite{wohlin2012}, Runeson y H\"ost \cite{runeson2009} y el benchmarking JVM multi-iteración de Georges et al. \cite{georges2007} y Kalibera y Jones \cite{kalibera2013}, se formularon cuatro preguntas de investigación:
 \begin{itemize}
-    \item \textbf{RQ1 (Vinculación física DNIe 3.0, seguridad de \texttt{KILLAgent} y control contextual --- $I_1, I_2$):} ¿Supera la articulación de \texttt{KILLAgent} (validación \texttt{Origin} + token de emparejamiento + PKCS\#11), verificación CRL/OCSP y motor RBAC + ABAC el umbral del 90\% de efectividad ($\mathcal{E}_{\text{auth}} > 0.90$), mitigando suplantación, CSWSH y sustitución de hash frente a la línea base tradicional $B_0$?
-    \item \textbf{RQ2 (Precisión PAdES-LTV y resistencia al engaño visual --- $I_3$):} ¿Alcanza la orquestación y validación determinista \textit{fail-closed} en servidor una precisión superior al 95\% ($\mathcal{P}_{\text{PAdES}} > 0.95$) y el rechazo de los vectores \textit{Genuine PDF Forgeries} A1--A3 \cite{heher2027} frente a $B_0$ (validación en visor cliente)?
-    \item \textbf{RQ3 (Inmutabilidad anclada anti-$\mathcal{A}_{\text{DBA}}$ y sobrecarga local de persistencia --- $I_4$):} ¿Detecta el esquema MinIO WORM + bitácora MySQL anclada el 100\% de las alteraciones internas ---incluyendo truncamiento de cola y sustitución completa--- y cuál es su sobrecarga de latencia de escritura en el mismo VPS frente a una línea base local sin endurecimiento ($B_{\text{loc}}$)?
-    \item \textbf{RQ4 (Escalabilidad por tamaño, invarianza en chip y concurrencia):} ¿Permanece el tiempo de firma RSA-2048 en chip DNIe 3.0 estadísticamente invariante ($\mathcal{O}(1)$) al escalar documentos PDF/A entre 1, 5 y 20 MB gracias al envío de 32 B, manteniendo búsquedas indexadas en \texttt{JSON} por debajo del umbral de 2000 ms bajo 50 hilos concurrentes?
+    \item \textbf{RQ1 ($I_1, I_2$):} ¿Qué cobertura alcanza \texttt{KILLAgent} frente a suplantación de \texttt{Origin} (antes y después del endurecimiento), manipulación Ed25519 \texttt{signingIntent}, captura de pantalla/memoria, y en qué latencia corta el \textit{Kill-Switch} PC/SC?
+    \item \textbf{RQ2 ($I_3$):} ¿Qué tasas de verdaderos y falsos positivos alcanza el analizador forense en servidor frente a falsificaciones A1--A3, \textit{Shadow} y \texttt{/DocMDP}, y qué porcentaje de firmas físicas con DNIe~3.0 supera la validación \texttt{PAdES-BASELINE-LT} y LTV~2035 en EU~DSS~v6?
+    \item \textbf{RQ3 ($I_2, I_4$):} ¿Detecta la persistencia dual al 100\% la manipulación SQL, la revocación de permisos/OCSP \textit{fail-closed} y el truncamiento fuera de $N-1$ sin contaminar la cadena, y qué durabilidad exhibe ante \texttt{SIGKILL}?
+    \item \textbf{RQ4 (Escalabilidad):} ¿Cómo escala el sistema entre 0.1 y 50~MB y bajo concurrencia en entorno local frente al servidor remoto Azure \texttt{Standard D2s v3} en Brasil tras Cloudflare Tunnel?
 \end{itemize}
 
-\subsection{Caso de Estudio, Líneas Base, Infraestructura PKI y Ética}
-\paragraph{Unidad de análisis y corpus.} Estudio de caso único sobre el flujo documental de una ONG de desarrollo social en Lima Metropolitana sujeta a fiscalización institucional. El corpus se compone de $N_{\text{doc}} = 300$ documentos PDF/A-1b/2b equitativamente distribuidos en cinco series archivísticas ISO 15489-1 (convenios interinstitucionales, informes financieros, adendas presupuestales, resoluciones directorales y actas de adjudicación) y tres estratos de tamaño ($S_1 = 1$ MB, $S_2 = 5$ MB y $S_3 = 20$ MB).
+\subsection{Entorno Experimental, Trazabilidad y Corpus}\label{sec:setup}
+La estación cliente operó en Windows~11 (compilación \texttt{10.0.26200}, 64~bits, Intel Core i9-13900H, 16~GB RAM, Java \texttt{21.0.8} LTS, Python \texttt{3.14.7}, Docker \texttt{28.3.2}) con lectora USB PC/SC y DNIe~3.0 físico. Se configuraron \texttt{spring.profiles.active=prod}, \texttt{pki.revocation.fail-closed=true}, \texttt{strict-prepared-session=true}, $N=100$ ($N=1$ para truncamiento unitario), \texttt{KILLAGENT\_SECURE\_WSS=true} y \texttt{REQUIRE\_SIGNED\_INTENT=true}. Los ensayos remotos (\texttt{jvm=2}) se ejecutaron sobre una máquina virtual Azure \texttt{Standard D2s v3} (2~vCPUs, 8~GiB RAM, región \textit{Brazil South}) expuesta mediante \texttt{cloudflared} (\url{https://pr-1-api.chaska.lat}) sin puertos TCP públicos. El corpus de \texttt{EXP-3} comprende dos conjuntos reportados por separado: 95 archivos PDF propios (45 maliciosos en 6 familias y 50 legítimos sin datos personales de terceros, Ley N.º~29733 \cite{ley29733}) y un corpus público externo independiente de 55 PDFs (32 ataques publicados por Ruhr-Universit\"at Bochum \cite{mladenov2019,mainka2021,rohlmann2021}, 3 contratos certificados base y 20 resoluciones públicas de INDECOPI firmadas bajo IOFE en \texttt{gob.pe}). La Tabla~\ref{tab:adversarial_traceability} resume la trazabilidad entre adversarios, controles, invariantes y experimentos ejecutados (\texttt{EXP-1} a \texttt{EXP-7}); adicionalmente, el conjunto de pruebas unitarias e integración pasa al 100\% en backend (\texttt{116/116}) y agente (\texttt{63/63}).
 
-\paragraph{Líneas base experimentales ($B_0$ y $B_{\text{loc}}$) frente a referencias contextuales.} Para evitar comparaciones cruzadas entre hardware y protocolos heterogéneos, todas las pruebas inferenciales contrastarán \textbf{Ch'asca} únicamente contra implementaciones ejecutadas en el mismo VPS y estaciones cliente:
-\begin{itemize}
-    \item \textbf{Línea base $B_0$ (sistema documental tradicional):} Aplicación web desplegada sobre el mismo stack Spring Boot + MySQL 8.0 + almacenamiento de objetos estándar sin políticas WORM ni cadena HMAC, empleando autenticación clásica por contraseña sin DNIe 3.0 ni verificación hardware en 2 fases, autorización RBAC estática (sin ABAC contextual ni revocación por extracción) y verificación de firmas delegada al visor PDF del cliente (aplicable a escenarios E1--E10).
-    \item \textbf{Línea base $B_{\text{loc}}$ (persistencia local sin endurecimiento):} Configuración aislada en el mismo VPS que registra archivos y eventos en MySQL/S3 sin cálculo de \texttt{rowSig}, anclaje WORM ni bloqueo \texttt{COMPLIANCE}, permitiendo medir el costo real exacto del endurecimiento criptográfico de $I_4$ en igualdad de hardware.
-    \item \textbf{Referencias publicadas de contexto:} Los desempeños reportados por Doynov et al. \cite{doynov2026} (QTSP poscuántico en 27 contenedores), Han y Son \cite{han2025} (IPFS + Ethereum) y Soni et al. \cite{soni2026} (\texttt{MAPE-ZT} en Python) se reportan exclusivamente como marco referencial descriptivo del estado del arte y \emph{no serán objeto de contraste inferencial directo} ($p$ o tamaño de efecto) por diferir en infraestructura y protocolo.
-\end{itemize}
+\vspace{3pt}\noindent\textbf{Disponibilidad de Artefactos y Reproducibilidad.} Todo el código fuente, scripts y conjuntos CSV de \texttt{EXP-1}--\texttt{EXP-7} se encuentran publicados abiertamente y congelados con identificador DOI permanente en Zenodo: backend \texttt{chaska-platform} (\url{https://github.com/KiwixArc/chaska-platform}; archivo Zenodo \url{https://doi.org/10.5281/zenodo.24637526}), frontend \texttt{Chaska-webapp} (\url{https://github.com/KiwixArc/Chaska-webapp}; \url{https://doi.org/10.5281/zenodo.24637550}) y agente local \texttt{KILLAgent} (\url{https://github.com/KiwixArc/KillAgent}; \url{https://doi.org/10.5281/zenodo.24637690}).
 
-\paragraph{Infraestructura PKI y validación externa de firmas.} Con transparencia técnica, el prototipo implementado opera con tarjetas físicas DNIe 3.0 vigentes emitidas por RENIEC, consultas de estado de certificado vía puntos de distribución CRL (configurados en el protocolo experimental en modo estricto \textit{fail-closed} y registrando explícitamente si el reflejo consultado pertenece a la PKI de producción RENIEC o a un entorno de pruebas) y sellado de tiempo RFC 3161 provisto por \textbf{DigiCert (Adobe AATL)} con respaldo en \textbf{FreeTSA.org}. Se precisa explícitamente la distinción entre la conformidad técnica RFC 3161/ETSI PAdES-LTV y el estatus de una TSA formalmente acreditada bajo el marco nacional INDECOPI/IOFE. Como control independiente de calidad, una muestra estratificada de los documentos PDF/A firmados será sometida al validador externo \textbf{EU DSS (\textit{Digital Signature Services})} y/o al \textbf{Validador de Firmas de RENIEC} para auditar la estructura \texttt{/Contents} y \texttt{/DSS}.
-
-\paragraph{Declaración ética y tratamiento de datos (Ley N.º 29733).} Para asegurar coherencia estricta con la Ley N.º 29733 \cite{ley29733} de protección de datos personales: (i) el corpus de 300 documentos corresponderá exclusivamente a expedientes previamente \textbf{anonimizados y desidentificados} bajo convenio formal con la ONG participante ---eliminando nombres reales de beneficiarios, datos biométricos e identificadores tributarios sensibles--- o a \textbf{documentos sintéticos estructuralmente equivalentes} a sus cinco series archivísticas; (ii) la participación de operadores titulares de DNIe 3.0 exigirá \textbf{consentimiento informado por escrito} tras explicar el alcance del estudio y el confinamiento del PIN; y (iii) la ejecución empírica quedará sujeta a la emisión previa del número de registro o constancia de exención por parte del \textbf{Comité de Ética de Investigación de la UPC}.
-
-\subsection{Métricas Operacionales, Vectores y Plan Estadístico}
-Para eliminar ambigüedades en las métricas de clasificación de seguridad, cada escenario operacionaliza estrictamente los conteos binarios: $TP$ denota la concesión legítima ante solicitud válida o bloqueo correcto de ataque según el objetivo de cada prueba ($TN$ en el sentido complementario), $FP$ representa la aceptación errónea de un acceso no autorizado, falsificación A1--A3 o falsa alarma en cadena intacta, y $FN$ cuantifica un rechazo indebido de operación legítima o falla de detección de ataque real ($\mathcal{A}_{\text{web}}$, $\mathcal{A}_{\text{loc}}$ o $\mathcal{A}_{\text{DBA}}$). Se definen:
-\begin{equation}
-\begin{aligned}
-    \mathcal{E}_{\text{auth}} &= \frac{TP + TN}{TP + TN + FP + FN}, &
-    \mathcal{P} &= \frac{TP}{TP + FP}, \\[4pt]
-    \mathcal{R} &= \frac{TP}{TP + FN}, &
-    F_1 &= \frac{2\mathcal{P}\mathcal{R}}{\mathcal{P}+\mathcal{R}}
-\end{aligned}
-\label{eq:metrics}
-\end{equation}
-
-La Tabla~\ref{tab:security_protocol} detalla la matriz de $M = 900$ ensayos distribuidos uniformemente en $k = 10$ bloques independientes de ejecución ($n/k$ ensayos por bloque), incorporando los vectores CSWSH (E5), sustitución de hash (E6) y truncamiento de cola / sustitución completa de bitácora (E10). Como único método inferencial para proporciones, se aplicarán \textbf{intervalos de confianza al 95\% de Wilson} sobre $n$, la \textbf{prueba exacta de Fisher} ($\alpha = 0.05$) frente a $B_0$ y la \textbf{$h$ de Cohen} (complementada con \textit{odds ratio}) como tamaño de efecto.
-
-% --- TABLA 3 (PROTOCOLO DE SEGURIDAD SIN CIFRAS INVENTADAS, M=900 EXACTO) ---
 \begin{table*}[t]
-\caption{Matriz del protocolo de evaluación de seguridad frente a $B_0$ ($M = 900$ ensayos totales en $k = 10$ bloques independientes; estado: \textbf{Pendiente de ejecución empírica}).}
-\label{tab:security_protocol}
+\caption{Trazabilidad entre modelo de adversario, controles implementados, invariantes y bloques experimentales (\texttt{EXP-1}--\texttt{EXP-7}).}
+\label{tab:adversarial_traceability}
 \scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.95cm}crrccc>{\raggedright\arraybackslash}X@{}}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{4.7cm}c>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Escenario Experimental y Vector Evaluado} & \textbf{Inv.} & \textbf{$n$} & \textbf{$n/k$} & \textbf{IC$_{95\%}$} & \textbf{Prueba} & \textbf{Efecto} & \textbf{Meta de Aceptación y Condición de Fallo} \\
+\textbf{Adversario} & \textbf{Control Implementado} & \textbf{Inv.} & \textbf{Bloque} & \textbf{Criterio de Validación} \\
 \midrule
-E1: Autenticación legítima 2-fases DNIe 3.0 + PIN & $I_1$ & $150$ & $15$ & Wilson & Fisher & $h$ / OR & $\mathcal{E}_{\text{auth}} > 90\%$ con $FP = 0$; fallos físicos tratados en \textit{fail-closed}. \\
-E2: Bloqueo suplantación (sin chip / cert. revocado) & $I_1$ & $90$ & $9$ & Wilson & Fisher & $h$ / OR & Bloqueo determinista ($100\%$ objetivo) en filtro PEP/OCSP-CRL. \\
-E3: Revocación por extracción física DNIe ($<5\text{ s}$) & $I_1$ & $60$ & $6$ & Wilson & Fisher & $h$ / OR & Invalidación automática de sesión JWT y de hardware tras corte PC/SC. \\
-E4: Autorización contextual RBAC + ABAC (\textit{Deny All}) & $I_2$ & $90$ & $9$ & Wilson & Fisher & $h$ / OR & Bloqueo contextual por rol/área/IP/sensibilidad ($\mathcal{E} > 90\%$). \\
-E5: Ataques CSWSH en \texttt{KILLAgent} (\texttt{Origin} malicioso/\texttt{null}) & $I_1$ & $60$ & $6$ & Wilson & Fisher & $h$ / OR & Rechazo en \textit{handshake} HTTP Upgrade y \texttt{onOpen} ($100\%$ objetivo). \\
-E6: Sustitución de hash y falta de \textit{pairing token} & $I_1, I_3$ & $60$ & $6$ & Wilson & Fisher & $h$ / OR & Rechazo por agente/servidor de resúmenes ajenos al \texttt{signingIntent}. \\
-\textbf{Subtotal Acceso y Agente Local ($I_1, I_2$)} & $I_{1,2}$ & $\mathbf{510}$ & $\mathbf{51}$ & Wilson & Fisher & $h$ / OR & Meta global acceso $\mathcal{E}_{\text{auth}} > 90\%$ superior a $B_0$ ($p < 0.05$). \\
-\midrule
-E7: Suscripción y validación server-side PAdES-LTV & $I_3$ & $150$ & $15$ & Wilson & Fisher & $h$ / OR & Precisión $\mathcal{P}_{\text{PAdES}} > 95\%$ y validación externa EU DSS / RENIEC. \\
-E8: Rechazo \textit{Genuine PDF Forgeries} (A1, A2, A3) & $I_3$ & $90$ & $9$ & Wilson & Fisher & $h$ / OR & Detección del $100\%$ en servidor mediante $ID(Cert_{d^*}) \equiv ID(u)$. \\
-\textbf{Subtotal Firma y Validación PAdES ($I_3$)} & $I_3$ & $\mathbf{240}$ & $\mathbf{24}$ & Wilson & Fisher & $h$ / OR & Precisión consolidada $> 95\%$ superior a visor cliente $B_0$. \\
-\midrule
-E9: Bloqueo de borrado físico en MinIO S3 WORM & $I_4$ & $60$ & $6$ & Wilson & Fisher & $h$ / OR & Rechazo \texttt{COMPLIANCE} ante comandos \texttt{mc rm} / sobrescritura API. \\
-E10: Detección $\mathcal{A}_{\text{DBA}}$ (\texttt{UPDATE/DELETE}/trunc. cola/sustit.) & $I_4$ & $90$ & $9$ & Wilson & Fisher & $h$ / OR & Detección $100\%$ por Algoritmo~\ref{alg:audit_hmac} contra ancla WORM cada $N$ eventos. \\
-\textbf{Subtotal Persistencia Inmutable ($I_4$)} & $I_4$ & $\mathbf{150}$ & $\mathbf{15}$ & Wilson & Fisher & $h$ / OR & $\text{TPR}_{\text{DBA}} = 100\%$ en los 4 subtipos (22--23 por vector) y $FP = 0$. \\
-\midrule
-\textbf{Total Global del Protocolo Experimental} & $I_1$--$I_4$ & $\mathbf{900}$ & $\mathbf{90}$ & Wilson & Fisher & $h$ / OR & Ejecución controlada pendiente sobre $N_{\text{doc}}=300$ documentos. \\
+$\mathcal{A}_{\text{web}}$ (CSWSH / \texttt{Origin}) & Validador estricto de handshake pre-normalización + \textit{Kill-Switch} PC/SC & $I_1$ & \texttt{EXP-1}, \texttt{EXP-2} & Rechazo pre-normalización RFC~6454 frente a AutoFirma~v1.9 y revocación $<10$~ms ante extracción. \\
+$\mathcal{A}_{\text{loc}}$ (Sustitución / PIN) & Sobre Ed25519 \texttt{signingIntent} + WYSIWYS + \texttt{char[]} + exclusión de captura & $I_1$ & \texttt{EXP-1} (Ablación) & Bloqueo \texttt{FULL} vs.\ \texttt{NO\_INTENT}, volcado \texttt{.hprof} y captura BitBlt sin fuga de PIN. \\
+$\mathcal{A}_{\text{web}}$ (Falsificación PDF) & Analizador forense PDF en servidor (ingesta, visor y firma) + PAdES-LT & $I_3$ & \texttt{EXP-3}, \texttt{EXP-4} & TPR/FPR sobre 95 PDFs propios y 55 externos (RUB/IOFE) frente a EU~DSS, \texttt{pyHanko}, PDFium y 17 firmas DNIe~3.0. \\
+$\mathcal{A}_{\text{web}} / \mathcal{A}_{\text{loc}}$ (Acceso/PKI) & PEP/PDP RBAC+ABAC, \textit{Step-Up} HTTP~428 y validador de revocación PKI & $I_1, I_2$ & \texttt{EXP-7} & Cobertura 100\% en 24 vectores RBAC/ABAC/Step-Up y OCSP/CRL \textit{fail-closed}. \\
+$\mathcal{A}_{\text{DBA}}$ (SQL / WORM / Escala) & MinIO \texttt{COMPLIANCE} + triggers + \textit{outbox} + HMAC v3 + ancla $N$ + \texttt{audit-alerts/} & $I_4$ & \texttt{EXP-5}, \texttt{EXP-6} & Ablación sin/con ancla, durabilidad \texttt{SIGKILL} (\textit{outbox} vs.\ RAM) y escalado Local vs.\ Azure. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-Para las mediciones de desempeño temporal y escalabilidad (Tabla~\ref{tab:latency_protocol}), cada operación se repetirá $R = 30$ veces utilizando el reloj monotónico \texttt{System.nanoTime()} tras una fase de calentamiento de 50 iteraciones en la máquina virtual de Java (\textit{JVM warm-up}). Se empleará de manera uniforme media $\mu$, desviación estándar $\sigma$, \textbf{intervalo de confianza al 95\% basado en la distribución $t$ de Student ($gl = 29$)} y percentiles $p50$/$p95$, aplicando Shapiro-Wilk, prueba $t$ o $U$ de Mann-Whitney (frente a $B_{\text{loc}}$ en el mismo VPS) y ANOVA de un factor sobre tiempos en chip DNIe 3.0 entre 1, 5 y 20 MB ($\alpha = 0.05$).
+\subsection{Seguridad del Agente Local y Control Contextual (\texttt{EXP-1}, \texttt{EXP-2}, \texttt{EXP-7})}
+La Tabla~\ref{tab:security_results} condensa los resultados empíricos de seguridad e integridad.
+\begin{itemize}
+    \item \textbf{Parche \texttt{Origin}, contraste con AutoFirma~v1.9 y ablación (\texttt{EXP-1}, $n=43$ + 25):} La batería reúne 43 casos únicos (25 de \texttt{Origin} + 16 de \texttt{Intent} + 2 de \texttt{PIN}), con re-ejecución post-parche de los 25 casos de \texttt{Origin} y contraste empírico directo contra el servidor WebSocket oficial de AutoFirma~v1.9 (\texttt{AfirmaWebSocketServerV4}, Gobierno de España). Antes de la remediación, \texttt{KILLAgent} rechazó 22/25 suplantaciones (88.0\%) dejando pasar \texttt{https://chaska.lat/} y espacios laterales (\texttt{ORIG-10}, \texttt{ORIG-13}, \texttt{ORIG-14}); tras desplegar el validador estricto pre-normalización, la cobertura subió a \textbf{25/25 (100.0\%, HTTP~404)}. En contraste, AutoFirma~v1.9 rechazó \textbf{0/25 (0.0\%)} vectores en el apretón de manos WebSocket (aceptando HTTP~101 en los 25 orígenes arbitrarios); si bien mitiga CSWSH ciego en la capa de mensajes mediante un identificador de sesión efímero (\texttt{SAF\_46} sin token válido), respondió \texttt{OK} en los 25/25 orígenes no autorizados cuando un proceso local conoce dicho identificador, carece de sobres Ed25519 firmados por servidor e instala una CA raíz local persistente. En \texttt{ALOC\_SIGNING\_INTENT}, \texttt{KILLAgent} en modo \texttt{FULL} bloqueó 8/8 vectores (100.0\%) frente a 6/8 (75.0\%) en \texttt{NO\_INTENT}. Las comprobaciones exploratorias \texttt{PIN-01} (captura BitBlt negra) y \texttt{PIN-02} (0 coincidencias en volcado \texttt{.hprof} de 31.64~MB) resultaron conformes en 0/1 fugas observadas cada una (verificaciones puntuales $n=1$; la repetición multiestado $n \ge 10$ y $n \ge 3$ volcados se difiere al piloto de campo).
+    \item \textbf{\textit{Kill-Switch} PC/SC (\texttt{EXP-2}, $n=32$):} En 32 extracciones manuales reales (30 reinserciones en mediana 5.66~s y 2 expiraciones de 60~s con HTTP~401), los 32 cortes resultaron efectivos; aplicando la regla de tres de Hanley y Lippman-Hand \cite{hanley1983} ---que acota al 95\% de confianza la probabilidad máxima de fallo como $3/n$ cuando se observan cero fallos en $n$ ensayos--- se obtiene $p_{\max}=3/32 < 9.38\%$. Sobre $n=31$ marcas $t_1$ válidas (la primera corrida de consola en \texttt{stderr} precedió al volcado a archivo), la emisión local PC/SC$\rightarrow$WSS registró $p_{50}=1.83$~ms, $p_{95}=3.02$~ms, $p_{99}=3.71$~ms y máximo $3.80$~ms (Fig.~\ref{fig:exp6_scaling_killswitch}(b)).
+    \item \textbf{Control contextual y PKI \textit{fail-closed} (\texttt{EXP-7}, $n=72$):} Sobre 24 vectores por triplicado, el PDP aplicó correctamente el 100.0\% (72/72): RBAC vertical (18/18, 29.71~ms), RBAC horizontal (12/12, 32.47~ms), ABAC departamental (9/9, 20.18~ms), ABAC por sensibilidad (6/6, 26.13~ms), \textit{Step-Up} HTTP~428 frente a 200 (6/6, 13.39~ms), revocación de sesión (3/3, 15.30~ms) y validación OCSP/CRL \textit{fail-closed} (18/18, 34.10~ms: \texttt{GOOD} $\rightarrow$ 200; \texttt{REVOKED}, \texttt{CRL\_ONLY\_REVOKED}, \texttt{UNREACHABLE} y \texttt{EXPIRED} $\rightarrow$ 401).
+\end{itemize}
 
-% --- TABLA 4 (PROTOCOLO DE LATENCIAS Y RECURSOS SIN VALORES FABRICADOS) ---
 \begin{table*}[t]
-\caption{Protocolo de medición de latencia operativa, invarianza en chip y recursos ($R = 30$ repeticiones por escenario tras 50 iteraciones de calentamiento JVM; estado: \textbf{Pendiente de ejecución}).}
-\label{tab:latency_protocol}
+\caption{Resultados empíricos de seguridad (\texttt{EXP-1}, \texttt{EXP-2}, \texttt{EXP-7}), forensia PDF (\texttt{EXP-3}), firma física DNIe~3.0 (\texttt{EXP-4}) e integridad (\texttt{EXP-5}).}
+\label{tab:security_results}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.20cm}>{\raggedright\arraybackslash}p{3.05cm}c>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Bloque (Inv.)} & \textbf{Clase / Vector Evaluado} & \textbf{$n$} & \textbf{Resultado Medido} & \textbf{Evidencia Observada y Hallazgos} \\
+\midrule
+\texttt{EXP-1} ($I_1$) & \texttt{ORIGIN\_CSWSH} vs.\ AutoFirma & 25+25 & \textbf{25/25} vs.\ 0/25 AutoFirma & Pre-parche 22/25; tras endurecimiento pre-normalización, 25/25 HTTP~404; AutoFirma~v1.9 aceptó 25/25 HTTP~101 (protege solo vía \texttt{idsession}). \\
+\texttt{EXP-1} ($I_1$) & \texttt{ALOC\_SIGNING\_INTENT} & 16 & \textbf{8/8 (100\%)} vs.\ 6/8 (75\%) & \texttt{FULL} rechaza firma forjada, 1-bit corrupto, \textit{replay}, confusión y \texttt{none}; \texttt{NO\_INTENT} abre PIN sin intent. \\
+\texttt{EXP-1} ($I_1$) & \texttt{PIN-01} / \texttt{PIN-02} & 1+1 & \textbf{0/1} fugas (explor.) & Captura BitBlt negra y 0 coincidencias en \texttt{.hprof} (31.64~MB); verificación exploratoria $n=1$. \\
+\texttt{EXP-2} ($I_1$) & \textit{Kill-Switch} PC/SC & 32 & \textbf{32/32 (100\%)}, $p_{\max}<9.38\%$ & 30 reinserciones + 2 expiraciones HTTP~401; $t_1$ ($n=31$): $p_{50}=1.83$~ms, $p_{95}=3.02$~ms, $p_{99}=3.71$~ms. \\
+\texttt{EXP-7} ($I_1, I_2$) & RBAC/ABAC/Step-Up/OCSP & 72 & \textbf{72/72 (100.0\%)} & 24 vectores $\times 3$: \textit{Step-Up} HTTP~428, revocación 401 y OCSP/CRL \textit{fail-closed} ante \texttt{UNREACHABLE}/\texttt{REVOKED}. \\
+\midrule
+\texttt{EXP-3} ($I_3$) & Corpus propio ($95$) + RUB/IOFE ($55$) & 150 & \textbf{45/45} (0/50); \textbf{31/32} (13/23) & Contraste completo frente a EU~DSS~v6, \texttt{pyHanko~0.38.2} y PDFium en Tabla~\ref{tab:exp3_external}. \\
+\texttt{EXP-4} ($I_3$) & Firmas DNIe~3.0 en EU~DSS~v6 & 17 & \textbf{17/17 válidas}; 15/17 \texttt{B-LT} & Válidas hoy y LTV~2035 (\texttt{DSS}: 9 certs, 3 OCSP, 3 CRL); 2 sin precarga remediadas \textit{fail-closed} en v1.0.6; chip $241.21$~ms. \\
+\midrule
+\texttt{EXP-5} ($I_4$) & Ablación ancla, \texttt{SIGKILL} y OOB & 38 & \textbf{0/500} \textit{outbox} vs.\ 326/500 RAM & Ablación truncamiento: 0/3 sin ancla ($N=0$) vs.\ 100\% al cruzar ancla ($N=100,1$); \textit{outbox} recupera 338/338 en vuelo; alerta sin mutar tabla ($626 \rightarrow 626$). \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Forensia PDF y Ceremonia Física PAdES (\texttt{EXP-3}, \texttt{EXP-4})}
+Para superar la circularidad de un corpus único, \texttt{EXP-3} evaluó dos conjuntos por separado frente a cuatro validadores independientes (\chasca{}, la API REST oficial de EU~DSS~v6, \texttt{pyHanko~0.38.2} y Chromium PDFium, complementados con Adobe Acrobat DC en la submuestra manual de 11 archivos): (i) el \textbf{corpus propio} de 95 PDFs (45 falsificaciones en seis familias y 50 benignos mono/multifirma); y (ii) un \textbf{corpus público externo} de 55 PDFs de terceros compuesto por 32 ataques publicados por Ruhr-Universit\"at Bochum ---\textit{Signature Wrapping} de Mladenov et al. \cite{mladenov2019} ($n=1$), \textit{Shadow Attacks} de Mainka et al. \cite{mainka2021} ($n=9$) y ataques de certificación \textit{EAA/SSA/DocMDP/JS} de Rohlmann et al. \cite{rohlmann2021} ($n=22$)--- junto con 23 controles benignos externos criptográficamente intactos (3 contratos certificados base de RUB y 20 resoluciones públicas peruanas de INDECOPI firmadas bajo IOFE en \texttt{gob.pe}).
+
+La Tabla~\ref{tab:exp3_external} resume los resultados completos por familia y validador. En el corpus propio ($N=95$), los cuatro validadores exhibieron \textbf{0/50 (0.0\%) FPR}, pero su sensibilidad difirió drásticamente: Chromium PDFium no alertó en ningún ataque (\textbf{0/45}); EU~DSS~v6 detectó \textbf{12/45 (26.7\%)} contando errores y advertencias (solo \textbf{3/45 = 6.7\%} como error bloqueante \texttt{TOTAL\_FAILED} en \texttt{DocMDP}), omitiendo el 100\% de A1 (0/9), A2 rasterizado (0/6) y A3 (0/12); \texttt{pyHanko~0.38.2} capturó el 100\% de mutaciones incrementales post-firma (A2 texto/raster, \textit{Shadow} y \texttt{DocMDP}: \textbf{24/45 = 53.3\%}), pero resultó ciego ante A1 (0/9, al estar el \texttt{/AP} suplantado dentro del \texttt{/ByteRange}) y A3 (0/12, sin diccionario \texttt{/Sig}); y \chasca{} alcanzó \textbf{45/45 (100.0\%) TPR} y \textbf{0/50 (0.0\%) FPR}. En la submuestra manual de 11 archivos, Adobe Acrobat DC mostró comportamiento heterogéneo (\texttt{NO\_SIG\_BANNER} en A3 y sello verde \texttt{GREEN\_VALID\_SIG} en \texttt{SHD-MID-01}).
+
+En el corpus público externo ($N=55$), \chasca{} obtuvo \textbf{31/32 (96.9\%) TPR} sin ajuste previo sobre los ataques de Bochum (9/9 \textit{Shadow}, 14/14 \textit{EAA}, 2/2 \textit{SSA}, 4/4 \textit{DocMDP} y 2/2 \textit{JS}), superando ampliamente a EU~DSS~v6 (\textbf{7/32 = 21.9\%}) y PDFium (0/32), y omitiendo únicamente el vector clásico de envoltura de firma de 2019 (\texttt{amazon\_refund\_signed.pdf}) con tabla \texttt{xref} malformada, que \texttt{pyHanko} sí bloqueó (\textbf{32/32 = 100\%}). Asimismo, la evaluación sobre benignos gubernamentales externos reveló un hallazgo de generalización relevante: aunque \chasca{} mantuvo \textbf{0/3 FPR} en los contratos certificados RUB, disparó \textbf{13/20 falsos positivos} en las resoluciones externas de INDECOPI (12 por \texttt{A2\_UNLINKED\_VISUAL\_STAMP}, al imprimir el SGD estatal leyendas de «Firmado digitalmente» en el texto de página junto a firmas \texttt{/Sig} invisibles sin \texttt{/Widget} en página, y 1 por actualización incremental sin \texttt{/DSS}), frente a \textbf{0/23 FPR} en EU~DSS~v6 y \texttt{pyHanko}. Ello evidencia la complementariedad práctica entre el análisis diferencial de objetos (\texttt{pyHanko}) y el análisis semántico-visual de \chasca{} (calibrable para flujos con firmas invisibles de terceros).
+
+\begin{table*}[t]
+\caption{Contraste empírico de \texttt{EXP-3} sobre el corpus propio completo ($N=95$) y el corpus público externo independiente ($N=55$: ataques RUB \cite{mladenov2019,mainka2021,rohlmann2021} y benignos IOFE/RUB) frente a cuatro validadores.}
+\label{tab:exp3_external}
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}cc>{\raggedright\arraybackslash}X@{}}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.35cm} c c c c c >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Operación / Escenario de Desempeño} & \textbf{Métrica / IC} & \textbf{Prueba Estadística} & \textbf{Propósito Experimental y Criterio de Referencia} \\
+\textbf{Conjunto / Familia de Prueba} & \textbf{$n$} & \textbf{\chasca{}} & \textbf{EU DSS v6} & \textbf{\texttt{pyHanko}} & \textbf{PDFium} & \textbf{Observación Técnica Principal} \\
 \midrule
-Handshake WSS + \textit{pairing} + cert. DNIe 3.0 & $\mu\pm\sigma$, $t_{29}$, $p50/p95$ & Descriptiva + $t$/MWU & Medir costo del acoplamiento TLS loopback y validación de origen/token. \\
-Consulta CRL/OCSP de revocación & $\mu\pm\sigma$, $t_{29}$, $p50/p95$ & Descriptiva & Cuantificar latencia PKI externa en red bajo política \textit{fail-closed}. \\
-Evaluación contextual RBAC + ABAC (PDP) & $\mu\pm\sigma$, $t_{29}$, $p50/p95$ & Descriptiva (vs. $B_0$) & Medir sobrecarga de evaluación de atributos respecto a RBAC estático. \\
-Revocación tras extracción física (\textit{heartbeat}) & $\mu\pm\sigma$, $t_{29}$, $p95$ & Descriptiva & Verificar invalidación de sesión JWT/hardware por debajo de 5000 ms. \\
+\multicolumn{7}{@{}l}{\textbf{(a) Corpus Propio Completo ($N=95$: 45 falsificaciones + 50 benignos)}} \\
+\texttt{A1} (Suplantación identidad \texttt{/AP}) & 9 & \textbf{9/9} & 0/9 & 0/9 & 0/9 & Firma CMS intacta; solo el cruce X.509 vs.\ \texttt{/AP} la detecta. \\
+\texttt{A2\_TEXT} (Sello texto desvinculado) & 9 & \textbf{9/9} & 3/9 & \textbf{9/9} & 0/9 & EU~DSS omite anotaciones \texttt{/FreeText}/\texttt{/Widget} sin mutar contenido. \\
+\texttt{A2\_RASTER} (Sello raster sin \texttt{/Sig}) & 6 & \textbf{6/6} & 0/6 & \textbf{6/6} & 0/6 & \texttt{pyHanko} marca modificación \texttt{OTHER}; EU~DSS no alerta. \\
+\texttt{A3} (Falsificación visual sin \texttt{/Sig}) & 12 & \textbf{12/12} & 0/12 & 0/12 & 0/12 & Validadores CMS reportan «sin firma» sin advertencia visual. \\
+\texttt{SHADOW} (Actualización oculta) & 6 & \textbf{6/6} & \textbf{6/6} & \textbf{6/6} & 0/6 & Acrobat DC mostró check verde en \texttt{SHD-MID-01} (submuestra $n=11$). \\
+\texttt{DOCMDP} (Violación \texttt{/Perms P=1}) & 3 & \textbf{3/3} & \textbf{3/3} & \textbf{3/3} & 0/3 & Única familia con \texttt{TOTAL\_FAILED} en EU~DSS~v6 (3/45). \\
+\textbf{Total Ataques Propios (TPR)} & \textbf{45} & \textbf{45/45 (100\%)} & 12/45 (26.7\%) & 24/45 (53.3\%) & 0/45 (0\%) & Complementariedad directa en vectores visuales A1 y A3. \\
+\textbf{Benignos Propios (FPR)} & \textbf{50} & \textbf{0/50 (0.0\%)} & \textbf{0/50 (0.0\%)} & \textbf{0/50 (0.0\%)} & \textbf{0/50 (0.0\%)} & 25 monofirma y 25 multifirma PAdES-LT; 0 falsas alarmas. \\
 \midrule
-Ceremonia PAdES-LTV (1, 5 y 20 MB) & $\mu\pm\sigma$, $t_{29}$, $p50/p95$ & ANOVA 1 factor & Contrastar invarianza $\mathcal{O}(1)$ en chip DNIe 3.0 ($p > 0.05$ entre tamaños). \\
-Validación server-side CMS/identidad PDF & $\mu\pm\sigma$, $t_{29}$, $p50/p95$ & Descriptiva & Medir tiempo de inspección determinista anti-\textit{Genuine PDF Forgeries}. \\
+\multicolumn{7}{@{}l}{\textbf{(b) Corpus Público Externo Independiente ($N=55$: 32 ataques Ruhr-Universit\"at Bochum + 23 benignos de terceros)}} \\
+RUB CCS'19 \textit{Signature Wrapping} \cite{mladenov2019} & 1 & 0/1 & 0/1 & \textbf{1/1} & 0/1 & \texttt{amazon\_refund\_signed.pdf}: tabla \texttt{xref} anómala omitida por \chasca{}. \\
+RUB NDSS'21 \textit{Shadow} (\textit{Hide/Replace}) \cite{mainka2021} & 9 & \textbf{9/9} & 7/9 & \textbf{9/9} & 0/9 & 100\% en las 9 variantes oficiales (\textit{Hide}, \textit{Replace}, \textit{Trailer}). \\
+RUB S\&P'21 \textit{EAA / SSA / DocMDP / JS} \cite{rohlmann2021} & 22 & \textbf{22/22} & 0/22 & \textbf{22/22} & 0/22 & 14/14 \textit{EAA}, 2/2 \textit{SSA}, 4/4 \textit{DocMDP} y 2/2 \textit{JS} de alto privilegio. \\
+\textbf{Total Ataques Externos RUB (TPR)} & \textbf{32} & \textbf{31/32 (96.9\%)} & 7/32 (21.9\%) & \textbf{32/32 (100\%)} & 0/32 (0\%) & Generalización externa sin ajuste previo (+75.0 pp sobre EU~DSS). \\
+Benignos RUB Certificados P1--P3 (FPR) & 3 & \textbf{0/3 (0.0\%)} & \textbf{0/3 (0.0\%)} & \textbf{0/3 (0.0\%)} & \textbf{0/3 (0.0\%)} & Contratos certificados originales limpios sin mutaciones. \\
+Benignos IOFE INDECOPI \texttt{gob.pe} (FPR) & 20 & 13/20 (65.0\%) & \textbf{0/20 (0.0\%)} & \textbf{0/20 (0.0\%)} & \textbf{0/20 (0.0\%)} & 12 falsos positivos \texttt{A2} por firmas \texttt{/Sig} invisibles + leyenda en texto. \\
+\textbf{Total Benignos Externos (FPR)} & \textbf{23} & 13/23 (56.5\%) & \textbf{0/23 (0.0\%)} & \textbf{0/23 (0.0\%)} & \textbf{0/23 (0.0\%)} & Expone brecha de calibración ante convenciones SGD externas. \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\par\noindent\raggedright{\scriptsize\textit{Nota:} En EU~DSS~v6 se contabilizan alertas combinadas (errores \texttt{TOTAL\_FAILED}/\texttt{BBB\_FC\_ISDC\_ANS} más advertencias \texttt{BBB\_FC\_DSCNUOM\_ANS}/modificaciones indefinidas); los certificados de laboratorio e IOFE fuera de la LOTL europea producen \texttt{INDETERMINATE} con integridad criptográfica intacta y no se cuentan como falsa alarma.}
+\end{table*}
+
+En \texttt{EXP-4}, se ejecutaron $n=17$ ceremonias completas de firma con DNIe~3.0 físico (12 documentos de 0.1~MB y 5 de 1.0~MB). Cada PDF firmado incrustó 9 certificados, 3 respuestas OCSP y 3 CRL en \texttt{/DSS}. La validación externa en EU~DSS~v6 confirmó \textbf{17/17 (100.0\%)} validez criptográfica tanto en fecha actual como en simulación futura al año 2035 (LTV), clasificando \textbf{15/17 (88.24\%)} exactamente como \texttt{PAdES-BASELINE-LT}. Los dos primeros ensayos (\texttt{EXP4-2A0828-001-01M} y \texttt{EXP4-8D81AB-001-01M}) produjeron \texttt{adbe.pkcs7.detached} (\texttt{PDF-NOT-ETSI}) porque se ejecutaron al inicio de sesión sin certificado \texttt{FIR} precargado (\texttt{has\_preloaded\_cert=FALSE}); este defecto funcional fue corregido en \texttt{KILLAgent v1.0.6} (precarga automática de ranura \texttt{FIR} al autenticar) y en el backend (rechazo \textit{fail-closed} HTTP~400 en \texttt{/prepare}, Algoritmo~\ref{alg:pades_lt}, línea~3), quedando verificado mediante pruebas automatizadas de integración en doble ranura (\texttt{63/63} en agente y \texttt{116/116} en servidor), mientras la extensión física multi-estrato ($\ge 30$ ceremonias de 0.1--20~MB) se difiere al piloto de campo con la ONG. Reportando de forma homogénea la mediana (Fig.~\ref{fig:exp4_ceremony}), la ceremonia HTTP+chip sin espera humana registró $1703.35$~ms globales ($1692.33$~ms en régimen tibio $n=16$, suma de medianas de las seis fases instrumentadas $1925$~ms en 0.1~MB y $2016$~ms en 1.0~MB): preparación PDFBox $8.62$~ms, apertura de sesión PKCS\#11 $676.0$~ms, firma RSA-2048 en chip DNIe~3.0 \textbf{$241.21$~ms} (IQR $237.05$--$243.43$~ms), validación OCSP/CRL $91.45$~ms, sellado TSA DigiCert $252.01$~ms y ensamblado CMS+\texttt{/DSS}+WORM $699.97$~ms (el arranque frío inicial $n=1$ de $8.15$~s acumuló la primera descarga AIA/OCSP).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{protocolo_experimental/figs/fig3_exp4_ceremony_breakdown.pdf}
+\caption{Desglose empírico de la ceremonia PAdES con DNIe~3.0 físico (\texttt{EXP-4}, $n=17$): (a) composición acumulada mediante suma de medianas por fase en régimen tibio para 0.1~MB ($n=11$, $1925$~ms) y 1.0~MB ($n=5$, $2016$~ms), omitiendo la barra única de arranque en frío ($8.15$~s, $n=1$) para no distorsionar la escala; (b) dispersión por fase, destacando la estabilidad determinista del chip DNIe~3.0 (mediana $241$~ms).}
+\label{fig:exp4_ceremony}
+\end{figure*}
+
+\subsection{Durabilidad Anti-DBA, Ablación de Ancla y \textit{Outbox} (\texttt{EXP-5})}
+En \texttt{EXP-5} ($n=21$ ensayos base más $n=17$ ensayos de ablación), MinIO WORM \texttt{COMPLIANCE} bloqueó el borrado con credenciales raíz S3 y los disparadores MySQL bloquearon \texttt{UPDATE}/\texttt{DELETE} (\texttt{ERROR~1644}). Tras desactivar disparadores simulando $\mathcal{A}_{\text{DBA}}$, el verificador detectó \texttt{CORRUPTED\_ROW} (filas 208/209) y emitió la alerta fuera de banda (\texttt{OOB\_\allowbreak TAMPER\_\allowbreak NO\_\allowbreak CONTAMINATION}) sobre \texttt{audit-alerts/} manteniendo exactamente \textbf{626 $\rightarrow$ 626 filas} en MySQL (cero mutación sobre la cadena comprometida). Adicionalmente, se ejecutaron dos ablaciones controladas sobre la implementación real:
+\begin{itemize}
+    \item \textbf{Ablación $I_4$ --- Cadena sin ancla (v2, $N=0$) vs.\ anclada (v3, $N\in\{100,1\}$):} Sobre una cadena de 121 filas, desactivar el ancla externa ($N=0$) produjo \textbf{0/3 detecciones} (falso \texttt{VERIFIED\_INTACT}) al truncar las últimas $k\in\{1, 16, 100\}$ filas (hasta el 82.6\% del historial). Con $N=100$, el truncamiento dentro de la ventana teórica no anclada $N-1$ ($k=16$) permaneció indetectable como predice el diseño, mientras cruzar el ancla ($k=100$) disparó \texttt{TAIL\_TRUNCATION\_OR\_REPLACEMENT}; con $N=1$, toda eliminación ($k\in\{1,16\}$) se detectó al 100\%.
+    \item \textbf{Ablación \texttt{SIGKILL} sobre \texttt{DOC\_VIEWED} (5 ciclos $\times$ 100 = 500):} Mientras los eventos críticos síncronos (\texttt{LOGIN\_FAILED\_PIN}) registraron \textbf{0/100 pérdidas}, la cola asíncrona volátil en RAM perdió $\{64, 68, 63, 69, 62\}$ eventos de lectura ARCO (\textbf{326/500 = 65.2\%}, mediana 64.0; 261/500 en la batería inicial). Al activar el patrón \textit{transactional outbox} (\texttt{audit\_outbox\_events}), el sistema retuvo íntegros en disco los $\{69, 65, 69, 67, 68\}$ eventos en vuelo (338/338) en el instante exacto de \texttt{SIGKILL} y los recuperó y encadenó automáticamente al reiniciar, logrando \textbf{0/500 pérdidas (0.0\%)} y 5/5 verificaciones \texttt{VERIFIED\_INTACT} (cerrando la brecha 4 de trazabilidad ARCO).
+\end{itemize}
+
+\subsection{Escalabilidad y Concurrencia: Local vs.\ Azure Brasil (\texttt{EXP-6})}
+La Fig.~\ref{fig:exp6_scaling_killswitch}(a) y la Tabla~\ref{tab:exp6_scaling} reportan el escalado post-calentamiento entre 0.1 y 50~MB ($n=15$ por estrato en local; $n=10$ por estrato en Azure \texttt{Standard D2s v3} Brasil). En ambos entornos la latencia crece linealmente con el tamaño $|d|$: en local con pendiente $208.01$~ms/MB (IC95 \textit{bootstrap} $[197.76, 224.19]$) e intercepto $252.17$~ms (IC95 $[147.11, 324.92]$, $R^2=0.9985$), y en Azure Brasil con pendiente $327.28$~ms/MB (IC95 $[320.78, 330.28]$) e intercepto $1382.73$~ms (IC95 $[1339.68, 1426.80]$, $R^2=0.9992$, equivalente a $+1.13$~s sobre local por RTT WAN y cómputo reducido).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{protocolo_experimental/figs/fig6_latency_breakdown_killswitch_ecdf.pdf}
+\caption{Escalado lineal y tiempo de corte físico: (a) regresión lineal en escala lineal de latencia mediana (\texttt{ingesta WORM + viewer-summary}, IC \textit{bootstrap} 95\%) entre entorno local ($n=15$, $R^2=0.9985$) y Azure \texttt{Standard D2s v3} Brasil tras Cloudflare Tunnel ($n=10$, $R^2=0.9992$); (b) ECDF empírica de emisión \textit{Kill-Switch} (\texttt{EXP-2}, $n=31/32$ marcas $t_1$ válidas, $p_{50}=1.83$~ms, $p_{99}=3.71$~ms, umbral $<10$~ms).}
+\label{fig:exp6_scaling_killswitch}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Escalado de latencia (\texttt{ingesta+WORM} + \texttt{viewer-summary}, \texttt{EXP-6}) en entorno local ($n=15$) y Azure \texttt{Standard D2s v3} Brasil ($n=10$). Valores post-calentamiento con IC \textit{bootstrap} 95\% ($B=2000$).}
+\label{tab:exp6_scaling}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\textwidth}{@{}c c c c c c c c c@{}}
+\toprule
+\textbf{Tamaño} & \multicolumn{4}{c}{\textbf{Local (\texttt{jvm=1}, $n=15$ por estrato)}} & \multicolumn{4}{c}{\textbf{Azure D2s v3 Brasil (\texttt{jvm=2}, $n=10$ por estrato)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+\textbf{(MB)} & \textbf{Ingesta (ms)} & \textbf{Viewer (ms)} & \textbf{Total Med. [IC95]} & \textbf{$p_{95}$ (ms)} & \textbf{Ingesta (ms)} & \textbf{Viewer (ms)} & \textbf{Total Med. [IC95]} & \textbf{$p_{95}$ (ms)} \\
 \midrule
-Escritura WORM + HMAC + ancla cada $N$ (1 MB) & $\mu\pm\sigma$, $t_{29}$, $p50/p95$ & $t$ o Mann-Whitney ($d/\delta$) & Cuantificar sobrecarga en el mismo VPS frente a $B_{\text{loc}}$ sin endurecimiento. \\
-Inserción sellada en \texttt{audit\_logs} (Alg.~\ref{alg:audit_hmac}-A) & $\mu\pm\sigma$, $t_{29}$, $p95$ & Regresión sobre tamaño & Verificar complejidad $\mathcal{O}(1)$ por fila independiente del historial. \\
-Auditoría de $10^4$ filas con ancla (Alg.~\ref{alg:audit_hmac}-B) & $\mu\pm\sigma$, $t_{29}$, tuplas/s & Escala sobre $|\mathcal{L}|$ & Caracterizar rendimiento real de verificación lineal $\mathcal{O}(n)$. \\
-Búsqueda \texttt{JSON} indexada (50 hilos) y RAM & $\mu\pm\sigma$, $t_{29}$, MB pico & $t$ unidireccional & Verificar respuesta $<2000$ ms bajo concurrencia y huella de memoria propia. \\
+0.1 & 115.41 & 67.78 & 178.80 [160.28, 193.18] & 242.51 & 716.02 & 416.01 & 1129.80 [1110.80, 1165.73] & 1213.82 \\
+1.0 & 211.58 & 155.84 & 390.57 [320.34, 411.72] & 463.77 & 1145.51 & 564.55 & 1763.86 [1711.82, 1831.65] & 1901.68 \\
+5.0 & 752.97 & 574.70 & 1272.61 [1158.49, 1420.10] & 1491.39 & 1953.88 & 1100.13 & 3120.76 [3028.64, 3183.48] & 3284.62 \\
+20.0 & 2734.35 & 2040.33 & 4712.19 [4578.91, 4937.22] & 5171.58 & 4761.65 & 3270.06 & 8163.17 [7971.57, 8283.19] & 11797.31 \\
+50.0 & 6020.54 & 4463.66 & 10536.43 [10172.20, 11604.69] & 11909.62 & 10169.92 & 7403.33 & 17642.33 [17311.08, 17783.61] & 17851.32 \\
+\midrule
+\multicolumn{5}{l}{\textit{Ajuste local:} $208.01_{[197.8,224.2]}|d| + 252.17_{[147.1,324.9]}$~ms ($R^2{=}0.9985$)} & \multicolumn{4}{l}{\textit{Ajuste Azure:} $327.28_{[320.8,330.3]}|d| + 1382.73_{[1339.7,1426.8]}$~ms ($R^2{=}0.9992$)} \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\subsection{Amenazas a la Validez}\label{sec:threats}
-Siguiendo la taxonomía de Wohlin et al. \cite{wohlin2012}, se \emph{discuten} cuatro categorías de amenazas a la validez previstas en la ejecución del protocolo:
-\begin{itemize}
-    \item \textbf{Validez de constructo:} Las propiedades $I_1$--$I_4$ se operacionalizan mediante veredictos binarios auditables alineados con ISO/IEC 25010 \cite{iso25010}, perfiles ETSI EN 319 142-1 \cite{etsi2024} y los vectores A1--A3 \cite{heher2027}, complementados con verificación mediante un validador independiente externo (EU DSS o RENIEC).
-    \item \textbf{Validez interna:} Las fluctuaciones de red hacia reflectores CRL/OCSP y servidores TSA públicos (DigiCert/FreeTSA) se aíslan instrumentando relojes separados entre cómputo local en \texttt{KILLAgent}, servidor backend y red externa, previo calentamiento JVM de 50 iteraciones. Asimismo, se declara la diferencia entre conformidad técnica RFC 3161 y acreditación legal formal de TSA bajo IOFE.
-    \item \textbf{Validez externa:} El diseño contempla un estudio de caso único en una ONG de Lima Metropolitana, estaciones Windows 10/11 Pro (64 bits) y tarjetas DNIe 3.0 de RENIEC. Aunque el uso de estándares abiertos (PKCS\#11, ISO/IEC 7816, PAdES-LTV, RFC 3161 y S3 WORM) sugiere portabilidad hacia ecosistemas compatibles con eIDAS, dicha \textbf{transferibilidad constituye una hipótesis} que requerirá estudios empíricos multi-caso posteriores para su generalización.
-    \item \textbf{Validez de conclusión:} Al encontrarse pendiente la fase empírica, ninguna hipótesis ha sido aún contrastada. Cuando el protocolo se ejecute, se mitigará el riesgo de errores de Tipo I y II mediante bloques independientes ($k = 10$), $R = 30$ repeticiones y métodos inferenciales únicos declarados \textit{a priori} (Wilson y Fisher para proporciones; $t$ de Student/Mann-Whitney para latencias).
-\end{itemize}
+Bajo concurrencia sobre \texttt{GET /viewer-summary} (1~MB, Fig.~\ref{fig:exp7_concurrency} y Tabla~\ref{tab:exp6_concurrency}), ejecutada en una única sesión JVM tibia continua en local, la latencia creció monótonamente desde $127.41$~ms (1~VU) hasta $670.52$~ms (50~VUs) alcanzando un pico sostenido de \textbf{70.08~req/s}, mientras el VPS Azure se saturó en $5.98$~req/s desde 10~VUs (por lo que se detuvo la prueba remota en 25~VUs). Un diagnóstico de aislamiento sobre \texttt{GET /api/v1/health} a través del mismo túnel Cloudflare escaló de $3.09$ a $30.41$ y \textbf{75.95~req/s} entre 1, 10 y 25~VUs ($p_{50}=316.10$~ms), demostrando que el cuello de botella no reside en el túnel perimetral sino en las 2~vCPUs del VPS ejecutando 3 lecturas completas desde MinIO S3 y 2 análisis PDFBox por cada llamada a \texttt{viewer-summary} (verificados vía \texttt{Server-Timing}). Por último, la verificación integral HMAC sobre 415 filas en local completó en mediana $33.59$~ms ($p_{95}=50.23$~ms, $n=15$).
 
-% --- SECCIÓN 7: CONCLUSIONES Y PERSPECTIVAS ---
-\section{Conclusiones y Perspectivas}\label{sec:conclusions}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{protocolo_experimental/figs/fig7_concurrency_local_vs_vps.pdf}
+\caption{Concurrencia sobre \texttt{GET /viewer-summary} (1~MB, \texttt{EXP-6}): (a) latencias $p_{50}$ y $p_{95}$ en local sobre una sesión JVM tibia continua (1--50~VUs) frente a Azure \texttt{D2s v3} (1--25~VUs); (b) \textit{throughput} sostenido de \texttt{viewer-summary} (pico local $70.1$~req/s frente a saturación remota en $5.98$~req/s) comparado con la línea base \texttt{/health} a través del túnel Cloudflare ($3.09$, $30.4$ y $76.0$~req/s entre 1 y 25~VUs).}
+\label{fig:exp7_concurrency}
+\end{figure*}
 
-En este artículo se presentó el diseño formal, el análisis de seguridad y la implementación arquitectónica de \textbf{Ch'asca}, una arquitectura web Zero Trust orientada a fortalecer la autenticidad documental y la trazabilidad forense en una ONG de Lima Metropolitana mediante el chip ciudadano DNIe 3.0 y firmas digitales PAdES-LTV. Las principales conclusiones técnicas derivadas del desarrollo e inspección del diseño son:
+\begin{table}[t]
+\caption{Concurrencia HTTP \texttt{viewer-summary} (1~MB) en sesión JVM tibia continua y línea base \texttt{/health} (\texttt{EXP-6}).}
+\label{tab:exp6_concurrency}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\columnwidth}{@{}l r r r r r@{}}
+\toprule
+\textbf{Entorno / VUs} & \textbf{$n$} & \textbf{$p_{50}$ (ms)} & \textbf{$p_{95}$ (ms)} & \textbf{$p_{99}$ (ms)} & \textbf{Req/s} \\
+\midrule
+Local 1~VU & 30 & 127.41 & 167.80 & 262.59 & 7.47 \\
+Local 10~VUs & 50 & 142.11 & 166.91 & 192.86 & 61.46 \\
+Local 25~VUs & 125 & 338.54 & 450.54 & 471.37 & 66.09 \\
+Local 50~VUs & 250 & 670.52 & 829.94 & 858.62 & \textbf{70.08} \\
+\midrule
+Azure D2s v3 1~VU & 20 & 540.23 & 655.17 & 663.91 & 1.81 \\
+Azure D2s v3 10~VUs & 50 & 1646.01 & 1820.69 & 1877.35 & \textbf{5.98} \\
+Azure D2s v3 25~VUs & 125 & 3787.87 & 5426.99 & 6549.76 & 5.94 \\
+\midrule
+Azure \texttt{/health} 1~VU & 30 & 321.56 & 354.92 & 367.29 & 3.09 \\
+Azure \texttt{/health} 10~VUs & 40 & 314.66 & 332.56 & 339.72 & 30.41 \\
+Azure \texttt{/health} 25~VUs & 100 & 316.10 & 335.45 & 339.62 & \textbf{75.95} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
+% ==============================================================================
+% VII. DISCUSIÓN Y AMENAZAS A LA VALIDEZ
+% ==============================================================================
+\section{Discusión y Amenazas a la Validez}\label{sec:discussion}
+
+\noindent\textbf{Dimensionamiento operativo para ONG, TSA IOFE y optimización de caché.} El modelo institucional implementado contempla 6 unidades orgánicas, 7 perfiles de negocio y 4 roles RBAC, dimensionado como envolvente objetivo para una ONG peruana pequeña o mediana (20--60 colaboradores y decenas a pocos cientos de expedientes firmados mensualmente). A la capacidad empírica medida en Azure \texttt{Standard D2s v3} ($5.98$~req/s sostenidos en \texttt{viewer-summary}), un único nodo opera muy por encima de la demanda esperada de la ONG (decenas a pocos cientos de expedientes mensuales). No obstante, un despliegue productivo con valor legal pleno bajo la Ley N.º~27269 exige sustituir la TSA gratuita actual (DigiCert/FreeTSA) por un prestador de sellado de tiempo acreditado ante INDECOPI/IOFE (costo recurrente por volumen de sellos), además del cómputo VPS y dominio. Asimismo, el cuello de botella identificado en \texttt{viewer-summary} (3 lecturas S3 + 2 análisis PDFBox por petición) admite reducción inmediata mediante caché en memoria o Redis indexado por \texttt{sha256\_digest} del objeto inmutable WORM, mientras que la migración de la cola volátil en RAM al patrón \textit{transactional outbox} en MySQL cerró la brecha de trazabilidad ARCO ante \texttt{SIGKILL} sin penalizar el bloqueo de cadena en lecturas concurrentes.
+
+\vspace{3pt}\noindent\textbf{Amenazas a la validez \cite{wohlin2012}.}
 \begin{enumerate}
-    \item \textbf{Intermediación criptográfica local bajo modelo de adversario explícito:} El agente \texttt{KILLAgent} supera el aislamiento del navegador manteniendo la clave privada confinada en el DNIe 3.0, integrando validación RFC 6454 \cite{rfc6454} de \texttt{Origin} en doble capa, token de emparejamiento por sesión, certificado TLS loopback sin CA raíz local, captura de PIN aislada de teclado/pantalla y protección WYSIWYS acompañada de \texttt{signingIntent} frente a ataques de sustitución de hash.
-    \item \textbf{Orquestación PAdES-LTV y validación determinista en servidor:} La transferencia exclusiva de un resumen SHA-256 de 32 bytes hacia el lector PC/SC desacopla la comunicación del hardware respecto al tamaño del expediente, mientras que la re-extracción autónoma de la identidad X.509 en servidor bloquea en origen los vectores de falsificación visual A1--A3 antes de admitir documentos.
-    \item \textbf{Persistencia híbrida con anclaje externo WORM:} Combinar almacenamiento MinIO S3 en modo \texttt{COMPLIANCE} con bitácoras MySQL \textit{append-only} selladas por fila (HMAC-SHA256) y ancladas periódicamente cada $N$ eventos en el bucket WORM subsana la vulnerabilidad clásica de truncamiento de cola y sustitución total de registros frente a un DBA malicioso ($\mathcal{A}_{\text{DBA}}$), con complejidad $\mathcal{O}(1)$ en inserción/verificación por fila y $\mathcal{O}(n)$ en auditoría integral.
-    \item \textbf{Protocolo reproducible pendiente de evaluación empírica:} Se deja estructurado un protocolo experimental de 900 ensayos sobre 300 documentos anonimizados o sintéticos equivalentes contra una línea base local implementada ($B_0$ y $B_{\text{loc}}$), con tratamiento ético explícito conforme a la Ley N.º 29733 y sin recurrir a comparaciones estadísticas inválidas contra cifras externas de otro hardware.
+    \item \textbf{Constructo:} Las invariantes $I_1$--$I_4$ se verificaron sobre protocolos, binarios y validadores externos reales (EU~DSS~v6, PDFium y Adobe Acrobat DC). Como limitación de constructo declarada, el estudio de usabilidad con participantes humanos (escalas SUS y NASA-TLX) quedó diferido para evaluación con aprobación de Comité de Ética.
+    \item \textbf{Interna:} Las mediciones JVM aplicaron iteraciones de calentamiento previas y reloj monotónico \texttt{perf\_counter\_ns}. La varianza WAN del túnel Cloudflare hacia Brasil se cuantifica explícitamente mediante intervalos \textit{bootstrap} y se separa de las mediciones locales.
+    \item \textbf{Externa:} Los ensayos físicos se circunscriben a Windows~11 con lectora PC/SC y DNIe~3.0 peruano, y a un despliegue Docker mononodo en Azure Brasil; la portabilidad de \texttt{KILLAgent} a Linux/macOS y la interoperabilidad con certificados eIDAS requieren validación dedicada.
+    \item \textbf{Conclusión:} Los ensayos físicos con interacción humana (\texttt{EXP-2} con $n=32$, \texttt{EXP-4} con $n=17$ en 0.1 y 1.0~MB, y las comprobaciones exploratorias \texttt{PIN-01}/\texttt{PIN-02} con $n=1$) acotan la potencia estadística; aunque la remediación de precarga \texttt{FIR} y modo \textit{fail-closed} se verificó en pruebas de integración automatizadas, su revalidación física ampliada ($\ge 30$ ceremonias multi-estrato y $\ge 10$ capturas de PIN) corresponde a la fase de piloto institucional. Asimismo, el 100\% de TPR/0\% de FPR sobre el corpus propio refleja vectores diseñados por los autores; dicha amenaza se mitigó contrastando separadamente el corpus público externo (RUB/IOFE), que expuso brechas reales en ataques de envoltura de firma (CCS~2019) y falsos positivos de sellos desvinculados sobre convenciones gubernamentales externas. Para los estadísticos reportados se utilizaron medidas no paramétricas (mediana, IQR, $p_{95}$, $p_{99}$ e IC \textit{bootstrap} 95\%) y la regla de tres \cite{hanley1983} sin extrapolación.
 \end{enumerate}
 
-Como \textbf{limitaciones actuales} se reconocen el alcance de estudio de caso único, la dependencia de Microsoft Windows 10/11 en \texttt{KILLAgent}, el acoplamiento a perfiles PKCS\#11 del DNIe 3.0 peruano, el uso actual de TSA pública compatible RFC 3161 en lugar de una TSA nacional acreditada por INDECOPI/IOFE, la exclusión de atacantes con acceso \textit{root} al disco VPS o \textit{malware} de núcleo en el cliente, y el carácter pendiente de las pruebas empíricas de campo.
+% ==============================================================================
+% VIII. CONCLUSIONES Y TRABAJO FUTURO
+% ==============================================================================
+\section{Conclusiones y Trabajo Futuro}\label{sec:conclusions}
 
-Como \textbf{trabajo futuro inmediato} se proyecta: (i) obtener la constancia ética institucional y ejecutar el protocolo completo de $M = 900$ ensayos y $R = 30$ repeticiones, incluyendo la auditoría externa mediante EU DSS y el validador de RENIEC; (ii) liberar el paquete de replicación (código fuente libre de secretos, esquemas DDL y \textit{scripts} de verificación) con DOI permanente en Zenodo; (iii) compilar variantes nativas de \texttt{KILLAgent} para GNU/Linux y macOS mediante GraalVM Native Image; e (iv) incorporar esquemas híbridos poscuánticos (ML-DSA-65 + RSA-2048) en perfil PAdES-LTA conforme evolucionen los sistemas operativos de tarjetas ciudadanas.
+Se presentó el diseño, endurecimiento de seguridad y evaluación empírica con \textit{baselines} externos de \chasca{}, una plataforma Zero Trust para gestión documental en ONG con DNIe~3.0 y firma PAdES. Bajo el modelo de adversario acotado de la Sección~\ref{sec:problem}, los resultados verifican que: (1) el endurecimiento pre-normalización de \texttt{Origin} y los sobres Ed25519 \texttt{signingIntent} bloquean 25/25 ataques CSWSH (frente a 0/25 rechazos de \texttt{Origin} en el handshake de AutoFirma~v1.9) y 8/8 manipulaciones locales con corte físico PC/SC en mediana $1.83$~ms; (2) el análisis forense en servidor detecta 45/45 (100\%) falsificaciones propias con 0/50 FPR ---donde PDFium (0/45), EU~DSS~v6 (12/45) y \texttt{pyHanko} (24/45) omiten vectores visuales A1 y A3--- y alcanza 31/32 (96.9\%) TPR sobre ataques públicos de Ruhr-Universit\"at Bochum (frente a 7/32 en EU~DSS~v6), revelando a la vez el reto de calibrar falsos positivos de sellos desvinculados en documentos gubernamentales con firmas invisibles (13/23 FPR externo) y la cobertura de 17/17 firmas físicas DNIe~3.0 válidas hasta 2035 (15/17 \texttt{PAdES-BASELINE-LT}; defecto inicial remediado \textit{fail-closed} en v1.0.6); (3) el patrón \textit{transactional outbox}, la serialización HMAC \texttt{v3}, el anclaje externo WORM, las alertas fuera de banda en \texttt{audit-alerts/} y S3 \texttt{COMPLIANCE} detectan la alteración en sitio y el truncamiento de cola anti-DBA sin contaminar la cadena (frente a 0/3 detecciones sin ancla) y alcanzan 0/500 pérdidas en \texttt{DOC\_VIEWED} ante \texttt{SIGKILL}; y (4) un nodo Azure \texttt{Standard D2s v3} tras túnel Cloudflare sostiene $5.98$~req/s en inspección forense y escalado lineal hasta 50~MB ($R^2=0.9992$).
 
-% --- CRÉDITOS Y DECLARACIONES 100% EN ESPAÑOL ---
-\begin{credits}
-\subsubsection{\ackname}
-Los autores agradecen a la Universidad Peruana de Ciencias Aplicadas (UPC) por el respaldo académico y metodológico brindado durante el diseño de esta investigación.
+Como trabajo futuro inmediato se proyecta: (i) ejecutar el estudio de usabilidad SUS/NASA-TLX con colaboradores reales de la ONG bajo revisión ética y completar la ampliación muestral física ($\ge 30$ ceremonias multi-estrato de \texttt{EXP-4} con v1.0.6 y $n \ge 10$ capturas / $n \ge 3$ volcados de PIN en \texttt{EXP-1C}); (ii) calibrar la heurística \texttt{A2} para convenciones estatales de firmas invisibles e incorporar validación estricta de tablas \texttt{xref} contra envoltura de firma (CCS~2019); (iii) implementar caché por \texttt{sha256\_digest} en \texttt{viewer-summary} e integrar una TSA acreditada por INDECOPI/IOFE con sellado B-LTA; y (iv) extender \texttt{KILLAgent} a Linux/macOS junto con notarización asimétrica pública de las anclas WORM.
 
-\subsubsection{\ethicsname}
-En observancia de la Ley N.º 29733 \cite{ley29733} de protección de datos personales, la ejecución empírica prevista en la Sección~\ref{sec:experiments} se restringirá exclusivamente a expedientes previamente anonimizados y desidentificados bajo convenio formal con la ONG participante o a documentos sintéticos estructuralmente equivalentes. Toda operación presencial con tarjetas DNIe 3.0 requerirá consentimiento informado por escrito de sus titulares y la aprobación o constancia de exención previa emitida por el Comité de Ética de Investigación de la UPC.
+% --- DECLARACIONES ---
+\section*{Declaración Ética, Financiamiento y Conflicto de Intereses}
+Todos los experimentos de la Sección~\ref{sec:experiments} emplearon un corpus sintético, documentos públicos de libre acceso (repositorio académico de Ruhr-Universit\"at Bochum y resoluciones públicas de INDECOPI en \texttt{gob.pe}) y cuentas de prueba sin datos personales de beneficiarios (Ley N.º~29733 \cite{ley29733} y D.S. N.º~016-2024-JUS \cite{ds016}); los DNIe~3.0 físicos empleados en \texttt{EXP-2} y \texttt{EXP-4} pertenecen exclusivamente a los autores de la investigación (consentimiento informado implícito, sin participación de terceros), y cualquier estudio futuro con colaboradores humanos se someterá al Comité de Ética de Investigación de la UPC. Esta investigación no contó con financiamiento externo. Los autores declaran no tener conflictos de intereses; todos los resultados provienen exclusivamente de mediciones reales registradas durante la ejecución del sistema, y las herramientas de IA generativa se utilizaron únicamente para apoyo en redacción técnica y maquetación \LaTeX{} bajo responsabilidad integral de los autores.
 
-\subsubsection{\discintname}
-Los autores declaran que no existen conflictos de intereses financieros ni relaciones personales que influyan en el trabajo reportado. Los experimentos empíricos descritos en la Sección~\ref{sec:experiments} no han sido ejecutados aún y no se presentan métricas experimentales simuladas ni no verificadas. Se declara el uso de herramientas de inteligencia artificial generativa exclusivamente para la revisión gramatical, estructuración de tablas/diagramas en \LaTeX{} y edición de estilo académico en español, bajo supervisión, verificación integral y plena responsabilidad de los autores.
-\end{credits}
-
-% --- REFERENCIAS ---
-\bibliographystyle{splncs04}
+\bibliographystyle{IEEEtran}
 \bibliography{referencias}
 
 \end{document}
