@@ -28,7 +28,7 @@
 \newcounter{algoritmo}
 \renewcommand{\thealgoritmo}{\arabic{algoritmo}}
 
-\newcommand{\chasca}{\textbf{Ch'asca}}
+\newcommand{\chasca}{\textbf{Chaska}}
 \newcommand{\authororcid}[1]{\,\orcidlink{#1}}
 \emergencystretch=2.4em
 
@@ -47,7 +47,7 @@
 
 \begin{document}
 
-\title{Ch'asca: Binding NGO Document Workflows to Peru's Electronic ID (DNIe~3.0) with a Hardened Local Signing Agent, Server-Side PAdES Forensics, and an Anchored Tamper-Evident Audit Log}
+\title{Chaska: Binding NGO Document Workflows to Peru's Electronic ID (DNIe~3.0) with a Hardened Local Signing Agent, Server-Side PAdES Forensics, and an Anchored Tamper-Evident Audit Log}
 
 \author{
 \IEEEauthorblockN{Eduardo Eusebio Sihuar Ccotarma-Ttito\authororcid{0009-0001-5979-6395}}
@@ -250,7 +250,7 @@ Under this model, $\Phi(req_t)$ enforces four verifiable invariants:
 % ==============================================================================
 % V. ARCHITECTURE AND PROTOCOLS
 % ==============================================================================
-\section{Architecture and Protocols of Ch'asca}\label{sec:architecture}
+\section{Architecture and Protocols of Chaska}\label{sec:architecture}
 
 Following Design Science Research (DSR) \cite{hevner2004,peffers2007}, \chasca{} is structured into four trust zones decoupled via anti-corruption layers (Fig.~\ref{fig:chasca_architecture}), with its lockfile-verified stack summarized in Table~\ref{tab:tech_stack}. Functionally, each NGO PDF/A record progresses monotonically across the state machine $\mathcal{S} = \{$\textit{Draft}, \textit{In Review}, \textit{Pending Signature}, \textit{Signed}, \textit{Archived}, \textit{Deep Archive}$\}$ (no rollbacks once signed), spanning 6 organizational units, 7 business profiles, and 4 RBAC archetypes (\textit{Administrator}, \textit{Creator}, \textit{Reviewer}, and \textit{Signer}, plus audit capability).
 
