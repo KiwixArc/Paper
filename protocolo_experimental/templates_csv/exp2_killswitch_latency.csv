@@ -1,0 +1,1 @@
+trial_id,trigger_type,t0_removal_ns,t1_killagent_emit_ms,t2_spa_lock_ms,grace_mode,reinsertion_delay_s,revoke_http_status,api_call_post_revoke_status,cutoff_succeeded,notes

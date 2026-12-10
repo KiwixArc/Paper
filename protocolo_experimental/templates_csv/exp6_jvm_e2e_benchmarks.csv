@@ -1,0 +1,1 @@
+run_id,system_variant,benchmark_block,jvm_invocation,iteration_idx,is_warmup,doc_size_mb,audit_chain_rows,anchor_interval_n,concurrency_vus,t_prepare_ms,t_ws_roundtrip_ms,t_chip_rsa_ms,t_ocsp_crl_ms,t_tsa_rfc3161_ms,t_dss_embed_ms,t_forensic_ms,t_minio_worm_ms,t_audit_hmac_ms,t_verify_chain_ms,t_total_e2e_ms,throughput_ops_s,notes

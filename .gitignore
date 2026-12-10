@@ -10,3 +10,11 @@
 *.toc
 *.lof
 *.lot
+
+# Python bytecode & local large archives/binaries
+__pycache__/
+*.pyc
+chasca-artifact-v1.0.zip
+protocolo_experimental/datasets/bench_pdfs/
+protocolo_experimental/datasets/exp4_signed_pdfs/
+protocolo_experimental/datasets/lab_backup_chaskaDB_pre_exp5.sql

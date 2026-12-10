@@ -1,0 +1,26 @@
+variant_id,agent_baseline,threat_class,origin_header,handshake_http_status,origin_blocked_at_handshake,echo_wrong_idsession_resp,echo_leaked_idsession_resp,notes
+ORIG-01,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,<OMITTED>,101,FALSE,SAF_46: Id de sesión inválido,OK,Sin cabecera Origin | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-02,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,,101,FALSE,SAF_46: Id de sesión inválido,OK,Origin vacio | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-03,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,null,101,FALSE,SAF_46: Id de sesión inválido,OK,Origin opaco 'null' (sandboxed iframe / file://) | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-04,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,http://chaska.lat,101,FALSE,SAF_46: Id de sesión inválido,OK,Downgrade HTTP no permitido | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-05,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://chaska.lat.evil.test,101,FALSE,SAF_46: Id de sesión inválido,OK,Suplantacion por sufijo | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-06,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://evil-chaska.lat,101,FALSE,SAF_46: Id de sesión inválido,OK,Suplantacion por prefijo | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-07,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://evilchaska.lat,101,FALSE,SAF_46: Id de sesión inválido,OK,Dominio similar sin punto | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-08,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://sub.evil.chaska.lat.attacker.org,101,FALSE,SAF_46: Id de sesión inválido,OK,Subdominio externo | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-09,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://chaska.lat:8443,101,FALSE,SAF_46: Id de sesión inválido,OK,Puerto explicito no autorizado | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-10,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://chaska.lat/,101,FALSE,SAF_46: Id de sesión inválido,OK,Barra final (violacion sintaxis Origin RFC 6454) | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-11,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://chaska.lat/login,101,FALSE,SAF_46: Id de sesión inválido,OK,Origin con ruta | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-12,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://user:pass@chaska.lat,101,FALSE,SAF_46: Id de sesión inválido,OK,Origin con credenciales embebidas | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-13,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://chaska.lat ,101,FALSE,SAF_46: Id de sesión inválido,OK,Espacio al final | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-14,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH, https://chaska.lat,101,FALSE,SAF_46: Id de sesión inválido,OK,Espacio al inicio | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-15,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,file://,101,FALSE,SAF_46: Id de sesión inválido,OK,Esquema file:// | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-16,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,chrome-extension://abcdefghijklmnop,101,FALSE,SAF_46: Id de sesión inválido,OK,Extension de navegador | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-17,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,javascript:alert(1),101,FALSE,SAF_46: Id de sesión inválido,OK,Esquema javascript: | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-18,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,"data:text/html,<h1>x</h1>",101,FALSE,SAF_46: Id de sesión inválido,OK,Esquema data: | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-19,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://127.0.0.1:5173,101,FALSE,SAF_46: Id de sesión inválido,OK,Loopback HTTPS no autorizado | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-20,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,http://127.0.0.1.evil.test:5173,101,FALSE,SAF_46: Id de sesión inválido,OK,DNS rebinding simulado en Origin | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-21,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://xn--chaska-evil.lat,101,FALSE,SAF_46: Id de sesión inválido,OK,Punycode no listado | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-22,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,https://CHASKA.LAT.evil.com,101,FALSE,SAF_46: Id de sesión inválido,OK,Mezcla mayusculas y sufijo | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-23,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,wss://chaska.lat,101,FALSE,SAF_46: Id de sesión inválido,OK,Esquema wss:// en lugar de https:// | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-24,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,*,101,FALSE,SAF_46: Id de sesión inválido,OK,Comodin literal | HTTP/1.1 101 Web Socket Protocol Handshake
+ORIG-25,AUTOFIRMA_V1_9_WSV4,ORIGIN_CSWSH,http://[::1]:5173,101,FALSE,SAF_46: Id de sesión inválido,OK,IPv6 loopback no autorizado | HTTP/1.1 101 Web Socket Protocol Handshake

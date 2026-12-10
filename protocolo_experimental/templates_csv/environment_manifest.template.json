@@ -1,0 +1,45 @@
+{
+  "experiment_date_utc": "",
+  "researcher_notes": "",
+  "repositories": {
+    "chaska_backend_branch": "feat/q1-security-hardening-pades-ltv-audit-arco",
+    "chaska_backend_commit": "",
+    "killa_branch": "feat/q1-signing-intent-ed25519",
+    "killa_tag": "v1.0.2",
+    "chaska_webapp_branch": "feat/q1-forgery-viewer-traceability-arco-onboarding",
+    "chaska_webapp_commit": ""
+  },
+  "client_station": {
+    "os": "",
+    "cpu": "",
+    "ram_gb": 0,
+    "java_version": "",
+    "browser_and_version": "",
+    "pcsc_reader_model": "",
+    "dnie_generation": "DNIe 3.0",
+    "pkcs11_middleware": ""
+  },
+  "server_vps": {
+    "os": "",
+    "cpu": "",
+    "ram_gb": 0,
+    "mysql_version": "",
+    "minio_version": "",
+    "cloudflared_version": ""
+  },
+  "chaska_runtime_flags": {
+    "spring_profiles_active": "prod",
+    "allow_sandbox_bypass": false,
+    "perimeter_mtls_header_enabled": false,
+    "pki_revocation_fail_closed": true,
+    "strict_prepared_session": true,
+    "audit_anchor_interval": 100,
+    "multipart_max_file_size": "60MB",
+    "tsa_primary_url": "http://timestamp.digicert.com"
+  },
+  "killagent_runtime_flags": {
+    "killagent_secure_wss": true,
+    "allowed_origins": "https://chaska.lat",
+    "require_signed_intent": true
+  }
+}
