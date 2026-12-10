@@ -42,7 +42,7 @@
 \newcounter{algoritmo}
 \renewcommand{\thealgoritmo}{\arabic{algoritmo}}
 
-\newcommand{\chasca}{\textbf{Ch'asca}}
+\newcommand{\chasca}{\textbf{Chaska}}
 \newcommand{\authororcid}[1]{\,\orcidlink{#1}\textsuperscript{[#1]}}
 \emergencystretch=2.4em
 
@@ -61,14 +61,14 @@
 
 \begin{document}
 
-\title{Ch'asca: Arquitectura Zero Trust de Gestión Documental para ONG con Agente Local Endurecido para DNIe 3.0, Validación Forense PAdES y Bitácora Anclada Anti-DBA}
+\title{Chaska: Arquitectura Zero Trust de Gestión Documental para ONG con Agente Local Endurecido para DNIe 3.0, Validación Forense PAdES y Bitácora Anclada Anti-DBA}
 
 \author{\mbox{Eduardo~Eusebio~Sihuar~Ccotarma-Ttito\authororcid{0009-0001-5979-6395},}\\
         \mbox{Valentino~Sebastian~Cervantes-Erequita\authororcid{0009-0004-2451-0096}}
         y~\mbox{Abel~Nehemías~Rosales-Caururu\authororcid{0000-0002-5331-1772}}%
 \thanks{E. E. S. Ccotarma-Ttito, V. S. Cervantes-Erequita y A. N. Rosales-Caururu pertenecen al Programa Académico de Ingeniería de Software, Facultad de Ingeniería, Universidad Peruana de Ciencias Aplicadas (UPC), Av. Salaverry 2255, San Isidro 15076, Lima, Perú (correo: u20211c736@upc.edu.pe; u202110140@upc.edu.pe; pcsiaros@upc.edu.pe).}}
 
-\markboth{E. E. S. Ccotarma-Ttito, V. S. Cervantes-Erequita y A. N. Rosales-Caururu}{Ch'asca: Gestión Documental Zero Trust con Agente Endurecido DNIe 3.0, Forensia PA\protect\lowercase{d}ES y Bitácora Anclada}
+\markboth{E. E. S. Ccotarma-Ttito, V. S. Cervantes-Erequita y A. N. Rosales-Caururu}{Chaska: Gestión Documental Zero Trust con Agente Endurecido DNIe 3.0, Forensia PA\protect\lowercase{d}ES y Bitácora Anclada}
 
 \maketitle
 \thispagestyle{empty}
@@ -254,9 +254,9 @@ Bajo dicho modelo, $\Phi(req_t)$ impone cuatro invariantes verificables:
 \end{enumerate}
 
 % ==============================================================================
-% V. ARQUITECTURA Y PROTOCOLOS DE CH'ASCA
+% V. ARQUITECTURA Y PROTOCOLOS DE CHASKA
 % ==============================================================================
-\section{Arquitectura y Protocolos de Ch'asca}\label{sec:architecture}
+\section{Arquitectura y Protocolos de Chaska}\label{sec:architecture}
 
 Siguiendo la metodología DSR (\textit{Design Science Research}) \cite{hevner2004,peffers2007}, la arquitectura de \chasca{} se organiza en cuatro zonas de confianza desacopladas mediante capas anticorrupción (Fig.~\ref{fig:chasca_architecture}) y una pila de código verificado contra sus archivos de bloqueo resumida en la Tabla~\ref{tab:tech_stack}. En el plano funcional de la ONG, cada expediente PDF/A transita de forma monótona por la máquina de estados $\mathcal{S} = \{$\textit{Borrador}, \textit{En revisión}, \textit{Pendiente de firma}, \textit{Firmado}, \textit{Archivado}, \textit{Archivo profundo}$\}$ (sin reversiones una vez firmado), operando sobre 6 unidades orgánicas, 7 perfiles de negocio y 4 arquetipos de rol (\textit{Administrator}, \textit{Creator}, \textit{Reviewer} y \textit{Signer}, además de auditoría).
 
