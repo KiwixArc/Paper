@@ -1,0 +1,588 @@
+[
+  {
+    "sample_id": "BLIND-IOFE-01",
+    "file_path": "BLIND-IOFE-01_PCM.pdf",
+    "entity": "PCM",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PCM",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/10991813/8844646-1-ds-n-149-2026-pcm.pdf",
+    "detail_url": "https://www.gob.pe/institucion/pcm/normas-legales/8844646-149-2026-pcm",
+    "sha256": "4717728c07bf6962b3fbda37e96a6c01f6d84e1795c2d175dd5c1f4e028de88c",
+    "sig_count": 12,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-02",
+    "file_path": "BLIND-IOFE-02_PCM.pdf",
+    "entity": "PCM",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PCM",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/8619777/7133522-decreto-supremo-n-115-2025-pcm.PDF",
+    "detail_url": "https://www.gob.pe/institucion/pcm/normas-legales/7133522-115-2025-pcm",
+    "sha256": "0b1f6dc7493a6de2a04b3033bd260e64473a70dd43b4eba4a128a49d0b5ced95",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-03",
+    "file_path": "BLIND-IOFE-03_PCM.pdf",
+    "entity": "PCM",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PCM",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/10623464/8597538-1-ds-n-124-2026-pcm%282%29.pdf",
+    "detail_url": "https://www.gob.pe/institucion/pcm/normas-legales/8597538-124-2026-pcm",
+    "sha256": "8c47c3305a3faa32dbc022b7efa2e5f86e7f1cd59c954bb386aead230d55f41e",
+    "sig_count": 12,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-04",
+    "file_path": "BLIND-IOFE-04_PCM.pdf",
+    "entity": "PCM",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PCM",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11094473/8911818-nota-de-modificacion-n-0000000012_ue-022-protde.pdf",
+    "detail_url": "https://www.gob.pe/institucion/pcm/normas-legales/8911818-390-2026-pcm",
+    "sha256": "c31e0dcfa9329be3f8ff5cb33be6b83210d12392c507a6f4b3d6d0ba299f3977",
+    "sig_count": 1,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-05",
+    "file_path": "BLIND-IOFE-05_PCM.pdf",
+    "entity": "PCM",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PCM",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11094485/8911830-rsa-082-2026-pcm-sa.pdf",
+    "detail_url": "https://www.gob.pe/institucion/pcm/normas-legales/8911830-082-2026-pcm-sa",
+    "sha256": "f01d717deabeb863aa5d8f3d315c124de0bcf33188539d140c6b6b962c32c8f1",
+    "sig_count": 2,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-06",
+    "file_path": "BLIND-IOFE-06_OEFA.pdf",
+    "entity": "OEFA",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_OEFA",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/8445031/7011184-resolucion-jefatural-n-000221-2025-agn-jef.pdf",
+    "detail_url": "https://www.gob.pe/institucion/oefa/normas-legales/7011184-000221-2025-agn-jef",
+    "sha256": "3e8bb8c96536492ebade89acb309eb203402a1a6c7b45d893eea84d3d22898a6",
+    "sig_count": 5,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-07",
+    "file_path": "BLIND-IOFE-07_OEFA.pdf",
+    "entity": "OEFA",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_OEFA",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/3010820/Resoluci%C3%B3n%20de%20Consejo%20Directivo%20N%C2%B0%200010-2022-OEFA/CD%20%28versi%C3%B3n%20publicada%20en%20El%20Peruano%29%20.pdf",
+    "detail_url": "https://www.gob.pe/institucion/oefa/normas-legales/2907583-010-2022-oefa-cd",
+    "sha256": "83e4aba1239e1546a4c42742d6fa20515d276e5e4362a8703c792a5502c4687f",
+    "sig_count": 1,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-08",
+    "file_path": "BLIND-IOFE-08_OEFA.pdf",
+    "entity": "OEFA",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_OEFA",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11087446/8907225-decreto-supremo-013-2026-minam.pdf",
+    "detail_url": "https://www.gob.pe/institucion/oefa/normas-legales/8907225-013-2026-minam",
+    "sha256": "d634f56eb9e7d373f28c6b3e5f2afa99a5b67826843b47f312cc25090dddeed9",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-09",
+    "file_path": "BLIND-IOFE-09_OEFA.pdf",
+    "entity": "OEFA",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_OEFA",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/8405192/6985709-1-publicacion-version-el-peruano.PDF",
+    "detail_url": "https://www.gob.pe/institucion/oefa/normas-legales/6985709-00019-2025-oefa-cd",
+    "sha256": "23f45454f68b9c562ce2370918bdfa3630d13523cebc37ae8a1c72e099ca1160",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-10",
+    "file_path": "BLIND-IOFE-10_OEFA.pdf",
+    "entity": "OEFA",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_OEFA",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11103339/8917833-resolucion-00205-2026-pcd_desagregacion-ds-275.pdf",
+    "detail_url": "https://www.gob.pe/institucion/oefa/normas-legales/8917833-00205-2026-oefa-pcd",
+    "sha256": "86377708950bf63ff6660225532ea13ad4c49b32d05e709d4d673b81975caa00",
+    "sig_count": 4,
+    "subfilters": [
+      "/adbe.pkcs7.detached",
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-11",
+    "file_path": "BLIND-IOFE-11_SUNAFIL.pdf",
+    "entity": "SUNAFIL",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SUNAFIL",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11097967/8914453-rsi-248-2026-sunafil.pdf",
+    "detail_url": "https://www.gob.pe/institucion/sunafil/normas-legales/8914453-248-2026-sunafil",
+    "sha256": "2086dce125ef652aad5a4434e72312421b5c38686996d66ce9baa14ac0c9d3eb",
+    "sig_count": 4,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-12",
+    "file_path": "BLIND-IOFE-12_SUNAFIL.pdf",
+    "entity": "SUNAFIL",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SUNAFIL",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11091713/8910088-res-466-2026-ucec.pdf",
+    "detail_url": "https://www.gob.pe/institucion/sunafil/normas-legales/8910088-466-2026-sunafil-gg-oad-ucec",
+    "sha256": "75a37200ce9354851e327e3c169910743c5ad60fb0842831d90311887632da7f",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-13",
+    "file_path": "BLIND-IOFE-13_SUNAFIL.pdf",
+    "entity": "SUNAFIL",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SUNAFIL",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11091674/8910073-res-373-2026-oad.pdf",
+    "detail_url": "https://www.gob.pe/institucion/sunafil/normas-legales/8910073-373-2026-sunafil-gg-oad",
+    "sha256": "5a6fcfa38864ee2c8ac891de23e42538762e42ca5da5d916da2c93292f31ed4b",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-14",
+    "file_path": "BLIND-IOFE-14_SUNAFIL.pdf",
+    "entity": "SUNAFIL",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SUNAFIL",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11091961/8910205-res-372-2026-oad.pdf",
+    "detail_url": "https://www.gob.pe/institucion/sunafil/normas-legales/8910205-372-2026-sunafil-gg-oad",
+    "sha256": "deaa0a11454bb3d65bda3d4ad36df40ff3b9d82073f892f69680b5ce62ec9275",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-15",
+    "file_path": "BLIND-IOFE-15_SUNAFIL.pdf",
+    "entity": "SUNAFIL",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SUNAFIL",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11091696/8910077-res-371-2026-oad.pdf",
+    "detail_url": "https://www.gob.pe/institucion/sunafil/normas-legales/8910077-371-2026-sunafil-gg-oad",
+    "sha256": "2822273f3a668ab7a74ec1da81dc06adcb5b6497fe974140728710d1c88a621c",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-16",
+    "file_path": "BLIND-IOFE-16_SERVIR.pdf",
+    "entity": "SERVIR",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SERVIR",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/10306606/8373933-2-pds-casilla-electronica.pdf",
+    "detail_url": "https://www.gob.pe/institucion/servir/normas-legales/8373933-238-2026-pcm",
+    "sha256": "d1c5df5ecceab8d11268020725ef7cbcb547879b7689611b222956404f81fe68",
+    "sig_count": 5,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-17",
+    "file_path": "BLIND-IOFE-17_SERVIR.pdf",
+    "entity": "SERVIR",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SERVIR",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/10292224/8361955-ds-n-102-2026-pcm.PDF",
+    "detail_url": "https://www.gob.pe/institucion/servir/normas-legales/8361955-102-2026-pcm",
+    "sha256": "b1abbd926d4d380dbe87a21d1619fcc440060fabc0c3060c9b610f97089df2f0",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-18",
+    "file_path": "BLIND-IOFE-18_SERVIR.pdf",
+    "entity": "SERVIR",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SERVIR",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/7028380/6051965-decreto-legislativo-que-establece-el-marco-normativo-para-habilitar-garantizar-y-fortalecer-el-funcionamiento-de-la-escuela-nacional-de-administracion-publica-enap.pdf",
+    "detail_url": "https://www.gob.pe/institucion/servir/normas-legales/6051965-1682",
+    "sha256": "488a6c0243beebfba21534cf1d3d890c2fa58f732b1549d8fa6df2b141daf423",
+    "sig_count": 1,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-19",
+    "file_path": "BLIND-IOFE-19_SERVIR.pdf",
+    "entity": "SERVIR",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SERVIR",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/5582462/4959827-decreto-legislativo-n-1602.pdf",
+    "detail_url": "https://www.gob.pe/institucion/servir/normas-legales/4959827-1602",
+    "sha256": "3de88f7b5f4746c9020155a241181d64d5213f978a88a947ecd48650f57378c7",
+    "sig_count": 1,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-20",
+    "file_path": "BLIND-IOFE-20_SERVIR.pdf",
+    "entity": "SERVIR",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_SERVIR",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11099692/8915514-resolucion-000180-2026-servir-pe.pdf",
+    "detail_url": "https://www.gob.pe/institucion/servir/normas-legales/8915514-000180-2026-pe",
+    "sha256": "89c59e347c43cf1777247046b71a289002bc7be8b7d59a8733dfb4eb2e1b9387",
+    "sig_count": 4,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-21",
+    "file_path": "BLIND-IOFE-21_PRODUCE.pdf",
+    "entity": "PRODUCE",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PRODUCE",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11084887/8905523-resolucion-ministerial-n-00427-2026-produce.pdf",
+    "detail_url": "https://www.gob.pe/institucion/produce/normas-legales/8905523-00427-2026-produce",
+    "sha256": "a49d8b026c1cd4831c2ac0696aba158969e982522df645660b1e040c3c9e3fc9",
+    "sig_count": 4,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-22",
+    "file_path": "BLIND-IOFE-22_PRODUCE.pdf",
+    "entity": "PRODUCE",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PRODUCE",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11102459/8917320-resolucion-ministerial-n-00430-2026-produce.pdf",
+    "detail_url": "https://www.gob.pe/institucion/produce/normas-legales/8917320-00430-2026-produce",
+    "sha256": "7a2affb8b73eb8f90aaf83b52530ffcdeb8b74733b10bbc17b45aa3470933d28",
+    "sig_count": 3,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-23",
+    "file_path": "BLIND-IOFE-23_PRODUCE.pdf",
+    "entity": "PRODUCE",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PRODUCE",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11102418/8917301-resolucion-ministerial-n-00429-2026-produce.pdf",
+    "detail_url": "https://www.gob.pe/institucion/produce/normas-legales/8917301-00429-2026-produce",
+    "sha256": "30e94f79f7b40b09a696ac9edeb7029ae03fb8dcf7c1c4e073e3882f6fa38ce2",
+    "sig_count": 4,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-24",
+    "file_path": "BLIND-IOFE-24_PRODUCE.pdf",
+    "entity": "PRODUCE",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PRODUCE",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11095884/8913034-resolucion-directoral-n-346-2026-produce-dgpa.pdf",
+    "detail_url": "https://www.gob.pe/institucion/produce/normas-legales/8913034-346-2026-produce-dgpa",
+    "sha256": "6b81197f54af929e67794e97866b30ded10e7d09b1a5634495c2d90a98f62bbd",
+    "sig_count": 2,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-25",
+    "file_path": "BLIND-IOFE-25_PRODUCE.pdf",
+    "entity": "PRODUCE",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_PRODUCE",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11095799/8912965-resolucion-directoral-n-343-2026-produce-dgpa.pdf",
+    "detail_url": "https://www.gob.pe/institucion/produce/normas-legales/8912965-343-2026-produce-dgpa",
+    "sha256": "e0a8c492af37c7013fb20db78d43ffd357e86eae6bb82ff1ec1f84826da829db",
+    "sig_count": 2,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-26",
+    "file_path": "BLIND-IOFE-26_MINJUSDH.pdf",
+    "entity": "MINJUSDH",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MINJUSDH",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/8526881/7065230-d-s-015-2025-jus-reglamento-extradiciones-y-traslados.pdf",
+    "detail_url": "https://www.gob.pe/institucion/minjus/normas-legales/7065230-015-2025-jus",
+    "sha256": "4750f844dcb3f2e440b815ec4b05278dc296bb8bf87b61c0d9f5359018af2341",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-27",
+    "file_path": "BLIND-IOFE-27_MINJUSDH.pdf",
+    "entity": "MINJUSDH",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MINJUSDH",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/192139/DL_1384.pdf",
+    "detail_url": "https://www.gob.pe/institucion/minjus/normas-legales/190877-1384",
+    "sha256": "b5de6c35cd1d6aef7eab52a9679ae378f6a76e889a401a1510ab68b2f6ef1fb3",
+    "sig_count": 1,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-28",
+    "file_path": "BLIND-IOFE-28_MINJUSDH.pdf",
+    "entity": "MINJUSDH",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MINJUSDH",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11098544/8914799-233-asociacion-iesc-lima-r-d-inscripcion.pdf",
+    "detail_url": "https://www.gob.pe/institucion/minjus/normas-legales/8914799-314-2026-jus-dgjlr",
+    "sha256": "701bab5c374d624a53dd55ba37bfa47ec8790d71f947975f255f2b41496abf15",
+    "sig_count": 2,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-29",
+    "file_path": "BLIND-IOFE-29_MINJUSDH.pdf",
+    "entity": "MINJUSDH",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MINJUSDH",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11099690/8915513-resolucion-jefatural_000320-2026_jus-ogrrhh.pdf",
+    "detail_url": "https://www.gob.pe/institucion/minjus/normas-legales/8915513-320-2026-jus-ogrrhh",
+    "sha256": "406b856eaa4aeb2a3ef85405f08722841e58cd2e386a67e4723c647abced8c92",
+    "sig_count": 2,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-30",
+    "file_path": "BLIND-IOFE-30_MINJUSDH.pdf",
+    "entity": "MINJUSDH",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MINJUSDH",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11088967/8908253-653cd9e4-7ea5-4f73-8700-d206a27711aa.pdf",
+    "detail_url": "https://www.gob.pe/institucion/minjus/normas-legales/8908253-318-2026-jus-ogrrhh",
+    "sha256": "beead881dc5bf0a0580bf31f694495368368dcfae40797f8eb431a022479381d",
+    "sig_count": 2,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-31",
+    "file_path": "BLIND-IOFE-31_MTC.pdf",
+    "entity": "MTC",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MTC",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/8063836/6767209-anexo.pdf",
+    "detail_url": "https://www.gob.pe/institucion/mtc/normas-legales/6767209-256-2025-mtc-01-02",
+    "sha256": "60487f190a8fed401dec5292cab5aff9093bb9b0c8cb7d52cea149590298c6b6",
+    "sig_count": 2,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-32",
+    "file_path": "BLIND-IOFE-32_MTC.pdf",
+    "entity": "MTC",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MTC",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/7173777/6150395-resolucion-directoral-n-26-2024-mtc-18.pdf",
+    "detail_url": "https://www.gob.pe/institucion/mtc/normas-legales/6150395-26-2024-mtc-18",
+    "sha256": "1234207688ebaa1f2c815dcb376b96e7406e2d95adc5c1247d4082ed74dff8ab",
+    "sig_count": 2,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-33",
+    "file_path": "BLIND-IOFE-33_MTC.pdf",
+    "entity": "MTC",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MTC",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/10580445/8519732-exposicion-de-motivos.pdf",
+    "detail_url": "https://www.gob.pe/institucion/mtc/normas-legales/8519732-017-2026-mtc",
+    "sha256": "cf445fa8dd382c9faae2d55a755b099032f91f5822b8d00df7eae2f2ac5cb84a",
+    "sig_count": 2,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-34",
+    "file_path": "BLIND-IOFE-34_MTC.pdf",
+    "entity": "MTC",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MTC",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11087531/8907282-rd-n-0667-2026-mtc-12.pdf",
+    "detail_url": "https://www.gob.pe/institucion/mtc/normas-legales/8907282-0667-2026-mtc-12",
+    "sha256": "7e17e0238153857eec581ad8e4d24a568a0de03f381c36ff5c7bb5617821b27a",
+    "sig_count": 8,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-35",
+    "file_path": "BLIND-IOFE-35_MTC.pdf",
+    "entity": "MTC",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_MTC",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11102863/8917507-rm-n-708-2026-mtc-01-02-peruano.pdf",
+    "detail_url": "https://www.gob.pe/institucion/mtc/normas-legales/8917507-708-2026-mtc-01-02",
+    "sha256": "dc5ad89e73da90b4f9a536a9433fcce9c4e1cee710db8994a09611573b719984",
+    "sig_count": 1,
+    "subfilters": [
+      "/ETSI.CAdES.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-36",
+    "file_path": "BLIND-IOFE-36_OSINERGMIN.pdf",
+    "entity": "OSINERGMIN",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_OSINERGMIN",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/9375423/7683948-resolucion-que-aprueba-la-agenda-temprana-2026-2027-del-organismo-supervisor-de-la-inversion-en-energia-y-mineria-osinergmin.pdf",
+    "detail_url": "https://www.gob.pe/institucion/osinergmin/normas-legales/7683948-12-2026-os-pres",
+    "sha256": "cbc761680323b9e36edbc814c562d3dd15466063cab982e86da1e8032fd26aa6",
+    "sig_count": 1,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-37",
+    "file_path": "BLIND-IOFE-37_OSINERGMIN.pdf",
+    "entity": "OSINERGMIN",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_OSINERGMIN",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11100911/8916304-osinergmin-035-2026-os-grt.pdf",
+    "detail_url": "https://www.gob.pe/institucion/osinergmin/normas-legales/8916304-35-2026-os-grt",
+    "sha256": "8c98ed20add75f6107053f607caaa38f66bf2509e556a032dba82d62dccc57ff",
+    "sig_count": 1,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-38",
+    "file_path": "BLIND-IOFE-38_OSINERGMIN.pdf",
+    "entity": "OSINERGMIN",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_OSINERGMIN",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11076697/8899713-resolucion-34-2026-os-grt.pdf",
+    "detail_url": "https://www.gob.pe/institucion/osinergmin/normas-legales/8899713-34-2026-os-grt",
+    "sha256": "43a67839027bf9837e337a1264b7f5642a56e90496cad5c0199ff9fb0996f77b",
+    "sig_count": 1,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  },
+  {
+    "sample_id": "BLIND-IOFE-39",
+    "file_path": "BLIND-IOFE-39_OSINERGMIN.pdf",
+    "entity": "OSINERGMIN",
+    "vector_family": "BLIND_IOFE_BENIGN",
+    "attack_subtype": "VALID_IOFE_OSINERGMIN",
+    "is_malicious": false,
+    "source_url": "https://cdn.www.gob.pe/uploads/document/file/11036664/8871290-osinergmin-033-2026-os-grt.pdf",
+    "detail_url": "https://www.gob.pe/institucion/osinergmin/normas-legales/8871290-033-2026-os-grt",
+    "sha256": "fad3d7d524c03a1fcd88987517ad7b8cdabe883d152fe2396635b8b7f90c3e59",
+    "sig_count": 2,
+    "subfilters": [
+      "/adbe.pkcs7.detached"
+    ]
+  }
+]
